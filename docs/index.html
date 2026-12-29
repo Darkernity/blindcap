@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Run BlindCap from the CLI on Stellar Testnet, inspect the recorded receipts and read the current mandate."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://soroban-testnet.stellar.org; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <title>BlindCap · Stellar Testnet payment demo</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./demo.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m5 8 7 7 7-7" /></symbol>
+        <symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></symbol>
+        <symbol id="no" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+        <symbol id="clone" viewBox="0 0 24 24">
+          <rect x="3" y="7" width="14" height="15" rx="2" />
+          <path d="M7 7V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2" />
+        </symbol>
+        <symbol id="refresh" viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6m6 4a9 9 0 0 1-15 5l-3-3m0 6v-6h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" fill="#142d27" rx="10" />
+          <path
+            d="M10 8h10a5 5 0 010 10H10zm0 10h13a5 5 0 010 10H10zM16 9v18"
+            fill="none"
+            stroke="#e4ff9d"
+            stroke-width="2.4"
+          /></svg
+        >BlindCap
+      </div>
+      <nav aria-label="Project">
+        <span>Stellar Testnet</span
+        ><a href="https://github.com/Darkernity/blindcap" target="_blank" rel="noopener"
+          >GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <h1>Who can the agent pay?</h1>
+      <p class="intro">The owner listed B only. After forced revocation, even B was blocked.</p>
+      <section class="command" aria-labelledby="local">
+        <div class="command-title">
+          <h2 id="local">Run it locally</h2>
+          <button id="setup-btn" type="button" aria-expanded="false" aria-controls="setup">
+            Setup &amp; keys<svg aria-hidden="true" class="chev" viewBox="0 0 24 24">
+              <use href="#down" />
+            </svg>
+          </button>
+        </div>
+        <div class="terminal">
+          <code><span aria-hidden="true">$ </span><b id="cmd">node scripts/demo.mjs</b></code
+          ><button id="copy" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#clone" /></svg
+            ><span aria-live="polite">Copy command</span>
+          </button>
+        </div>
+        <p class="explain">Scripted run · Signing happens in the CLI. This page never signs.</p>
+        <p id="copy-error" role="status"></p>
+        <div id="setup" hidden>
+          <p>
+            Clone <a href="https://github.com/Darkernity/blindcap">Darkernity/blindcap</a> and run the
+            command from the clone root on Linux with Node.js 26, npm, Stellar CLI 30, Bash, curl, tar and
+            GNU coreutils. The script installs the pinned SDK if needed.
+          </p>
+          <p>
+            Use four funded Testnet accounts. Public test keys only. Keep signing material local. Set
+            <code>BLINDCAP_TESTNET_CONFIG</code> to a dedicated Stellar CLI directory with
+            <code>alice</code> (owner and admin), <code>agent</code>, <code>bob</code> (B) and
+            <code>charlie</code> (C). The owner deposits 1 test XLM. All signers pay fees.
+            <a href="https://friendbot.stellar.org/">Friendbot</a> supplies test XLM.
+          </p>
+          <p>
+            Without keys, run <code>node scripts/demo.mjs --verify</code> to check the archived
+            transactions against Horizon. This sends no transactions.
+            <a href="https://github.com/Darkernity/blindcap/blob/main/scripts/DEMO.md"
+              >Full instructions</a
+            >
+          </p>
+          <p>
+            Addresses and lists are public. The bound auditor can decrypt payments. The non-ZK verifier
+            gives no formal guarantee of amount hiding.
+          </p>
+        </div>
+      </section>
+      <section aria-labelledby="recorded">
+        <div class="section-head">
+          <h2 id="recorded">Recorded run</h2>
+          <div class="links">
+            <a href="record/transcript.txt" target="_blank" rel="noopener"
+              >Transcript <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+            ><a href="record/tx-hashes.tsv" target="_blank" rel="noopener"
+              >All receipts <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+        <details>
+          <summary>
+            <span class="num">01</span><strong>Deploy &amp; fund</strong
+            ><span class="description">Testnet instance</span
+            ><span class="status"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#yes" /></svg>Confirmed</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              The owner deployed a separate instance of the fixed Wasm as admin. Four accounts registered
+              and passed the native Stellar Asset Contract gate. This run used test XLM with no external
+              allowlist. The owner deposited 1 test XLM and merged the balance.
+            </p>
+            <p>
+              Demo contract <code>CDJ4GAN3DFVJX4HY5W2S5CFYBQMVAVWEWJH45EV32AJ6VP3SHAQVCQBR</code>.
+              <a href="record/instance.json" target="_blank" rel="noopener"
+                >Instance data <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Deploy BlindCap</strong>
+                <span class="ledger">Ledger 6500246</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782"
+                  target="_blank"
+                  rel="noopener"
+                  title="543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782"
+                  aria-label="Deploy BlindCap on Horizon, 543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782"
+                  >543017d9f1…6f2d3782
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Register owner</strong>
+                <span class="ledger">Ledger 6500248</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766"
+                  target="_blank"
+                  rel="noopener"
+                  title="a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766"
+                  aria-label="Register owner on Horizon, a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766"
+                  >a5538c8cdc…cf06a766
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Register agent</strong>
+                <span class="ledger">Ledger 6500250</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9"
+                  target="_blank"
+                  rel="noopener"
+                  title="0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9"
+                  aria-label="Register agent on Horizon, 0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9"
+                  >0050472c03…bd24f4e9
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Register vendor B</strong>
+                <span class="ledger">Ledger 6500252</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08"
+                  target="_blank"
+                  rel="noopener"
+                  title="dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08"
+                  aria-label="Register vendor B on Horizon, dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08"
+                  >dd0e760c5e…2cc60d08
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Register vendor C</strong>
+                <span class="ledger">Ledger 6500253</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871"
+                  target="_blank"
+                  rel="noopener"
+                  title="6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871"
+                  aria-label="Register vendor C on Horizon, 6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871"
+                  >6c1fd95597…d76a5871
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Deposit 1 test XLM</strong>
+                <span class="ledger">Ledger 6500254</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4"
+                  target="_blank"
+                  rel="noopener"
+                  title="93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4"
+                  aria-label="Deposit 1 test XLM on Horizon, 93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4"
+                  >93dffa244c…c221d6d4
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Merge balance</strong>
+                <span class="ledger">Ledger 6500255</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b"
+                  target="_blank"
+                  rel="noopener"
+                  title="0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b"
+                  aria-label="Merge balance on Horizon, 0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b"
+                  >0169e47171…16f63e2b
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+            <div class="evidence">
+              <a href="record/checks/initial.json" target="_blank" rel="noopener"
+                >Initial mandate · None
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="num">02</span><strong>Set mandate</strong
+            ><span class="description">Vendor B only</span
+            ><span class="status"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#yes" /></svg>Confirmed</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              The owner called <code>set_mandate</code> before granting any allowance. The list for this
+              owner and agent contained only B. C was registered on the same instance.
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Set mandate</strong>
+                <span class="ledger">Ledger 6500256</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b"
+                  target="_blank"
+                  rel="noopener"
+                  title="98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b"
+                  aria-label="Set mandate on Horizon, 98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b"
+                  >98d05eaae6…a8721a2b
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+            <div class="evidence">
+              <a href="record/checks/listed.json" target="_blank" rel="noopener"
+                >Read back [B] <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="num">03</span><strong>Grant allowance</strong
+            ><span class="description">Owner to agent</span
+            ><span class="status"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#yes" /></svg>Confirmed</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              The owner called <code>set_spender</code>. The agent’s local SDK read 4,000,000 stroops (0.4
+              test XLM) from the delegation.
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Grant allowance</strong>
+                <span class="ledger">Ledger 6500258</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01"
+                  target="_blank"
+                  rel="noopener"
+                  title="506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01"
+                  aria-label="Grant allowance on Horizon, 506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01"
+                  >506ccd38f8…cd6edc01
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details class="paid">
+          <summary>
+            <span class="num">04</span><strong>Pay B</strong
+            ><span class="description">Agent signature</span
+            ><span class="status"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#yes" /></svg>Paid</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              Only the agent signed <code>confidential_transfer_from</code>. The SDK read an increase of
+              0.15 test XLM for B and 0.25 left in the allowance. The receipt records the successful call.
+              The amounts come from local wallet state.
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Pay vendor B</strong>
+                <span class="ledger">Ledger 6500260</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c"
+                  target="_blank"
+                  rel="noopener"
+                  title="48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c"
+                  aria-label="Pay vendor B on Horizon, 48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c"
+                  >48934def1c…2f98c84c
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="num">05</span><strong>Try C</strong
+            ><span class="description">RPC simulation</span
+            ><span class="status blocked"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#no" /></svg>Blocked #3702</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              At ledger 6500261, a fresh proof for the same amount to C returned
+              <code>VendorNotAllowed</code>. This unsigned simulation was never broadcast. The allowance
+              remained unchanged. A second payment to B still passed simulation at ledger 6500263.
+            </p>
+            <div class="evidence">
+              <a href="record/checks/deny-c.json" target="_blank" rel="noopener"
+                >C · #3702 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/still-listed.json" target="_blank" rel="noopener"
+                >Mandate · [B] <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/control-b.json" target="_blank" rel="noopener"
+                >B · simulation passed
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="num">06</span><strong>Force revoke</strong
+            ><span class="description">Freeze, revoke, unfreeze</span
+            ><span class="status"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#yes" /></svg>Confirmed</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              The owner, acting as admin, granted the freezer and clawback roles. With the owner frozen,
+              <code>force_revoke_spender</code> removed both the delegation and the list in one
+              transaction.
+            </p>
+            <p>
+              At ledger 6500267, <code>get_mandate</code> returned <strong>None</strong>, the persistent
+              list key was absent and <code>is_spender</code> was false. The same B payment hit
+              <code>AccountFrozen #3601</code> in simulation. The owner then unfroze the account.
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Grant freezer</strong>
+                <span class="ledger">Ledger 6500264</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3"
+                  target="_blank"
+                  rel="noopener"
+                  title="72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3"
+                  aria-label="Grant freezer on Horizon, 72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3"
+                  >72c0eb869b…171d38f3
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Grant clawback</strong>
+                <span class="ledger">Ledger 6500265</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03"
+                  target="_blank"
+                  rel="noopener"
+                  title="2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03"
+                  aria-label="Grant clawback on Horizon, 2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03"
+                  >2ccbe44164…d894cb03
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Freeze owner</strong>
+                <span class="ledger">Ledger 6500266</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab"
+                  target="_blank"
+                  rel="noopener"
+                  title="e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab"
+                  aria-label="Freeze owner on Horizon, e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab"
+                  >e7be57046c…abd13fab
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Force revoke</strong>
+                <span class="ledger">Ledger 6500267</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244"
+                  target="_blank"
+                  rel="noopener"
+                  title="933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244"
+                  aria-label="Force revoke on Horizon, 933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244"
+                  >933ef50d3a…4ca1b244
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Unfreeze owner</strong>
+                <span class="ledger">Ledger 6500269</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126"
+                  target="_blank"
+                  rel="noopener"
+                  title="39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126"
+                  aria-label="Unfreeze owner on Horizon, 39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126"
+                  >39453cb809…c1973126
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+            <div class="evidence">
+              <a href="record/checks/after-revoke.json" target="_blank" rel="noopener"
+                >Mandate · None <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/storage-before.json" target="_blank" rel="noopener"
+                >Key before <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/storage-after.json" target="_blank" rel="noopener"
+                >Key after · [] <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/inactive.json" target="_blank" rel="noopener"
+                >Spender · false <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/frozen-b.json" target="_blank" rel="noopener"
+                >Frozen B retry · #3601
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="num">07</span><strong>Retry B</strong
+            ><span class="description">RPC simulation</span
+            ><span class="status blocked"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#no" /></svg>Blocked #3504</span
+            ><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </summary>
+          <div class="more">
+            <p>
+              After unfreezing, the exact B payment arguments that passed before revocation returned
+              <code>DelegationNotFound</code> at ledger 6500269. No retry was signed or sent. The owner
+              recovered the unused 0.25 test XLM in the token balance and gave up both temporary roles.
+              The two receipts below are for role cleanup.
+            </p>
+            <ul>
+              <li class="receipt">
+                <strong>Renounce clawback</strong>
+                <span class="ledger">Ledger 6500270</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4"
+                  target="_blank"
+                  rel="noopener"
+                  title="66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4"
+                  aria-label="Renounce clawback on Horizon, 66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4"
+                  >66bbb6c3fa…894a2aa4
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+              <li class="receipt">
+                <strong>Renounce freezer</strong>
+                <span class="ledger">Ledger 6500271</span>
+                <a
+                  class="hash"
+                  href="https://horizon-testnet.stellar.org/transactions/cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1"
+                  target="_blank"
+                  rel="noopener"
+                  title="cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1"
+                  aria-label="Renounce freezer on Horizon, cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1"
+                  >cf5086cb15…784c4ae1
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+                <a
+                  href="record/rpc/cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1.json"
+                  target="_blank"
+                  rel="noopener"
+                  >Archive <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+                ></a>
+              </li>
+            </ul>
+            <div class="evidence">
+              <a href="record/checks/unfrozen.json" target="_blank" rel="noopener"
+                >Frozen · false <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/retry-b.json" target="_blank" rel="noopener"
+                >B · #3504 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg></a
+              ><a href="record/checks/roles.json" target="_blank" rel="noopener"
+                >Roles · [] <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section aria-labelledby="reading">
+        <div class="reader">
+          <h2 id="reading">Live mandate</h2>
+          <div class="select">
+            <select id="contract" aria-label="Contract instance">
+              <option
+                value="demo"
+                data-token="CDJ4GAN3DFVJX4HY5W2S5CFYBQMVAVWEWJH45EV32AJ6VP3SHAQVCQBR"
+                data-transaction="AAAAAgAAAACyGRAR4ob6vze6jurVOOBGSmqso8Y4w/nhVVm192QpbQAAA+gAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB08MBuxlqm/D47bUuiLgMGVBWxLJPzpK70BPqv3I4IVEAAAALZ2V0X21hbmRhdGUAAAAAAgAAABIAAAAAAAAAALIZEBHihvq/N7qO6tU44EZKaqyjxjjD+eFVWbX3ZCltAAAAEgAAAAAAAAAAN5mwOYsbTodtrcbDmBeBjLvfbfNasCWRCScXbH8HGUgAAAAAAAAAAAAAAAA="
+                data-owner="GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA"
+                data-agent="GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+              >
+                Demo instance
+              </option>
+              <option
+                value="fixed"
+                data-token="CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+                data-transaction="AAAAAgAAAACyGRAR4ob6vze6jurVOOBGSmqso8Y4w/nhVVm192QpbQAAA+gAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABobFALnmHKhQjUWbhHE5VI6tuDZOd+rv8C4fMMsaaBe8AAAALZ2V0X21hbmRhdGUAAAAAAgAAABIAAAAAAAAAALIZEBHihvq/N7qO6tU44EZKaqyjxjjD+eFVWbX3ZCltAAAAEgAAAAAAAAAAN5mwOYsbTodtrcbDmBeBjLvfbfNasCWRCScXbH8HGUgAAAAAAAAAAAAAAAA="
+                data-owner="GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA"
+                data-agent="GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+              >
+                Fixed · CCQ3…A56
+              </option></select
+            ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down" /></svg>
+          </div>
+          <button id="read" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#refresh" /></svg
+            ><span>Read from Testnet</span>
+          </button>
+        </div>
+        <div id="result" role="status" aria-live="polite"></div>
+      </section>
+      <noscript
+        >Enable JavaScript to copy the command or query Testnet. The recorded run and its receipts work
+        without it.</noscript
+      >
+    </main>
+    <footer>Public test keys only. No real funds.</footer>
+  </body>
+</html>

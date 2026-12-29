@@ -1,0 +1,92 @@
+BlindCap | scripted run | Stellar TESTNET only | public test keys only
+RPC and Horizon confirmed Testnet.
+alice GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA
+agent GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y
+bob GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC
+charlie GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J
+01 Deploy the fixed code. Owner = admin. Deposit 1 test XLM.
+demo deploy hostFunctionTypeCreateContractV2 SUCCESS 6500246 543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782
+https://horizon-testnet.stellar.org/transactions/543017d9f12a484adcbca785360b8efe2b4a588a7d6213af18d6c5906f2d3782
+Instance CDJ4GAN3DFVJX4HY5W2S5CFYBQMVAVWEWJH45EV32AJ6VP3SHAQVCQBR Wasm SHA-256 f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8
+Generating and verifying register proof for alice
+Submitting register_alice as alice
+demo register_alice register SUCCESS 6500248 a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766
+https://horizon-testnet.stellar.org/transactions/a5538c8cdc58e01b6a23736a638e6656524889fca704f3781444a009cf06a766
+Generating and verifying register proof for agent
+Submitting register_agent as agent
+demo register_agent register SUCCESS 6500250 0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9
+https://horizon-testnet.stellar.org/transactions/0050472c03906ec547c6915dc25c1ee075e3105451ac3ad12602679dbd24f4e9
+Generating and verifying register proof for bob
+Submitting register_bob as bob
+demo register_bob register SUCCESS 6500252 dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08
+https://horizon-testnet.stellar.org/transactions/dd0e760c5e4974ddaa9676e41aa914bde662755dfc39ea1b1f21aa6c2cc60d08
+Generating and verifying register proof for charlie
+Submitting register_charlie as charlie
+demo register_charlie register SUCCESS 6500253 6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871
+https://horizon-testnet.stellar.org/transactions/6c1fd95597e97682717fe39c6f9f8d5fd96c1c2d39858e170219f8a0d76a5871
+Submitting deposit as alice
+demo deposit deposit SUCCESS 6500254 93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4
+https://horizon-testnet.stellar.org/transactions/93dffa244cc73845f27d0c97d208c2a8bd91aad3629cbbe7ce8aa466c221d6d4
+Submitting merge as alice
+demo merge merge SUCCESS 6500255 0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b
+https://horizon-testnet.stellar.org/transactions/0169e471715003ef5a5f713d17bf388963253632c3700b199a30375816f63e2b
+READ get_mandate None (scvVoid) ledger 6500255
+02 Set mandate to B only.
+Submitting set_mandate as alice
+demo set_mandate set_mandate SUCCESS 6500256 98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b
+https://horizon-testnet.stellar.org/transactions/98d05eaae64e63dc895a098340642d03f41a8c6b57b17401cd52b72fa8721a2b
+READ get_mandate ["GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"] ledger 6500256
+03 Grant 0.4 test XLM to the agent. Generating set_spender proof.
+Submitting set_spender as alice
+demo set_spender set_spender SUCCESS 6500258 506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01
+https://horizon-testnet.stellar.org/transactions/506ccd38f883a2db534ff63146301c0eccd2e483c4eceebe4905e69ecd6edc01
+READ active allowance 4000000 stroops
+04 Pay B 0.15 test XLM. Generating spender_transfer proof.
+Submitting pay_b as agent
+demo pay_b confidential_transfer_from SUCCESS 6500260 48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c
+https://horizon-testnet.stellar.org/transactions/48934def1cc5a33690b056f4d084c37a9fa581461524afcf7370732d2f98c84c
+READ B received 1500000 stroops. Remaining 2500000 stroops
+05 Try the same amount to C. Generating a fresh proof.
+checks/deny-c rpc-simulate #3702 ledger 6500261
+SIMULATION ONLY VendorNotAllowed #3702 no signature, no broadcast
+READ get_mandate ["GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"] ledger 6500262
+SIMULATION ONLY B retry accepted before revocation at 6500263 no broadcast
+READ persistent MandatePolicy [B] ledger 6500263
+06 Grant freezer and clawback to the owner/admin. Freeze and force revoke.
+Submitting grant_freezer as alice
+demo grant_freezer grant_role SUCCESS 6500264 72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3
+https://horizon-testnet.stellar.org/transactions/72c0eb869ba493dbd867c4d976d17c0a541d74e4578d26b7e67ba4b9171d38f3
+Submitting grant_clawback as alice
+demo grant_clawback grant_role SUCCESS 6500265 2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03
+https://horizon-testnet.stellar.org/transactions/2ccbe441645bc9177b6689bec7877b292d552b6606a48f9ff277cd75d894cb03
+Submitting freeze as alice
+demo freeze freeze SUCCESS 6500266 e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab
+https://horizon-testnet.stellar.org/transactions/e7be57046c3674ac4d0080498e0fa776f0973ca2abe149cc7356c203abd13fab
+Submitting force_revoke as alice
+demo force_revoke force_revoke_spender SUCCESS 6500267 933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244
+https://horizon-testnet.stellar.org/transactions/933ef50d3a45a623388eea3d40ecfc1a4af278727942f9a88e5548a84ca1b244
+READ get_mandate None (scvVoid) ledger 6500267
+READ persistent MandatePolicy entries: [] ledger 6500267
+READ force_revoke_spender metadata removed Delegation and MandatePolicy for this pair
+READ is_spender false ledger 6500267
+READ is_frozen true ledger 6500267
+checks/frozen-b rpc-simulate #3601 ledger 6500267
+SIMULATION ONLY AccountFrozen #3601 no signature, no broadcast
+Submitting unfreeze as alice
+demo unfreeze unfreeze SUCCESS 6500269 39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126
+https://horizon-testnet.stellar.org/transactions/39453cb8095e7d581b6c0cdc3cf295c4e09cbcf7b41540d3cc705f7bc1973126
+READ is_frozen false ledger 6500269
+07 Retry B after unfreezing, with the same arguments as the accepted simulation.
+checks/retry-b rpc-simulate #3504 ledger 6500269
+SIMULATION ONLY DelegationNotFound #3504 no signature, no broadcast
+Submitting remove_clawback as alice
+demo remove_clawback renounce_role SUCCESS 6500270 66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4
+https://horizon-testnet.stellar.org/transactions/66bbb6c3fa3d7b1bcd3d9c20683b00dfdd246095cddbfd19d4ec45bc894a2aa4
+Submitting remove_freezer as alice
+demo remove_freezer renounce_role SUCCESS 6500271 cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1
+https://horizon-testnet.stellar.org/transactions/cf5086cb151e9865fe664396ffa2bda4083fc06104818b8e5377773d784c4ae1
+READ get_existing_roles [] ledger 6500271
+READ final owner 8500000 stroops. B 1500000 C 0. Total 10000000
+READ demo get_mandate AAAAAQ== ledger 6500271
+READ fixed get_mandate AAAAAQ== ledger 6500271
+PASS 17 confirmed transactions. RPC simulations and reads excluded.

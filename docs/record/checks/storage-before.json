@@ -1,0 +1,23 @@
+{
+  "params": {
+    "keys": [
+      "AAAABgAAAAHTwwG7GWqb8PjttS6IuAwZUFbEsk/OkrvQE+q/cjghUQAAABAAAAABAAAAAwAAAA8AAAANTWFuZGF0ZVBvbGljeQAAAAAAABIAAAAAAAAAALIZEBHihvq/N7qO6tU44EZKaqyjxjjD+eFVWbX3ZCltAAAAEgAAAAAAAAAAN5mwOYsbTodtrcbDmBeBjLvfbfNasCWRCScXbH8HGUgAAAAB"
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAABgAAAAHTwwG7GWqb8PjttS6IuAwZUFbEsk/OkrvQE+q/cjghUQAAABAAAAABAAAAAwAAAA8AAAANTWFuZGF0ZVBvbGljeQAAAAAAABIAAAAAAAAAALIZEBHihvq/N7qO6tU44EZKaqyjxjjD+eFVWbX3ZCltAAAAEgAAAAAAAAAAN5mwOYsbTodtrcbDmBeBjLvfbfNasCWRCScXbH8HGUgAAAAB",
+          "xdr": "AAAABgAAAAAAAAAB08MBuxlqm/D47bUuiLgMGVBWxLJPzpK70BPqv3I4IVEAAAAQAAAAAQAAAAMAAAAPAAAADU1hbmRhdGVQb2xpY3kAAAAAAAASAAAAAAAAAACyGRAR4ob6vze6jurVOOBGSmqso8Y4w/nhVVm192QpbQAAABIAAAAAAAAAADeZsDmLG06Hba3Gw5gXgYy7323zWrAlkQknF2x/BxlIAAAAAQAAABAAAAABAAAAAQAAABIAAAAAAAAAAJs4Pe8AxwD30LradsNxtOmOuoThkumcvgmKUPC97nYL",
+          "lastModifiedLedgerSeq": 6500256,
+          "liveUntilLedgerSeq": 9610659,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 6500263
+    }
+  }
+}
