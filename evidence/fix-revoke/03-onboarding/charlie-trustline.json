@@ -1,0 +1,22 @@
+{
+  "params": {
+    "keys": [
+      "AAAAAQAAAAC+ANLYrZ4tjbqWdmmzyvuN8lNOGkQoWmksThtiZgFaHgAAAAFDT05GAAAAALvvKXHaN/J3tN+YO6ZOzwV+6SKK6QebRfJv6D19wkSP"
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAAAQAAAAC+ANLYrZ4tjbqWdmmzyvuN8lNOGkQoWmksThtiZgFaHgAAAAFDT05GAAAAALvvKXHaN/J3tN+YO6ZOzwV+6SKK6QebRfJv6D19wkSP",
+          "xdr": "AAAAAQAAAAC+ANLYrZ4tjbqWdmmzyvuN8lNOGkQoWmksThtiZgFaHgAAAAFDT05GAAAAALvvKXHaN/J3tN+YO6ZOzwV+6SKK6QebRfJv6D19wkSPAAAAAAAAAAB//////////wAAAAEAAAAA",
+          "lastModifiedLedgerSeq": 6483002,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 6490954
+    }
+  }
+}

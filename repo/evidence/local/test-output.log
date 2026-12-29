@@ -1,0 +1,1393 @@
+examples/confidential/blindcap-token/Cargo.toml: OK
+examples/confidential/blindcap-token/src/lib.rs: OK
+examples/confidential/blindcap-token/src/contract.rs: OK
+examples/confidential/blindcap-token/src/mandate.rs: OK
+Cargo.lock: OK
+target/wasm32v1-none/release/blindcap_token.wasm: OK
+target/wasm32v1-none/release/confidential_compliant_token_example.wasm: OK
+examples/confidential/blindcap-token/src/test.rs: OK
+examples/confidential/blindcap-token/src/test/mandates.rs: OK
+examples/confidential/compliant-token/src/test.rs: OK
+=== STATUS | packages/ diff ===
+      0       0
+=== BlindCap contract tests ===
+2026-12-28T06:25:23Z
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+
+=== SOURCE examples/confidential/compliant-token/src/test.rs ===
+b86f0c8fa45799b1a1f5abbf8b080bf2c23cd683ede2121e3d75f44263fde7c5  examples/confidential/compliant-token/src/test.rs
+extern crate std;
+
+use soroban_sdk::{
+    contract, contractimpl, contracttype,
+    testutils::Address as _,
+    token::StellarAssetClient,
+    xdr::{AccountFlags, ToXdr},
+    Address, Bytes, BytesN, Env, Error, Symbol,
+};
+use stellar_access::access_control::AccessControlError;
+use stellar_confidential::{
+    auditor::{storage as auditor_storage, ConfidentialAuditor, ConfidentialAuditorClient},
+    compliance::{ClawbackData, ComplianceConfig, ComplianceError, Policy},
+    verifier::{CircuitType, ConfidentialVerifier},
+    RegisterData, RegisterPayload, SetSpenderData, SetSpenderPayload, TransferData,
+    TransferPayload, WithdrawData, WithdrawPayload,
+};
+use stellar_contract_utils::crypto::grumpkin::Grumpkin;
+
+use crate::contract::{CompliantTokenContract, CompliantTokenContractClient};
+
+const AUDITOR_ID: u32 = 0;
+
+// ################## MOCK CONTRACTS ##################
+
+#[contract]
+struct MockVerifier;
+
+#[contractimpl(contracttrait)]
+impl ConfidentialVerifier for MockVerifier {
+    fn register_verification_key(_e: &Env, _ct: CircuitType, _vk: Bytes, _op: Address) {}
+
+    fn update_verification_key(_e: &Env, _ct: CircuitType, _vk: Bytes, _op: Address) {}
+
+    fn verify_proof(_e: &Env, _ct: CircuitType, _pi: Bytes, _proof: Bytes) -> bool {
+        true
+    }
+}
+
+#[contract]
+struct MockAuditor;
+
+#[contractimpl(contracttrait)]
+impl ConfidentialAuditor for MockAuditor {
+    fn register_key(e: &Env, auditor_id: u32, point: BytesN<64>, _operator: Address) {
+        auditor_storage::register_key(e, auditor_id, &point);
+    }
+
+    fn rotate_key(_e: &Env, _auditor_id: u32, _new_point: BytesN<64>, _operator: Address) {}
+}
+
+#[contracttype]
+enum MockAllowlistKey {
+    Allowed(Address),
+}
+
+/// Stands in for `examples/confidential/allowlist-policy`, which is a
+/// `cdylib` and cannot be linked into this test.
+#[contract]
+struct MockAllowlist;
+
+#[contractimpl]
+impl MockAllowlist {
+    pub fn allow(e: &Env, account: Address) {
+        e.storage().persistent().set(&MockAllowlistKey::Allowed(account), &());
+    }
+
+    pub fn disallow(e: &Env, account: Address) {
+        e.storage().persistent().remove(&MockAllowlistKey::Allowed(account));
+    }
+}
+
+#[contractimpl]
+impl Policy for MockAllowlist {
+    fn is_authorized(e: Env, account: Address, _token: Address) -> bool {
+        e.storage().persistent().has(&MockAllowlistKey::Allowed(account))
+    }
+}
+
+// ################## SETUP ##################
+
+struct Harness<'a> {
+    e: Env,
+    sac: StellarAssetClient<'a>,
+    verifier: Address,
+    auditor: Address,
+    admin: Address,
+    freezer: Address,
+    config_manager: Address,
+    clawback: Address,
+}
+
+fn setup<'a>() -> Harness<'a> {
+    let e = Env::default();
+    e.mock_all_auths();
+
+    let sac = e.register_stellar_asset_contract_v2(Address::generate(&e));
+    // SAC v2 honors `set_authorized(_, false)` only on a revocable issuer.
+    sac.issuer().set_flag(AccountFlags::RevocableFlag);
+    let sac = StellarAssetClient::new(&e, &sac.address());
+
+    let verifier = e.register(MockVerifier, ());
+    let auditor = e.register(MockAuditor, ());
+    ConfidentialAuditorClient::new(&e, &auditor).register_key(
+        &AUDITOR_ID,
+        &Grumpkin::generator(&e),
+        &Address::generate(&e),
+    );
+
+    Harness {
+        sac,
+        verifier,
+        auditor,
+        admin: Address::generate(&e),
+        freezer: Address::generate(&e),
+        config_manager: Address::generate(&e),
+        clawback: Address::generate(&e),
+        e,
+    }
+}
+
+impl Harness<'_> {
+    fn deploy(
+        &self,
+        policy: Option<Address>,
+        sac_passthrough: bool,
+    ) -> CompliantTokenContractClient<'_> {
+        let address = self.e.register(
+            CompliantTokenContract,
+            (
+                self.admin.clone(),
+                self.sac.address.clone(),
+                self.verifier.clone(),
+                self.auditor.clone(),
+                ComplianceConfig { policy, sac_passthrough },
+            ),
+        );
+        let token = CompliantTokenContractClient::new(&self.e, &address);
+        token.grant_role(&self.freezer, &Symbol::new(&self.e, "freezer"), &self.admin);
+        token.grant_role(
+            &self.config_manager,
+            &Symbol::new(&self.e, "config_manager"),
+            &self.admin,
+        );
+        token.grant_role(&self.clawback, &Symbol::new(&self.e, "clawback"), &self.admin);
+        token
+    }
+
+    fn allowlist(&self) -> MockAllowlistClient<'_> {
+        MockAllowlistClient::new(&self.e, &self.e.register(MockAllowlist, ()))
+    }
+}
+
+fn register(token: &CompliantTokenContractClient, account: &Address) {
+    token.register(account, &AUDITOR_ID, &register_data(&token.env));
+}
+
+fn fund(h: &Harness, token: &CompliantTokenContractClient, account: &Address, amount: i128) {
+    h.sac.mint(account, &amount);
+    token.deposit(account, account, &amount);
+    token.merge(account);
+}
+
+fn field(e: &Env) -> BytesN<32> {
+    BytesN::from_array(e, &[0u8; 32])
+}
+
+fn register_data(e: &Env) -> Bytes {
+    RegisterData {
+        payload: RegisterPayload { y: Grumpkin::generator(e), pvk: Grumpkin::generator(e) },
+        proof: Bytes::new(e),
+    }
+    .to_xdr(e)
+}
+
+fn withdraw_data(e: &Env) -> Bytes {
+    WithdrawData {
+        payload: WithdrawPayload {
+            c_spend_new: Grumpkin::generator(e),
+            b_tilde: field(e),
+            r_e_point: Grumpkin::generator(e),
+            sigma: field(e),
+            b_tilde_aud_s: field(e),
+            r_tilde_aud_s: field(e),
+        },
+        proof: Bytes::new(e),
+    }
+    .to_xdr(e)
+}
+
+fn transfer_data(e: &Env) -> Bytes {
+    TransferData {
+        payload: TransferPayload {
+            c_spend_new: Grumpkin::generator(e),
+            c_transfer: Grumpkin::generator(e),
+            r_e_point: Grumpkin::generator(e),
+            v_tilde: field(e),
+            b_tilde: field(e),
+            sigma: field(e),
+            v_tilde_aud_r: field(e),
+            r_tilde_aud_r: field(e),
+            v_tilde_aud_s: field(e),
+            b_tilde_aud_s: field(e),
+            r_tilde_aud_s: field(e),
+        },
+        proof: Bytes::new(e),
+    }
+    .to_xdr(e)
+}
+
+/// Leaves `C_spend' = G` and escrows `C_a = G`.
+fn set_spender_data(e: &Env) -> Bytes {
+    SetSpenderData {
+        payload: SetSpenderPayload {
+            c_spend_new: Grumpkin::generator(e),
+            c_a: Grumpkin::generator(e),
+            escrowed_dvk: Grumpkin::generator(e),
+            b_tilde: field(e),
+            a_tilde: field(e),
+            r_e_point: Grumpkin::generator(e),
+            sigma: field(e),
+            sigma_a: field(e),
+            v_tilde_aud_s: field(e),
+            b_tilde_aud_s: field(e),
+            r_tilde_aud_s: field(e),
+            r_a_tilde_aud_s: field(e),
+        },
+        proof: Bytes::new(e),
+    }
+    .to_xdr(e)
+}
+
+fn clawback_data(e: &Env) -> Bytes {
+    ClawbackData { proof: Bytes::new(e) }.to_xdr(e)
+}
+
+fn unauthorized() -> Error {
+    AccessControlError::Unauthorized.into()
+}
+
+// ################## FREEZE ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3601)")]
+fn frozen_account_cannot_deposit() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    register(&token, &alice);
+    h.sac.mint(&alice, &100);
+    token.freeze(&alice, &h.freezer);
+
+    token.deposit(&alice, &alice, &100);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3601)")]
+fn frozen_account_cannot_transfer() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    register(&token, &alice);
+    register(&token, &bob);
+    fund(&h, &token, &alice, 100);
+    token.freeze(&alice, &h.freezer);
+
+    token.confidential_transfer(&alice, &bob, &transfer_data(&h.e));
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3601)")]
+fn frozen_account_cannot_withdraw() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    register(&token, &alice);
+    fund(&h, &token, &alice, 100);
+    token.freeze(&alice, &h.freezer);
+
+    token.withdraw(&alice, &alice, &40, &withdraw_data(&h.e));
+}
+
+#[test]
+fn unfreeze_restores_a_frozen_account() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    register(&token, &alice);
+    register(&token, &bob);
+    h.sac.mint(&alice, &100);
+
+    token.freeze(&alice, &h.freezer);
+    assert!(token.is_frozen(&alice));
+    token.unfreeze(&alice, &h.freezer);
+    assert!(!token.is_frozen(&alice));
+
+    token.deposit(&alice, &alice, &100);
+    token.merge(&alice);
+    token.confidential_transfer(&alice, &bob, &transfer_data(&h.e));
+    token.withdraw(&alice, &alice, &40, &withdraw_data(&h.e));
+    assert_eq!(h.sac.balance(&alice), 40);
+    assert_eq!(h.sac.balance(&token.address), 60);
+}
+
+// ################## POLICY ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3602)")]
+fn unlisted_account_cannot_register() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+
+    register(&token, &Address::generate(&h.e));
+}
+
+#[test]
+fn listed_account_registers() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    allowlist.allow(&alice);
+
+    register(&token, &alice);
+
+    assert_eq!(token.confidential_balance(&alice).auditor_id, AUDITOR_ID);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3602)")]
+fn disallowed_account_cannot_send() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    allowlist.allow(&alice);
+    allowlist.allow(&bob);
+    register(&token, &alice);
+    register(&token, &bob);
+    fund(&h, &token, &alice, 100);
+    allowlist.disallow(&alice);
+
+    token.confidential_transfer(&alice, &bob, &transfer_data(&h.e));
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3602)")]
+fn disallowed_account_cannot_receive() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    allowlist.allow(&alice);
+    allowlist.allow(&bob);
+    register(&token, &alice);
+    register(&token, &bob);
+    fund(&h, &token, &alice, 100);
+    allowlist.disallow(&bob);
+
+    token.confidential_transfer(&alice, &bob, &transfer_data(&h.e));
+}
+
+// ################## SPENDER GATING ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3602)")]
+fn set_spender_to_denied_spender_fails() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let spender = Address::generate(&h.e);
+    allowlist.allow(&alice);
+    allowlist.allow(&spender);
+    register(&token, &alice);
+    register(&token, &spender);
+    fund(&h, &token, &alice, 100);
+    allowlist.disallow(&spender);
+
+    token.set_spender(&alice, &spender, &1_000, &set_spender_data(&h.e));
+}
+
+#[test]
+fn revoke_spender_succeeds_after_spender_is_denied() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let spender = Address::generate(&h.e);
+    allowlist.allow(&alice);
+    allowlist.allow(&spender);
+    register(&token, &alice);
+    register(&token, &spender);
+    fund(&h, &token, &alice, 100);
+    token.set_spender(&alice, &spender, &1_000, &set_spender_data(&h.e));
+    allowlist.disallow(&spender);
+
+    token.revoke_spender(&alice, &spender);
+
+    assert!(!token.is_spender(&alice, &spender));
+}
+
+// ################## SAC PASSTHROUGH ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3603)")]
+fn sac_deauthorized_account_is_blocked() {
+    let h = setup();
+    let token = h.deploy(None, true);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    register(&token, &alice);
+    register(&token, &bob);
+    fund(&h, &token, &alice, 100);
+    h.sac.set_authorized(&alice, &false);
+
+    token.confidential_transfer(&alice, &bob, &transfer_data(&h.e));
+}
+
+// ################## CONFIG ROTATION ##################
+
+#[test]
+fn set_compliance_config_replaces_the_policy() {
+    let h = setup();
+    let old_policy = h.allowlist();
+    let new_policy = h.allowlist();
+    let token = h.deploy(Some(old_policy.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    old_policy.allow(&alice);
+    new_policy.allow(&bob);
+
+    let config =
+        ComplianceConfig { policy: Some(new_policy.address.clone()), sac_passthrough: false };
+    token.set_compliance_config(&config, &h.config_manager);
+
+    assert_eq!(token.compliance_config(), Some(config));
+    assert_eq!(
+        token.try_register(&alice, &AUDITOR_ID, &register_data(&h.e)),
+        Err(Ok(ComplianceError::NotAuthorizedByPolicy.into()))
+    );
+    register(&token, &bob);
+}
+
+#[test]
+fn policy_none_disables_the_policy_gate() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+
+    token.set_compliance_config(
+        &ComplianceConfig { policy: None, sac_passthrough: false },
+        &h.config_manager,
+    );
+
+    register(&token, &alice);
+}
+
+// ################## ROLE SEPARATION ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #2000)")]
+fn freezer_cannot_clawback() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    register(&token, &alice);
+    fund(&h, &token, &alice, 100);
+    token.freeze(&alice, &h.freezer);
+
+    token.clawback(&alice, &10, &None, &clawback_data(&h.e), &h.freezer);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #2000)")]
+fn freezer_cannot_set_compliance_config() {
+    let h = setup();
+    let token = h.deploy(None, false);
+
+    token.set_compliance_config(
+        &ComplianceConfig { policy: None, sac_passthrough: true },
+        &h.freezer,
+    );
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #2000)")]
+fn clawback_holder_cannot_freeze() {
+    let h = setup();
+    let token = h.deploy(None, false);
+
+    token.freeze(&Address::generate(&h.e), &h.clawback);
+}
+
+#[test]
+fn caller_without_a_role_is_rejected() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    let spender = Address::generate(&h.e);
+    let config = ComplianceConfig { policy: None, sac_passthrough: false };
+
+    for caller in [h.admin.clone(), Address::generate(&h.e)] {
+        assert_eq!(token.try_freeze(&alice, &caller), Err(Ok(unauthorized())));
+        assert_eq!(token.try_unfreeze(&alice, &caller), Err(Ok(unauthorized())));
+        assert_eq!(token.try_set_compliance_config(&config, &caller), Err(Ok(unauthorized())));
+        assert_eq!(
+            token.try_clawback(&alice, &10, &None, &clawback_data(&h.e), &caller),
+            Err(Ok(unauthorized()))
+        );
+        assert_eq!(
+            token.try_force_revoke_spender(&alice, &spender, &caller),
+            Err(Ok(unauthorized()))
+        );
+    }
+}
+
+// ################## CLAWBACK ##################
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3604)")]
+fn clawback_on_unfrozen_account_fails() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    register(&token, &alice);
+    fund(&h, &token, &alice, 100);
+
+    token.clawback(&alice, &10, &None, &clawback_data(&h.e), &h.clawback);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3606)")]
+fn clawback_to_the_token_address_fails() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    register(&token, &alice);
+    fund(&h, &token, &alice, 100);
+    token.freeze(&alice, &h.freezer);
+
+    token.clawback(&alice, &10, &Some(token.address.clone()), &clawback_data(&h.e), &h.clawback);
+}
+
+#[test]
+fn force_revoke_spender_folds_the_allowance_into_spendable() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    let spender = Address::generate(&h.e);
+    register(&token, &alice);
+    register(&token, &spender);
+    fund(&h, &token, &alice, 100);
+    token.set_spender(&alice, &spender, &1_000, &set_spender_data(&h.e));
+    token.freeze(&alice, &h.freezer);
+
+    token.force_revoke_spender(&alice, &spender, &h.clawback);
+
+    let g = Grumpkin::generator(&h.e);
+    assert_eq!(
+        token.confidential_balance(&alice).spendable_commitment,
+        Grumpkin::add(&h.e, &g, &g)
+    );
+    assert!(token.try_get_spender_delegation(&alice, &spender).is_err());
+}
+
+#[test]
+fn clawback_nonce_advances_per_seizure() {
+    let h = setup();
+    let token = h.deploy(None, false);
+    let alice = Address::generate(&h.e);
+    let destination = Address::generate(&h.e);
+    register(&token, &alice);
+    fund(&h, &token, &alice, 100);
+    token.freeze(&alice, &h.freezer);
+    assert_eq!(token.clawback_nonce(&alice), 0);
+
+    token.clawback(&alice, &30, &None, &clawback_data(&h.e), &h.clawback);
+    assert_eq!(token.clawback_nonce(&alice), 1);
+
+    token.clawback(&alice, &20, &Some(destination.clone()), &clawback_data(&h.e), &h.clawback);
+    assert_eq!(token.clawback_nonce(&alice), 2);
+
+    let g = Grumpkin::generator(&h.e);
+    assert_eq!(
+        token.confidential_balance(&alice).spendable_commitment,
+        Grumpkin::mul(&h.e, &g, 50)
+    );
+    assert_eq!(h.sac.balance(&destination), 20);
+    assert_eq!(h.sac.balance(&token.address), 80);
+}
+
+// ################## SHARED REGISTRY ##################
+
+#[test]
+fn one_allowlist_gates_two_tokens() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token_a = h.deploy(Some(allowlist.address.clone()), false);
+    let token_b = h.deploy(Some(allowlist.address.clone()), false);
+    let alice = Address::generate(&h.e);
+    let bob = Address::generate(&h.e);
+    allowlist.allow(&alice);
+
+    register(&token_a, &alice);
+    register(&token_b, &alice);
+    for token in [&token_a, &token_b] {
+        assert_eq!(
+            token.try_register(&bob, &AUDITOR_ID, &register_data(&h.e)),
+            Err(Ok(ComplianceError::NotAuthorizedByPolicy.into()))
+        );
+    }
+
+    allowlist.allow(&bob);
+    register(&token_a, &bob);
+    register(&token_b, &bob);
+}
+
+=== END SOURCE examples/confidential/compliant-token/src/test.rs ===
+
+=== SOURCE examples/confidential/blindcap-token/src/test.rs ===
+1b1f95f5bf79e783a57117e0b49897ce06f2df984b4296580d683bca9184a725  examples/confidential/blindcap-token/src/test.rs
+// Compile all upstream cases and their harness against the fork.
+include!("../../compliant-token/src/test.rs");
+
+use soroban_sdk::{testutils::Events, xdr::FromXdr};
+use stellar_confidential::{SpenderTransferData, SpenderTransferPayload};
+
+use crate::contract::BlindCapTokenContractClient as Token;
+
+fn listed(token: &Token, allowlist: &MockAllowlistClient) -> Address {
+    let account = Address::generate(&token.env);
+    allowlist.allow(&account);
+    register(token, &account);
+    account
+}
+
+// With mocked proofs, keep the fixture commitments balanced. Each grant moves
+// 2G to escrow and the first payment spends G, leaving G to revoke.
+fn grant(token: &Token, owner: &Address, spender: &Address) {
+    let e = &token.env;
+    let mut data = SetSpenderData::from_xdr(e, &set_spender_data(e)).unwrap();
+    let balance = token.confidential_balance(owner);
+    data.payload.c_a = Grumpkin::mul(e, &Grumpkin::generator(e), 2);
+    data.payload.c_spend_new = Grumpkin::sub(e, &balance.spendable_commitment, &data.payload.c_a);
+    token.set_spender(owner, spender, &1_000, &data.to_xdr(e));
+}
+
+fn payment_data(e: &Env) -> Bytes {
+    SpenderTransferData {
+        payload: SpenderTransferPayload {
+            c_a_new: Grumpkin::generator(e),
+            c_transfer: Grumpkin::generator(e),
+            r_e_point: Grumpkin::generator(e),
+            v_tilde: field(e),
+            a_tilde_new: BytesN::from_array(e, &[1; 32]),
+            sigma_a_new: BytesN::from_array(e, &[2; 32]),
+            v_tilde_aud_r: field(e),
+            r_tilde_aud_r: field(e),
+            v_tilde_aud_s: field(e),
+            a_tilde_aud_s: field(e),
+            r_tilde_aud_s: field(e),
+        },
+        proof: Bytes::new(e),
+    }
+    .to_xdr(e)
+}
+
+fn assert_rejected(token: &Token, owner: &Address, spender: &Address, to: &Address, error: Error) {
+    let allowance = token.get_spender_delegation(owner, spender);
+    let sender = token.confidential_balance(owner);
+    let recipient = token.confidential_balance(to);
+    assert_eq!(
+        token.try_confidential_transfer_from(spender, owner, to, &payment_data(&token.env)),
+        Err(Ok(error))
+    );
+    assert!(token.env.events().all().events().is_empty());
+    assert_eq!(token.get_spender_delegation(owner, spender), allowance);
+    assert_eq!(token.confidential_balance(owner), sender);
+    assert_eq!(token.confidential_balance(to), recipient);
+}
+
+fn assert_paid(token: &Token, owner: &Address, spender: &Address, to: &Address) {
+    let e = &token.env;
+    let before = token.get_spender_delegation(owner, spender);
+    let owner_balance = token.confidential_balance(owner);
+    let received = token.confidential_balance(to).receiving_commitment;
+    token.confidential_transfer_from(spender, owner, to, &payment_data(e));
+    let auths = e.auths();
+    assert_eq!(auths.len(), 1);
+    assert_eq!(auths[0].0, *spender);
+    let after = token.get_spender_delegation(owner, spender);
+    let delta = Grumpkin::sub(e, &before.allowance_commitment, &after.allowance_commitment);
+    assert_eq!(delta, Grumpkin::generator(e));
+    assert_ne!(after.allowance_salt, before.allowance_salt);
+    assert_eq!(token.confidential_balance(owner), owner_balance);
+    assert_eq!(
+        token.confidential_balance(to).receiving_commitment,
+        Grumpkin::add(e, &received, &delta)
+    );
+}
+
+#[test]
+fn unconfigured_spender_payment_debits_escrow_and_credits_recipient() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), true);
+    let owner = listed(&token, &allowlist);
+    let spender = listed(&token, &allowlist);
+    let to = listed(&token, &allowlist);
+    fund(&h, &token, &owner, 5);
+    grant(&token, &owner, &spender);
+
+    assert_paid(&token, &owner, &spender, &to);
+    assert_eq!(h.sac.balance(&token.address), 5);
+}
+
+#[test]
+fn unconfigured_spender_payment_preserves_all_three_oz_gates() {
+    let h = setup();
+    let allowlist = h.allowlist();
+    let token = h.deploy(Some(allowlist.address.clone()), true);
+    let owner = listed(&token, &allowlist);
+    let spender = listed(&token, &allowlist);
+    let to = listed(&token, &allowlist);
+    fund(&h, &token, &owner, 5);
+    grant(&token, &owner, &spender);
+
+    token.freeze(&owner, &h.freezer);
+    assert_rejected(&token, &owner, &spender, &to, ComplianceError::AccountFrozen.into());
+    token.unfreeze(&owner, &h.freezer);
+
+    for account in [&spender, &to] {
+        allowlist.disallow(account);
+        assert_rejected(
+            &token,
+            &owner,
+            &spender,
+            &to,
+            ComplianceError::NotAuthorizedByPolicy.into(),
+        );
+        allowlist.allow(account);
+    }
+
+    h.sac.set_authorized(&to, &false);
+    assert_rejected(&token, &owner, &spender, &to, ComplianceError::NotAuthorizedBySac.into());
+    h.sac.set_authorized(&to, &true);
+    assert_paid(&token, &owner, &spender, &to);
+}
+
+mod mandates;
+
+=== END SOURCE examples/confidential/blindcap-token/src/test.rs ===
+
+=== SOURCE examples/confidential/blindcap-token/src/test/mandates.rs ===
+ece1a0504ea0058bb0494775beae63232ce30ed6aa6df785d162a25babdf2fd6  examples/confidential/blindcap-token/src/test/mandates.rs
+use soroban_sdk::{symbol_short, vec, Vec};
+use stellar_confidential::ConfidentialTokenError;
+
+use super::*;
+use crate::mandate::MandateError;
+
+struct Fixture<'a> {
+    token: Token<'a>,
+    allowlist: MockAllowlistClient<'a>,
+    owner: Address,
+    spender: Address,
+    b: Address,
+    c: Address,
+}
+
+impl<'a> Fixture<'a> {
+    fn new(h: &'a Harness) -> Self {
+        let allowlist = h.allowlist();
+        let token = h.deploy(Some(allowlist.address.clone()), true);
+        let owner = listed(&token, &allowlist);
+        let spender = listed(&token, &allowlist);
+        let b = listed(&token, &allowlist);
+        let c = listed(&token, &allowlist);
+        fund(h, &token, &owner, 6);
+        Self { token, allowlist, owner, spender, b, c }
+    }
+
+    fn grant_for_b(&self) {
+        let recipients = vec![&self.token.env, self.b.clone()];
+        self.token.set_mandate(&self.owner, &self.spender, &recipients);
+        grant(&self.token, &self.owner, &self.spender);
+        assert_eq!(self.token.get_mandate(&self.owner, &self.spender), Some(recipients));
+    }
+}
+
+#[test]
+fn denies_only_c_then_pays_b_from_the_same_live_delegation() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    f.grant_for_b();
+    let t = &f.token;
+    assert!(t.is_spender(&f.owner, &f.spender));
+    for account in [&f.owner, &f.spender, &f.b, &f.c] {
+        assert!(f.allowlist.is_authorized(account, &t.address));
+        assert!(h.sac.authorized(account));
+        assert!(!t.is_frozen(account));
+        assert_eq!(t.confidential_balance(account).auditor_id, AUDITOR_ID);
+    }
+    let policy = t.get_mandate(&f.owner, &f.spender);
+    let b_before = t.confidential_balance(&f.b);
+    assert_rejected(t, &f.owner, &f.spender, &f.c, Error::from_contract_error(3702));
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), policy);
+    assert_eq!(t.confidential_balance(&f.b), b_before);
+    assert_eq!(h.sac.balance(&t.address), 6);
+    assert_paid(t, &f.owner, &f.spender, &f.b);
+    assert_eq!(h.sac.balance(&t.address), 6);
+}
+
+#[test]
+fn oz_gates_take_precedence_even_when_c_is_outside_the_mandate() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    f.grant_for_b();
+    let t = &f.token;
+    let reject = |err: ComplianceError| {
+        assert_rejected(t, &f.owner, &f.spender, &f.c, err.into());
+    };
+    t.freeze(&f.c, &h.freezer);
+    reject(ComplianceError::AccountFrozen);
+    t.unfreeze(&f.c, &h.freezer);
+    f.allowlist.disallow(&f.c);
+    reject(ComplianceError::NotAuthorizedByPolicy);
+    f.allowlist.allow(&f.c);
+    h.sac.set_authorized(&f.c, &false);
+    reject(ComplianceError::NotAuthorizedBySac);
+    h.sac.set_authorized(&f.c, &true);
+    assert_rejected(t, &f.owner, &f.spender, &f.c, MandateError::VendorNotAllowed.into());
+}
+
+fn assert_isolated(f: &Fixture, owner: &Address, spender: &Address) {
+    let t = &f.token;
+    t.set_mandate(owner, spender, &vec![&t.env, f.c.clone()]);
+    grant(t, owner, spender);
+
+    assert_rejected(t, &f.owner, &f.spender, &f.c, MandateError::VendorNotAllowed.into());
+    assert_rejected(t, owner, spender, &f.b, MandateError::VendorNotAllowed.into());
+    assert_paid(t, &f.owner, &f.spender, &f.b);
+    assert_paid(t, owner, spender, &f.c);
+
+    t.revoke_spender(&f.owner, &f.spender);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+    assert_eq!(t.get_mandate(owner, spender), Some(vec![&t.env, f.c.clone()]));
+    assert!(t.is_spender(owner, spender));
+}
+
+#[test]
+fn changing_owner_isolates_policy_for_the_same_spender() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    f.grant_for_b();
+    let other = listed(&f.token, &f.allowlist);
+    fund(&h, &f.token, &other, 6);
+    assert_isolated(&f, &other, &f.spender);
+}
+
+#[test]
+fn changing_spender_isolates_policy_for_the_same_owner() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    f.grant_for_b();
+    let other = listed(&f.token, &f.allowlist);
+    assert_isolated(&f, &f.owner, &other);
+}
+
+#[test]
+fn revoke_recovers_remainder_and_reopening_does_not_inherit_the_list() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    f.grant_for_b();
+    assert_paid(t, &f.owner, &f.spender, &f.b);
+    let balance = t.confidential_balance(&f.owner);
+    let remainder = t.get_spender_delegation(&f.owner, &f.spender).allowance_commitment;
+    assert_eq!(remainder, Grumpkin::generator(&h.e));
+
+    f.allowlist.disallow(&f.spender);
+    t.revoke_spender(&f.owner, &f.spender);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+    assert!(!t.is_spender(&f.owner, &f.spender));
+    assert_eq!(
+        t.confidential_balance(&f.owner).spendable_commitment,
+        Grumpkin::add(&h.e, &balance.spendable_commitment, &remainder)
+    );
+    f.allowlist.allow(&f.spender);
+    assert_eq!(
+        t.try_confidential_transfer_from(&f.spender, &f.owner, &f.b, &payment_data(&h.e)),
+        Err(Ok(ConfidentialTokenError::DelegationNotFound.into()))
+    );
+
+    grant(t, &f.owner, &f.spender);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+    assert_paid(t, &f.owner, &f.spender, &f.c);
+    assert_eq!(h.sac.balance(&t.address), 6);
+}
+
+#[test]
+fn failed_oz_revoke_rolls_back_policy_removal() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    let policy = vec![&h.e, f.b.clone()];
+    t.set_mandate(&f.owner, &f.spender, &policy);
+    // No allowance yet. The hook removes the preconfigured key before OZ
+    // discovers the missing delegation, so rollback must restore the key.
+    assert_eq!(
+        t.try_revoke_spender(&f.owner, &f.spender),
+        Err(Ok(ConfidentialTokenError::DelegationNotFound.into()))
+    );
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(policy));
+    grant(t, &f.owner, &f.spender);
+    assert_rejected(t, &f.owner, &f.spender, &f.c, MandateError::VendorNotAllowed.into());
+}
+
+#[test]
+fn forced_revoke_leaves_a_policy_the_owner_can_clear() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    f.grant_for_b();
+    t.freeze(&f.owner, &h.freezer);
+    t.force_revoke_spender(&f.owner, &f.spender, &h.clawback);
+    assert!(!t.is_spender(&f.owner, &f.spender));
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(vec![&h.e, f.b.clone()]));
+
+    t.clear_mandate(&f.owner, &f.spender);
+    let auths = h.e.auths();
+    assert_eq!(auths.len(), 1);
+    assert_eq!(auths[0].0, f.owner);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+    t.unfreeze(&f.owner, &h.freezer);
+    grant(t, &f.owner, &f.spender);
+    assert_paid(t, &f.owner, &f.spender, &f.c);
+}
+
+#[test]
+fn only_the_owner_can_set_replace_or_clear_the_pair() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    let policy = vec![&h.e, f.b.clone()];
+    h.e.set_auths(&[]);
+    assert!(t.try_set_mandate(&f.owner, &f.spender, &policy).is_err());
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+
+    h.e.mock_all_auths();
+    t.set_mandate(&f.owner, &f.spender, &policy);
+    let auths = h.e.auths();
+    assert_eq!(auths.len(), 1);
+    assert_eq!(auths[0].0, f.owner);
+    h.e.set_auths(&[]);
+    assert!(t.try_set_mandate(&f.owner, &f.spender, &vec![&h.e, f.c]).is_err());
+    assert!(t.try_clear_mandate(&f.owner, &f.spender).is_err());
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(policy));
+}
+
+#[test]
+fn empty_policy_denies_all_and_owner_can_replace_it() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    t.set_mandate(&f.owner, &f.spender, &Vec::new(&h.e));
+    grant(t, &f.owner, &f.spender);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(Vec::new(&h.e)));
+    assert_rejected(t, &f.owner, &f.spender, &f.b, MandateError::VendorNotAllowed.into());
+    t.set_mandate(&f.owner, &f.spender, &vec![&h.e, f.b.clone(), f.c.clone()]);
+    assert_paid(t, &f.owner, &f.spender, &f.c);
+}
+
+#[test]
+fn bounded_distinct_recipients_and_invalid_replacements_are_atomic() {
+    let h = setup();
+    let f = Fixture::new(&h);
+    let t = &f.token;
+    let mut recipients = vec![&h.e, f.b.clone()];
+    for _ in 1..crate::mandate::MAX_RECIPIENTS {
+        recipients.push_back(Address::generate(&h.e));
+    }
+    t.set_mandate(&f.owner, &f.spender, &recipients);
+    let mut too_many = recipients.clone();
+    too_many.push_back(f.c);
+    assert_eq!(
+        t.try_set_mandate(&f.owner, &f.spender, &too_many),
+        Err(Ok(Error::from_contract_error(3700)))
+    );
+    let duplicate = vec![&h.e, f.b.clone(), f.b.clone()];
+    assert_eq!(
+        t.try_set_mandate(&f.owner, &f.spender, &duplicate),
+        Err(Ok(Error::from_contract_error(3705)))
+    );
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(recipients));
+}
+
+#[test]
+fn persistent_policy_renews_on_query_and_payment_even_after_separate_delegation_extension() {
+    use soroban_sdk::testutils::{storage::Persistent, Ledger};
+    use stellar_confidential::ConfidentialTokenStorageKey;
+
+    use crate::mandate::MandateKey;
+
+    let h = setup();
+    let f = Fixture::new(&h);
+    let e = &h.e;
+    let t = &f.token;
+    let key = MandateKey::MandatePolicy(f.owner.clone(), f.spender.clone());
+    let delegation = ConfidentialTokenStorageKey::Delegation(f.owner.clone(), f.spender.clone());
+    let policy_ttl = || e.as_contract(&t.address, || e.storage().persistent().get_ttl(&key));
+    let delegation_ttl =
+        || e.as_contract(&t.address, || e.storage().persistent().get_ttl(&delegation));
+    let advance = || {
+        e.ledger().set_sequence_number(e.ledger().sequence() + 10);
+        e.as_contract(&t.address, || {
+            let max = e.storage().max_ttl();
+            e.storage().persistent().extend_ttl(&delegation, max, max);
+        });
+        assert!(policy_ttl() < delegation_ttl());
+    };
+
+    t.set_mandate(&f.owner, &f.spender, &vec![e, f.b.clone()]);
+    grant(t, &f.owner, &f.spender);
+    assert!(policy_ttl() >= delegation_ttl());
+    advance();
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(vec![e, f.b.clone()]));
+    assert!(policy_ttl() >= delegation_ttl());
+    advance();
+    assert_paid(t, &f.owner, &f.spender, &f.b);
+    assert!(policy_ttl() >= delegation_ttl());
+}
+
+// This verifier is bound by the token constructor. Only SpenderTransfer
+// returns false until the test enables it on the same verifier instance.
+#[contract]
+struct PaymentVerifier;
+
+#[contractimpl]
+impl PaymentVerifier {
+    pub fn enable(e: &Env) {
+        e.storage().instance().set(&symbol_short!("enabled"), &true);
+    }
+}
+
+#[contractimpl(contracttrait)]
+impl ConfidentialVerifier for PaymentVerifier {
+    fn register_verification_key(_e: &Env, _ct: CircuitType, _vk: Bytes, _op: Address) {}
+
+    fn update_verification_key(_e: &Env, _ct: CircuitType, _vk: Bytes, _op: Address) {}
+
+    fn verify_proof(e: &Env, ct: CircuitType, _pi: Bytes, _proof: Bytes) -> bool {
+        ct != CircuitType::SpenderTransfer || e.storage().instance().has(&symbol_short!("enabled"))
+    }
+}
+
+#[test]
+fn d04_p0_spender_transfer_false_returns_3506_preserves_commitments_then_retries() {
+    let mut h = setup();
+    h.verifier = h.e.register(PaymentVerifier, ());
+    let f = Fixture::new(&h);
+    f.grant_for_b();
+    let t = &f.token;
+    let policy = t.get_mandate(&f.owner, &f.spender);
+    let spender_before = t.confidential_balance(&f.spender);
+    let reserve = h.sac.balance(&t.address);
+    assert!(t.is_spender(&f.owner, &f.spender));
+
+    // B passes the original and pair gates. Compare the full delegation
+    // (including commitment, ciphertext and salt) and both account records.
+    assert_rejected(t, &f.owner, &f.spender, &f.b, Error::from_contract_error(3506));
+    assert_eq!(t.confidential_balance(&f.spender), spender_before);
+    assert_eq!(t.get_mandate(&f.owner, &f.spender), policy);
+    assert_eq!(h.sac.balance(&t.address), reserve);
+
+    // The same deterministic XDR now debits G and credits G. This control
+    // catches an inert payload or a rejection unrelated to verification.
+    PaymentVerifierClient::new(&h.e, &h.verifier).enable();
+    assert_paid(t, &f.owner, &f.spender, &f.b);
+    assert_eq!(h.sac.balance(&t.address), reserve);
+}
+
+=== END SOURCE examples/confidential/blindcap-token/src/test/mandates.rs ===
+
+=== NATIVE | cargo test --locked -p blindcap-token ===
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running unittests src/lib.rs (target/debug/build/blindcap-token/ab5b8534444f2a1d/out/blindcap_token-ab5b8534444f2a1d)
+
+running 36 tests
+test test::clawback_holder_cannot_freeze - should panic ... ok
+test test::freezer_cannot_clawback - should panic ... ok
+test test::clawback_on_unfrozen_account_fails - should panic ... ok
+test test::freezer_cannot_set_compliance_config - should panic ... ok
+test test::disallowed_account_cannot_receive - should panic ... ok
+test test::clawback_to_the_token_address_fails - should panic ... ok
+test test::caller_without_a_role_is_rejected ... ok
+test test::frozen_account_cannot_deposit - should panic ... ok
+test test::force_revoke_spender_folds_the_allowance_into_spendable ... ok
+test test::disallowed_account_cannot_send - should panic ... ok
+test test::clawback_nonce_advances_per_seizure ... ok
+test test::listed_account_registers ... ok
+test test::frozen_account_cannot_withdraw - should panic ... ok
+test test::frozen_account_cannot_transfer - should panic ... ok
+test test::mandates::bounded_distinct_recipients_and_invalid_replacements_are_atomic ... ok
+test test::mandates::d04_p0_spender_transfer_false_returns_3506_preserves_commitments_then_retries ... ok
+test test::mandates::empty_policy_denies_all_and_owner_can_replace_it ... ok
+test test::mandates::failed_oz_revoke_rolls_back_policy_removal ... ok
+test test::policy_none_disables_the_policy_gate ... ok
+test test::one_allowlist_gates_two_tokens ... ok
+test test::mandates::denies_only_c_then_pays_b_from_the_same_live_delegation ... ok
+test test::mandates::changing_spender_isolates_policy_for_the_same_owner ... ok
+test test::mandates::only_the_owner_can_set_replace_or_clear_the_pair ... ok
+test test::revoke_spender_succeeds_after_spender_is_denied ... ok
+test test::sac_deauthorized_account_is_blocked - should panic ... ok
+test test::mandates::revoke_recovers_remainder_and_reopening_does_not_inherit_the_list ... ok
+test test::set_compliance_config_replaces_the_policy ... ok
+test test::set_spender_to_denied_spender_fails - should panic ... ok
+test test::mandates::forced_revoke_leaves_a_policy_the_owner_can_clear ... ok
+test test::unlisted_account_cannot_register - should panic ... ok
+test test::mandates::oz_gates_take_precedence_even_when_c_is_outside_the_mandate ... ok
+test test::mandates::changing_owner_isolates_policy_for_the_same_spender ... ok
+test test::mandates::persistent_policy_renews_on_query_and_payment_even_after_separate_delegation_extension ... ok
+test test::unfreeze_restores_a_frozen_account ... ok
+test test::unconfigured_spender_payment_debits_escrow_and_credits_recipient ... ok
+test test::unconfigured_spender_payment_preserves_all_three_oz_gates ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+
+=== BASELINE | cargo test --locked -p confidential-compliant-token-example ===
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+    Finished `test` profile [unoptimized] target(s) in 0.24s
+     Running unittests src/lib.rs (target/debug/build/confidential-compliant-token-example/e554c1ad4e871613/out/confidential_compliant_token_example-e554c1ad4e871613)
+
+running 22 tests
+test test::clawback_on_unfrozen_account_fails - should panic ... ok
+test test::caller_without_a_role_is_rejected ... ok
+test test::frozen_account_cannot_transfer - should panic ... ok
+test test::freezer_cannot_set_compliance_config - should panic ... ok
+test test::clawback_holder_cannot_freeze - should panic ... ok
+test test::frozen_account_cannot_deposit - should panic ... ok
+test test::clawback_nonce_advances_per_seizure ... ok
+test test::clawback_to_the_token_address_fails - should panic ... ok
+test test::frozen_account_cannot_withdraw - should panic ... ok
+test test::listed_account_registers ... ok
+test test::freezer_cannot_clawback - should panic ... ok
+test test::policy_none_disables_the_policy_gate ... ok
+test test::disallowed_account_cannot_receive - should panic ... ok
+test test::one_allowlist_gates_two_tokens ... ok
+test test::force_revoke_spender_folds_the_allowance_into_spendable ... ok
+test test::disallowed_account_cannot_send - should panic ... ok
+test test::set_compliance_config_replaces_the_policy ... ok
+test test::revoke_spender_succeeds_after_spender_is_denied ... ok
+test test::unfreeze_restores_a_frozen_account ... ok
+test test::unlisted_account_cannot_register - should panic ... ok
+test test::sac_deauthorized_account_is_blocked - should panic ... ok
+test test::set_spender_to_denied_spender_fails - should panic ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+=== END NATIVE AND BASELINE ===
+=== REPLAY | Archived pass-through, then deployed release Wasm ===
+Gate (a), archived tag plus the pass-through patch
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling blindcap-token v0.8.0 (<workspace>/target/astra-replay.rcinpl/examples/confidential/blindcap-token)
+    Finished `test` profile [unoptimized] target(s) in 2.03s
+     Running unittests src/lib.rs (<workspace>/target/astra-replay-build/debug/build/blindcap-token/ab5b8534444f2a1d/out/blindcap_token-ab5b8534444f2a1d)
+
+running 24 tests
+test test::clawback_holder_cannot_freeze - should panic ... ok
+test test::freezer_cannot_set_compliance_config - should panic ... ok
+test test::caller_without_a_role_is_rejected ... ok
+test test::clawback_to_the_token_address_fails - should panic ... ok
+test test::frozen_account_cannot_deposit - should panic ... ok
+test test::disallowed_account_cannot_send - should panic ... ok
+test test::clawback_on_unfrozen_account_fails - should panic ... ok
+test test::freezer_cannot_clawback - should panic ... ok
+test test::disallowed_account_cannot_receive - should panic ... ok
+test test::frozen_account_cannot_transfer - should panic ... ok
+test test::force_revoke_spender_folds_the_allowance_into_spendable ... ok
+test test::clawback_nonce_advances_per_seizure ... ok
+test test::frozen_account_cannot_withdraw - should panic ... ok
+test test::listed_account_registers ... ok
+test test::unlisted_account_cannot_register - should panic ... ok
+test test::policy_none_disables_the_policy_gate ... ok
+test test::sac_deauthorized_account_is_blocked - should panic ... ok
+test test::one_allowlist_gates_two_tokens ... ok
+test test::set_compliance_config_replaces_the_policy ... ok
+test test::revoke_spender_succeeds_after_spender_is_denied ... ok
+test test::set_spender_to_denied_spender_fails - should panic ... ok
+test test::unfreeze_restores_a_frozen_account ... ok
+test test::unconfigured_spender_payment_debits_escrow_and_credits_recipient ... ok
+test test::unconfigured_spender_payment_preserves_all_three_oz_gates ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+Gate (c), release Wasm in the local Soroban host
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling blindcap-token v0.8.0 (<workspace>/target/astra-replay.rcinpl/examples/confidential/blindcap-token)
+    Finished `test` profile [unoptimized] target(s) in 2.30s
+     Running unittests src/lib.rs (<workspace>/target/astra-replay-build/debug/build/blindcap-token/ab5b8534444f2a1d/out/blindcap_token-ab5b8534444f2a1d)
+
+running 36 tests
+test test::clawback_nonce_advances_per_seizure ... ok
+test test::freezer_cannot_clawback - should panic ... ok
+test test::frozen_account_cannot_transfer - should panic ... ok
+test test::clawback_holder_cannot_freeze - should panic ... ok
+test test::freezer_cannot_set_compliance_config - should panic ... ok
+test test::disallowed_account_cannot_send - should panic ... ok
+test test::force_revoke_spender_folds_the_allowance_into_spendable ... ok
+test test::disallowed_account_cannot_receive - should panic ... ok
+test test::caller_without_a_role_is_rejected ... ok
+test test::frozen_account_cannot_deposit - should panic ... ok
+test test::clawback_to_the_token_address_fails - should panic ... ok
+test test::clawback_on_unfrozen_account_fails - should panic ... ok
+test test::frozen_account_cannot_withdraw - should panic ... ok
+test test::listed_account_registers ... ok
+test test::mandates::empty_policy_denies_all_and_owner_can_replace_it ... ok
+test test::mandates::persistent_policy_renews_on_query_and_payment_even_after_separate_delegation_extension ... ok
+test test::mandates::forced_revoke_leaves_a_policy_the_owner_can_clear ... ok
+test test::mandates::bounded_distinct_recipients_and_invalid_replacements_are_atomic ... ok
+test test::mandates::changing_owner_isolates_policy_for_the_same_spender ... ok
+test test::mandates::only_the_owner_can_set_replace_or_clear_the_pair ... ok
+test test::mandates::failed_oz_revoke_rolls_back_policy_removal ... ok
+test test::mandates::denies_only_c_then_pays_b_from_the_same_live_delegation ... ok
+test test::mandates::changing_spender_isolates_policy_for_the_same_owner ... ok
+test test::policy_none_disables_the_policy_gate ... ok
+test test::mandates::d04_p0_spender_transfer_false_returns_3506_preserves_commitments_then_retries ... ok
+test test::one_allowlist_gates_two_tokens ... ok
+test test::unlisted_account_cannot_register - should panic ... ok
+test test::mandates::oz_gates_take_precedence_even_when_c_is_outside_the_mandate ... ok
+test test::set_spender_to_denied_spender_fails - should panic ... ok
+test test::unconfigured_spender_payment_debits_escrow_and_credits_recipient ... ok
+test test::set_compliance_config_replaces_the_policy ... ok
+test test::mandates::revoke_recovers_remainder_and_reopening_does_not_inherit_the_list ... ok
+test test::unfreeze_restores_a_frozen_account ... ok
+test test::sac_deauthorized_account_is_blocked - should panic ... ok
+test test::revoke_spender_succeeds_after_spender_is_denied ... ok
+test test::unconfigured_spender_payment_preserves_all_three_oz_gates ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+=== END REPLAY ===

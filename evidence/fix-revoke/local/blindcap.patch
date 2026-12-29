@@ -1,0 +1,173 @@
+diff --git a/examples/confidential/blindcap-token/README.md b/examples/confidential/blindcap-token/README.md
+index 43e5846..3c480ce 100644
+--- a/examples/confidential/blindcap-token/README.md
++++ b/examples/confidential/blindcap-token/README.md
+@@ -9,7 +9,7 @@ An owner can restrict where an agent spends a confidential allowance. The owner
+ | **Scope** | **A manager lists individual addresses for global admission through AllowlistPolicy.** | **The owner chooses recipients for each (owner, spender) pair. Global admission still applies.** |
+ | Checks | Eight ComplianceHooks callbacks | BlindMandateHooks forwards all eight. Spender payments also check the pair's recipient list after compliance. |
+ | Storage | Persistent delegation | A separate persistent MandatePolicy(owner, spender) key holds up to five distinct addresses. |
+-| Revocation | Folds the remaining allowance into the owner's spendable balance | Ordinary revocation deletes that pair's policy in the same invocation. Forced revocation leaves it in place. |
++| Revocation | Folds the remaining allowance into the owner's spendable balance | Both ordinary and forced revocation delete that pair's policy in the same invocation. |
+ | Confidential token | OZ token, auditor and verifier interfaces | The same constructor, proof paths, events and role checks. A new deployment binds its own contract address. No changes under packages/. |
+ 
+ ## Using a mandate
+@@ -19,7 +19,9 @@ An owner can restrict where an agent spends a confidential allowance. The owner
+ 3. Anyone can read `get_mandate(owner, spender)`. An absent entry returns `None` and the original OZ behavior applies. A stored empty list denies every recipient. Writes and successful reads renew the entry to the network maximum TTL, covering independently renewed delegation storage. Delegation expiry still follows OZ's `live_until_ledger`.
+ 4. The agent calls `confidential_transfer_from(spender, owner, to, data)`. A recipient outside the list triggers **#3702**. Prior freeze, global policy and SAC failures retain #3601, #3602 and #3603. The owner can call `revoke_spender` to recover the remainder and remove the policy.
+ 
+-**Forced revocation leaves a policy behind.** OZ `force_revoke_spender` skips the revoke hook. Before reusing that pair, the owner should call `clear_mandate(owner, spender)` or overwrite the policy. Clearing an active pair removes the recipient restriction immediately and keeps its allowance live. Both set and clear require owner authorization.
++**Forced revocation requires a frozen owner and a `clawback` operator.** OZ skips the ordinary revoke hook on this path. After the allowance is reclaimed, BlindCap clears the pair's policy in the same call. A failed revocation preserves the list. After unfreezing, set a new list before granting a fresh allowance if the pair should remain restricted.
++
++**Explicit clearing is independent of revocation.** Calling `clear_mandate(owner, spender)` removes the recipient restriction immediately and keeps any live allowance. Both set and clear require owner authorization.
+ 
+ | Code | Meaning in this build |
+ | --- | --- |
+diff --git a/examples/confidential/blindcap-token/src/contract.rs b/examples/confidential/blindcap-token/src/contract.rs
+index 20bab9b..6b544c3 100644
+--- a/examples/confidential/blindcap-token/src/contract.rs
++++ b/examples/confidential/blindcap-token/src/contract.rs
+@@ -74,7 +74,7 @@ impl BlindCapTokenContract {
+         mandate::get(e, &owner, &spender)
+     }
+ 
+-    /// Remove the policy, including a residual policy after force_revoke_spender.
++    /// Remove the pair's policy. Clearing an absent policy is a no-op.
+     /// On a live delegation this opts the pair out without revoking its allowance.
+     pub fn clear_mandate(e: &Env, owner: Address, spender: Address) {
+         owner.require_auth();
+@@ -123,6 +123,8 @@ impl ConfidentialClawback for BlindCapTokenContract {
+     #[only_role(operator, "clawback")]
+     fn force_revoke_spender(e: &Env, account: Address, spender: Address, operator: Address) {
+         compliance::force_revoke_spender(e, &account, &spender);
++        // OZ skips on_revoke_spender for frozen owners. Clear the same pair atomically.
++        mandate::clear(e, &account, &spender);
+     }
+ }
+ 
+diff --git a/examples/confidential/blindcap-token/src/test/mandates.rs b/examples/confidential/blindcap-token/src/test/mandates.rs
+index bd5c1e8..605f080 100644
+--- a/examples/confidential/blindcap-token/src/test/mandates.rs
++++ b/examples/confidential/blindcap-token/src/test/mandates.rs
+@@ -162,7 +162,7 @@ fn failed_oz_revoke_rolls_back_policy_removal() {
+ }
+ 
+ #[test]
+-fn forced_revoke_leaves_a_policy_the_owner_can_clear() {
++fn forced_revoke_clears_the_policy_and_owner_clear_is_idempotent() {
+     let h = setup();
+     let f = Fixture::new(&h);
+     let t = &f.token;
+@@ -170,7 +170,7 @@ fn forced_revoke_leaves_a_policy_the_owner_can_clear() {
+     t.freeze(&f.owner, &h.freezer);
+     t.force_revoke_spender(&f.owner, &f.spender, &h.clawback);
+     assert!(!t.is_spender(&f.owner, &f.spender));
+-    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(vec![&h.e, f.b.clone()]));
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
+ 
+     t.clear_mandate(&f.owner, &f.spender);
+     let auths = h.e.auths();
+@@ -182,6 +182,104 @@ fn forced_revoke_leaves_a_policy_the_owner_can_clear() {
+     assert_paid(t, &f.owner, &f.spender, &f.c);
+ }
+ 
++#[test]
++fn forced_revoke_blocks_the_old_payee_then_reopens_for_c_only() {
++    let h = setup();
++    let f = Fixture::new(&h);
++    let t = &f.token;
++    f.grant_for_b();
++    assert_paid(t, &f.owner, &f.spender, &f.b);
++    let before = t.confidential_balance(&f.owner).spendable_commitment;
++    let remainder = t.get_spender_delegation(&f.owner, &f.spender).allowance_commitment;
++    let received = t.confidential_balance(&f.b);
++
++    t.freeze(&f.owner, &h.freezer);
++    t.force_revoke_spender(&f.owner, &f.spender, &h.clawback);
++    let auths = h.e.auths();
++    assert_eq!(auths.len(), 1);
++    assert_eq!(auths[0].0, h.clawback);
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
++    assert!(!t.is_spender(&f.owner, &f.spender));
++    assert_eq!(
++        t.confidential_balance(&f.owner).spendable_commitment,
++        Grumpkin::add(&h.e, &before, &remainder)
++    );
++
++    // Unfreeze before the second retry so the freeze gate cannot mask a live delegation.
++    let retry =
++        || t.try_confidential_transfer_from(&f.spender, &f.owner, &f.b, &payment_data(&h.e));
++    assert_eq!(retry(), Err(Ok(ComplianceError::AccountFrozen.into())));
++    t.unfreeze(&f.owner, &h.freezer);
++    assert_eq!(retry(), Err(Ok(ConfidentialTokenError::DelegationNotFound.into())));
++    assert_eq!(t.confidential_balance(&f.b), received);
++
++    let new_list = vec![&h.e, f.c.clone()];
++    t.set_mandate(&f.owner, &f.spender, &new_list);
++    grant(t, &f.owner, &f.spender);
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), Some(new_list));
++    assert_rejected(t, &f.owner, &f.spender, &f.b, MandateError::VendorNotAllowed.into());
++    assert_paid(t, &f.owner, &f.spender, &f.c);
++}
++
++#[test]
++fn forced_revoke_removes_an_empty_list_only_for_the_target_pair() {
++    let h = setup();
++    let f = Fixture::new(&h);
++    let t = &f.token;
++    let other = listed(t, &f.allowlist);
++    let list = vec![&h.e, f.c.clone()];
++    t.set_mandate(&f.owner, &other, &list);
++    t.set_mandate(&other, &f.spender, &list);
++    t.set_mandate(&f.owner, &f.spender, &Vec::new(&h.e));
++    grant(t, &f.owner, &f.spender);
++    assert_rejected(t, &f.owner, &f.spender, &f.b, MandateError::VendorNotAllowed.into());
++    t.freeze(&f.owner, &h.freezer);
++    t.force_revoke_spender(&f.owner, &f.spender, &h.clawback);
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
++    assert_eq!(t.get_mandate(&f.owner, &other), Some(list.clone()));
++    assert_eq!(t.get_mandate(&other, &f.spender), Some(list));
++}
++
++#[test]
++fn failed_forced_revoke_preserves_the_policy() {
++    let h = setup();
++    let f = Fixture::new(&h);
++    let t = &f.token;
++    f.grant_for_b();
++    let policy = t.get_mandate(&f.owner, &f.spender);
++    let delegation = t.get_spender_delegation(&f.owner, &f.spender);
++    assert_eq!(
++        t.try_force_revoke_spender(&f.owner, &f.spender, &h.clawback),
++        Err(Ok(ComplianceError::AccountNotFrozen.into()))
++    );
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), policy);
++    t.freeze(&f.owner, &h.freezer);
++    assert_eq!(t.try_force_revoke_spender(&f.owner, &f.spender, &f.owner), Err(Ok(unauthorized())));
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), policy);
++    assert_eq!(t.get_spender_delegation(&f.owner, &f.spender), delegation);
++
++    let other = listed(t, &f.allowlist);
++    t.set_mandate(&f.owner, &other, &vec![&h.e, f.b.clone()]);
++    assert_eq!(
++        t.try_force_revoke_spender(&f.owner, &other, &h.clawback),
++        Err(Ok(ConfidentialTokenError::DelegationNotFound.into()))
++    );
++    assert_eq!(t.get_mandate(&f.owner, &other), policy);
++}
++
++#[test]
++fn clearing_a_live_mandate_keeps_the_allowance_spendable() {
++    let h = setup();
++    let f = Fixture::new(&h);
++    let t = &f.token;
++    f.grant_for_b();
++    let delegation = t.get_spender_delegation(&f.owner, &f.spender);
++    t.clear_mandate(&f.owner, &f.spender);
++    assert_eq!(t.get_mandate(&f.owner, &f.spender), None);
++    assert_eq!(t.get_spender_delegation(&f.owner, &f.spender), delegation);
++    assert_paid(t, &f.owner, &f.spender, &f.c);
++}
++
+ #[test]
+ fn only_the_owner_can_set_replace_or_clear_the_pair() {
+     let h = setup();

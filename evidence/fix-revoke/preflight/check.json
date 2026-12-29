@@ -1,0 +1,75 @@
+{
+  "priorToken": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+  "deps": {
+    "verifier": "CB7GXCLNPOGD7QYZPRRM6U6WBA4MQNF3MET57YH5DVNGXZAAY7EN6FO5",
+    "underlying": "CBVTGV3L776HIM4COR6ODGJDH2THM7R5CKHWLTHRUZNBSRWIZDCUOAFN",
+    "allowlist": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ",
+    "auditor": "CDXJLO7FNXN65CZLJI2YIOYSNW4SJRIU5AQT4ETEYYAXO7UZ45V226K6"
+  },
+  "queries": {
+    "verifier": {
+      "hash": "d84f4fe48d399b42519573d5a047b437aa6743391244c6d168cbd4a6e4cfcae1",
+      "ledger": 6490910
+    },
+    "underlying": {
+      "hash": null,
+      "ledger": 6490910
+    },
+    "allowlist": {
+      "hash": "c155feb785a2039a7767a7519d5806f0b023ceddd9b899c37197cd1b9a44fa74",
+      "ledger": 6490910
+    },
+    "auditor": {
+      "hash": "f77924a4921f2e568df93c6c7922766cc5c37dafee026dbb42a27a79bc5c62ee",
+      "ledger": 6490910
+    }
+  },
+  "accounts": {
+    "admin": {
+      "publicKey": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+      "localMatches": true,
+      "sequence": "27844101181276171",
+      "stroops": "94947839785"
+    },
+    "issuer": {
+      "publicKey": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+      "localMatches": true,
+      "sequence": "27844109771210753",
+      "stroops": "999999900"
+    },
+    "alice": {
+      "publicKey": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+      "localMatches": true,
+      "sequence": "27844109771210771",
+      "stroops": "993903088",
+      "CONF": "0",
+      "flags": 1
+    },
+    "agent": {
+      "publicKey": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+      "localMatches": true,
+      "sequence": "27844109771210760",
+      "stroops": "997314237",
+      "CONF": "0",
+      "flags": 1
+    },
+    "bob": {
+      "publicKey": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+      "localMatches": true,
+      "sequence": "27844109771210754",
+      "stroops": "999758611",
+      "CONF": "0",
+      "flags": 1
+    },
+    "charlie": {
+      "publicKey": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+      "localMatches": true,
+      "sequence": "27844109771210754",
+      "stroops": "999758632",
+      "CONF": "0",
+      "flags": 1
+    }
+  },
+  "ledger": 6490909,
+  "auditorMatched": true
+}

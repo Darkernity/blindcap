@@ -1,0 +1,19 @@
+2026-12-28T17:19:34.667Z
+CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56
+
+ℹ️  Uploading contract WASM…
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: b32a88265bdc3691b13e1368b3b0e8eb6a36239ea3f1b386875c59a34b72d4f3
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/b32a88265bdc3691b13e1368b3b0e8eb6a36239ea3f1b386875c59a34b72d4f3
+ℹ️  Deploying contract using wasm hash f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d
+🔗 https://lab.stellar.org/r/testnet/contract/CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56
+✅ Deployed!
+
+exit=0

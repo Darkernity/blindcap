@@ -1,0 +1,64 @@
+Read-only replay PASS {
+  token: 'CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56',
+  fromLedger: 6490946,
+  toLedger: 6490994,
+  emptyStores: true,
+  checks: [
+    {
+      txHash: '5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c',
+      ledger: 6490966,
+      type: 'set_spender',
+      match: true
+    },
+    {
+      txHash: '4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd',
+      ledger: 6490969,
+      type: 'spender_transfer',
+      match: true
+    },
+    {
+      txHash: '6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366',
+      ledger: 6490985,
+      type: 'set_spender',
+      match: true
+    },
+    {
+      txHash: 'c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e',
+      ledger: 6490989,
+      type: 'spender_transfer',
+      match: true
+    }
+  ],
+  balances: {
+    alice: {
+      spendable: '170000000',
+      receiving: '0',
+      synced: 6490994,
+      registered: true
+    },
+    agent: {
+      spendable: '0',
+      receiving: '0',
+      synced: 6490994,
+      registered: true
+    },
+    bob: {
+      spendable: '0',
+      receiving: '15000000',
+      synced: 6490994,
+      registered: true
+    },
+    charlie: {
+      spendable: '0',
+      receiving: '15000000',
+      synced: 6490995,
+      registered: true
+    }
+  },
+  paid: 30000000n,
+  total: '200000000',
+  delegation: null,
+  policy: null,
+  frozen: false,
+  activeRoles: []
+}

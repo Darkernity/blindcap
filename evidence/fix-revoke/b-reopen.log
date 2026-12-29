@@ -1,0 +1,9 @@
+Starting b-reopen
+b-reopen set_mandate set_mandate SUCCESS 6490983 93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314
+b-reopen set_spender set_spender SUCCESS 6490985 6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366
+b-reopen/denied rpc-simulate #3702 ledger 6490986
+b-reopen pay confidential_transfer_from SUCCESS 6490989 c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e
+b-reopen dual-channel audit PASS 15000000 25000000
+b-reopen revoke_spender revoke_spender SUCCESS 6490991 a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b
+b-reopen/post-revoke rpc-simulate #3504 ledger 6490992
+b-reopen PASS owner 170000000 folded 25000000 total 200000000

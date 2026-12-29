@@ -1,0 +1,162 @@
+Mon Dec 28 17:18:38 UTC 2026
+Fresh target, stellar --no-cache contract build --locked --package blindcap-token
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/target/astra-home/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=examples/confidential/blindcap-token/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling zmij v1.0.21
+   Compiling serde_json v1.0.150
+   Compiling syn v2.0.117
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.18
+   Compiling strsim v0.11.1
+   Compiling ident_case v1.0.1
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.9
+   Compiling autocfg v1.5.1
+   Compiling typenum v1.20.0
+   Compiling schemars v0.8.22
+   Compiling dyn-clone v1.0.20
+   Compiling darling_core v0.23.0
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling data-encoding v2.11.0
+   Compiling serde_derive v1.0.228
+   Compiling cfg_eval v0.1.2
+   Compiling sha2 v0.10.9
+   Compiling escape-bytes v0.1.1
+   Compiling ethnum v1.5.3
+   Compiling darling_macro v0.23.0
+   Compiling num-traits v0.2.19
+   Compiling darling v0.23.0
+   Compiling semver v1.0.28
+   Compiling serde_with_macros v3.20.0
+   Compiling either v1.16.0
+   Compiling itertools v0.13.0
+   Compiling hashbrown v0.17.1
+   Compiling crate-git-revision v0.0.9
+   Compiling crate-git-revision v0.0.6
+   Compiling stellar-xdr v28.0.0
+   Compiling stellar-strkey v0.0.13
+   Compiling hex v0.4.3
+   Compiling soroban-env-common v28.0.2
+   Compiling thiserror v1.0.69
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.0
+   Compiling num-derive v0.4.2
+   Compiling serde_with v3.20.0
+   Compiling thiserror-impl v1.0.69
+   Compiling prettyplease v0.2.37
+   Compiling fnv v1.0.7
+   Compiling darling_core v0.20.11
+   Compiling wasmparser v0.116.1
+   Compiling byteorder v1.5.0
+   Compiling heapless v0.8.0
+   Compiling base64 v0.22.1
+   Compiling hash32 v0.3.1
+   Compiling darling_macro v0.20.11
+   Compiling stellar-strkey v0.0.16
+   Compiling num-integer v0.1.46
+   Compiling rustc_version v0.4.1
+   Compiling static_assertions v1.1.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling soroban-sdk v28.0.0
+   Compiling num-bigint v0.4.6
+   Compiling darling v0.20.11
+   Compiling macro-string v0.1.4
+   Compiling heck v0.5.0
+   Compiling bytes-lit v0.0.6
+   Compiling visibility v0.1.1
+   Compiling stellar-macros v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/packages/macros)
+   Compiling soroban-spec v28.0.0
+   Compiling soroban-spec-rust v28.0.0
+   Compiling soroban-env-macros v28.0.2
+   Compiling soroban-sdk-macros v28.0.0
+   Compiling soroban-env-guest v28.0.2
+   Compiling soroban-poseidon v28.0.0
+   Compiling ultrahonk_soroban_verifier v0.1.0
+   Compiling stellar-contract-utils v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/packages/contract-utils)
+   Compiling stellar-access v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/packages/access)
+   Compiling stellar-confidential v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/packages/confidential)
+   Compiling blindcap-token v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/examples/confidential/blindcap-token)
+    Finished `release` profile [optimized] target(s) in 43.00s
+ℹ️  Build Summary:
+    Wasm File: target/revoke-release.yka8jb14/wasm32v1-none/release/blindcap_token.wasm (67649 bytes optimized (original size was 77249 bytes))
+    Wasm Hash: f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8
+    Wasm Size: 67649 bytes optimized (original size was 77249 bytes)
+    Exported Functions: 36 found
+      • __constructor
+      • accept_admin_transfer
+      • clawback
+      • clawback_nonce
+      • clear_mandate
+      • compliance_config
+      • confidential_balance
+      • confidential_transfer
+      • confidential_transfer_from
+      • deposit
+      • force_revoke_spender
+      • freeze
+      • get_admin
+      • get_existing_roles
+      • get_mandate
+      • get_role_admin
+      • get_role_member
+      • get_role_member_count
+      • get_spender_delegation
+      • grant_role
+      • has_role
+      • is_frozen
+      • is_spender
+      • merge
+      • register
+      • renounce_admin
+      • renounce_role
+      • revoke_role
+      • revoke_spender
+      • set_compliance_config
+      • set_mandate
+      • set_role_admin
+      • set_spender
+      • transfer_admin_role
+      • unfreeze
+      • withdraw
+✅ Build Complete
+
+Byte-identical 67649 f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8

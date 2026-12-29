@@ -1,0 +1,24 @@
+examples/confidential/blindcap-token/README.md
+examples/confidential/blindcap-token/src/contract.rs
+examples/confidential/blindcap-token/src/test/mandates.rs
+examples/confidential/blindcap-token/src/contract.rs: OK
+examples/confidential/blindcap-token/src/mandate.rs: OK
+examples/confidential/blindcap-token/src/test.rs: OK
+examples/confidential/blindcap-token/src/test/mandates.rs: OK
+Cargo.lock: OK
+repo/scripts/testnet.sh: OK
+repo/scripts/net.mjs: OK
+repo/scripts/deploy.mjs: OK
+repo/scripts/onboard.mjs: OK
+repo/scripts/stage.mjs: OK
+repo/scripts/replay.mjs: OK
+repo/scripts/verify.mjs: OK
+GAP-CHECK original bytes preserved after removing just two additions
+outputs/FIX-REVOKE-REPORT.md 120 links OK
+outputs/TOPTIER/BUIDL-FINAL.md 48 links OK
+outputs/TOPTIER/GAP-CHECK.md 3 links OK
+23/23 transaction rows match raw RPC, fresh readback, TSV and Horizon
+23/23 simulation rows matched, including all 8 raw errors
+Wasm, payment totals, revoked keys, evidence checks OK
+No secret seed or private-key header found in deliverables
+Mon Dec 28 17:30:23 UTC 2026

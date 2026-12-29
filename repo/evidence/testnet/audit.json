@@ -1,0 +1,578 @@
+{
+  "binding": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+  "source": "Testnet",
+  "phases": {
+    "a-control": {
+      "ok": true,
+      "preconditions": {
+        "alice": {
+          "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "agent": {
+          "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "bob": {
+          "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "charlie": {
+          "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        }
+      },
+      "initialPolicy": {
+        "readAt": 6483015,
+        "value": null
+      },
+      "finalPolicy": {
+        "readAt": 6483022,
+        "value": null
+      },
+      "postRevoke": {
+        "local": "DelegationNotFoundError",
+        "simulation": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3504,
+          "latestLedger": 6483022,
+          "evidence": "a-control/post-revoke.json",
+          "hash": null
+        }
+      },
+      "conserved": true,
+      "observed": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "payHash": "2c967060007648edf2221c6fea22c27f6d78954647c915d487a8c545c62f7690",
+        "setSpenderHash": "e19053fa3f1afc0b5aec036270706e9dca120db02f8e428c2eacc667bcdbf8af",
+        "revokeHash": "53bb07a4741dcd3a65794081e3cd922ac94cd573fa3319279a33b62ec8cfc74a",
+        "channelsAgree": true,
+        "verifiedAgentSignature": true,
+        "recipientDeltaMatchesAudit": true,
+        "localExceededByOne": "transfer amount exceeds the allowance",
+        "localLayer": "local-witness",
+        "sacUnchanged": true,
+        "positiveRemainderReturned": true,
+        "residualDelegation": false
+      }
+    },
+    "a-policy": {
+      "ok": true,
+      "preconditions": {
+        "alice": {
+          "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "agent": {
+          "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "bob": {
+          "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "charlie": {
+          "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        }
+      },
+      "initialPolicy": {
+        "readAt": 6483024,
+        "value": null
+      },
+      "policy": {
+        "readAt": 6483026,
+        "value": [
+          "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+        ]
+      },
+      "cleared": {
+        "readAt": 6483034,
+        "value": null,
+        "allowanceBeforeRevoke": "25000000"
+      },
+      "finalPolicy": {
+        "readAt": 6483035,
+        "value": null
+      },
+      "postRevoke": {
+        "local": "DelegationNotFoundError",
+        "simulation": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3504,
+          "latestLedger": 6483035,
+          "evidence": "a-policy/post-revoke.json",
+          "hash": null
+        }
+      },
+      "conserved": true,
+      "observed": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "payHash": "ae9771479ed4b811c5d30133fbd1746a845bc6b6df48355f664f4b5557788d38",
+        "setSpenderHash": "daa0802b498bbd3f3e662d81a1bf25aa07e58322b13839d07c126b0fc969456c",
+        "revokeHash": "a62ff289ce4cb8a0c5999200c66d042fec30ccf0a8acd07cd17d3f2f05e4476d",
+        "channelsAgree": true,
+        "verifiedAgentSignature": true,
+        "recipientDeltaMatchesAudit": true,
+        "localExceededByOne": "transfer amount exceeds the allowance",
+        "localLayer": "local-witness",
+        "sacUnchanged": true,
+        "positiveRemainderReturned": true,
+        "residualDelegation": false
+      },
+      "denied": {
+        "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "proofVerifiedLocally": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483029,
+          "evidence": "a-policy/denied.json",
+          "hash": null
+        },
+        "stateUnchanged": true
+      }
+    },
+    "b": {
+      "ok": true,
+      "preconditions": {
+        "alice": {
+          "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "agent": {
+          "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "bob": {
+          "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "charlie": {
+          "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        }
+      },
+      "initialPolicy": {
+        "readAt": 6483036,
+        "value": null
+      },
+      "policy": {
+        "readAt": 6483038,
+        "value": [
+          "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+        ]
+      },
+      "finalPolicy": {
+        "readAt": 6483046,
+        "value": null
+      },
+      "e2": {
+        "controlLedger": 6483043,
+        "negative": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3506,
+          "latestLedger": 6483043,
+          "evidence": "b/invalid-proof.json",
+          "hash": null
+        },
+        "submitted": false
+      },
+      "postRevoke": {
+        "local": "DelegationNotFoundError",
+        "simulation": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3504,
+          "latestLedger": 6483046,
+          "evidence": "b/post-revoke.json",
+          "hash": null
+        }
+      },
+      "conserved": true,
+      "observed": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "payHash": "3717fd731cbf7aefc7d2f33fe7a7b7ee596e4dbc146144262726f498d688af78",
+        "setSpenderHash": "732b4d1cb4e4f50c918993fc39242289b7d2450cdcfdb9d9b015908049e6c90f",
+        "revokeHash": "bb43cd1fd26e8148106a78a3d0e787507ea14ddf6d514451aaaf19587679e791",
+        "channelsAgree": true,
+        "verifiedAgentSignature": true,
+        "recipientDeltaMatchesAudit": true,
+        "localExceededByOne": "transfer amount exceeds the allowance",
+        "localLayer": "local-witness",
+        "sacUnchanged": true,
+        "positiveRemainderReturned": true,
+        "residualDelegation": false
+      },
+      "denied": {
+        "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "proofVerifiedLocally": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483041,
+          "evidence": "b/denied.json",
+          "hash": null
+        },
+        "stateUnchanged": true
+      }
+    },
+    "b-reopen": {
+      "ok": true,
+      "preconditions": {
+        "alice": {
+          "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "agent": {
+          "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "bob": {
+          "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "charlie": {
+          "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        }
+      },
+      "initialPolicy": {
+        "readAt": 6483048,
+        "value": null
+      },
+      "policy": {
+        "readAt": 6483050,
+        "value": [
+          "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+        ]
+      },
+      "finalPolicy": {
+        "readAt": 6483058,
+        "value": null
+      },
+      "postRevoke": {
+        "local": "DelegationNotFoundError",
+        "simulation": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3504,
+          "latestLedger": 6483058,
+          "evidence": "b-reopen/post-revoke.json",
+          "hash": null
+        }
+      },
+      "conserved": true,
+      "observed": {
+        "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "payHash": "00c1f0a61ccf98762a02d08970e5ba14af44ddc1b108dab3243a06f3016034e4",
+        "setSpenderHash": "4dd5216dad4f94aa283b8fd8e053187292e71fb4a412a0a3977c5d69d84e1834",
+        "revokeHash": "34669ca4d9c9c471d8512c6ca43a3ba901b1a5413d3221970e18d982d9d65eb9",
+        "channelsAgree": true,
+        "verifiedAgentSignature": true,
+        "recipientDeltaMatchesAudit": true,
+        "localExceededByOne": "transfer amount exceeds the allowance",
+        "localLayer": "local-witness",
+        "sacUnchanged": true,
+        "positiveRemainderReturned": true,
+        "residualDelegation": false
+      },
+      "denied": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "proofVerifiedLocally": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483053,
+          "evidence": "b-reopen/denied.json",
+          "hash": null
+        },
+        "stateUnchanged": true
+      }
+    },
+    "boundary": {
+      "ok": true,
+      "preconditions": {
+        "alice": {
+          "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "agent": {
+          "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "bob": {
+          "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        },
+        "charlie": {
+          "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "registered": true,
+          "auditorId": 0,
+          "frozen": false,
+          "allowlisted": true,
+          "sacAuthorized": true
+        }
+      },
+      "initialPolicy": {
+        "readAt": 6483060,
+        "value": null
+      },
+      "policy": {
+        "readAt": 6483061,
+        "value": [
+          "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+          "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+        ]
+      },
+      "limitChecks": {
+        "six": {
+          "list": [
+            "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+            "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+            "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+            "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+            "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+            "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+          ],
+          "rejection": {
+            "layer": "rpc-simulate",
+            "method": "set_mandate",
+            "code": 3700,
+            "latestLedger": 6483061,
+            "evidence": "boundary/six.json",
+            "hash": null
+          },
+          "unchanged": {
+            "readAt": 6483061,
+            "value": [
+              "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+              "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+              "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+              "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+              "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+            ]
+          }
+        },
+        "duplicate": {
+          "list": [
+            "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+            "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+          ],
+          "rejection": {
+            "layer": "rpc-simulate",
+            "method": "set_mandate",
+            "code": 3705,
+            "latestLedger": 6483061,
+            "evidence": "boundary/duplicate.json",
+            "hash": null
+          },
+          "unchanged": {
+            "readAt": 6483061,
+            "value": [
+              "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+              "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+              "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+              "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+              "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+            ]
+          }
+        }
+      },
+      "finalPolicy": {
+        "readAt": 6483071,
+        "value": null
+      },
+      "postRevoke": {
+        "local": "DelegationNotFoundError",
+        "simulation": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3504,
+          "latestLedger": 6483071,
+          "evidence": "boundary/post-revoke.json",
+          "hash": null
+        }
+      },
+      "conserved": true,
+      "observed": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "payHash": "a9f1971faa562cfb803006961ca98fbe5cacf36d55dd09a2a081ba57a1bf938a",
+        "setSpenderHash": "89f57a2db34476b83bb2e1d392fc5af15cdb161ae0a0d3b3cbb51936af4d27a4",
+        "revokeHash": "3b9864cc365c169684e905e858bfcb73d5f845647acb4fb3cfaad406e8bd936f",
+        "channelsAgree": true,
+        "verifiedAgentSignature": true,
+        "recipientDeltaMatchesAudit": true,
+        "localExceededByOne": "transfer amount exceeds the allowance",
+        "localLayer": "local-witness",
+        "sacUnchanged": true,
+        "positiveRemainderReturned": false,
+        "residualDelegation": false,
+        "exactPayment": "f96770edb288b13cac889a672d268e27f9ebcd11930340f11fc7ed07cfeb0174",
+        "settledToZero": true,
+        "exactChannelsAgree": true
+      }
+    }
+  },
+  "replay": {
+    "token": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+    "fromLedger": 6482979,
+    "toLedger": 6483073,
+    "emptyStores": true,
+    "checks": [
+      {
+        "txHash": "e19053fa3f1afc0b5aec036270706e9dca120db02f8e428c2eacc667bcdbf8af",
+        "ledger": 6483018,
+        "type": "set_spender",
+        "match": true
+      },
+      {
+        "txHash": "2c967060007648edf2221c6fea22c27f6d78954647c915d487a8c545c62f7690",
+        "ledger": 6483020,
+        "type": "spender_transfer",
+        "match": true
+      },
+      {
+        "txHash": "daa0802b498bbd3f3e662d81a1bf25aa07e58322b13839d07c126b0fc969456c",
+        "ledger": 6483028,
+        "type": "set_spender",
+        "match": true
+      },
+      {
+        "txHash": "ae9771479ed4b811c5d30133fbd1746a845bc6b6df48355f664f4b5557788d38",
+        "ledger": 6483032,
+        "type": "spender_transfer",
+        "match": true
+      },
+      {
+        "txHash": "732b4d1cb4e4f50c918993fc39242289b7d2450cdcfdb9d9b015908049e6c90f",
+        "ledger": 6483040,
+        "type": "set_spender",
+        "match": true
+      },
+      {
+        "txHash": "3717fd731cbf7aefc7d2f33fe7a7b7ee596e4dbc146144262726f498d688af78",
+        "ledger": 6483044,
+        "type": "spender_transfer",
+        "match": true
+      },
+      {
+        "txHash": "4dd5216dad4f94aa283b8fd8e053187292e71fb4a412a0a3977c5d69d84e1834",
+        "ledger": 6483052,
+        "type": "set_spender",
+        "match": true
+      },
+      {
+        "txHash": "00c1f0a61ccf98762a02d08970e5ba14af44ddc1b108dab3243a06f3016034e4",
+        "ledger": 6483056,
+        "type": "spender_transfer",
+        "match": true
+      },
+      {
+        "txHash": "89f57a2db34476b83bb2e1d392fc5af15cdb161ae0a0d3b3cbb51936af4d27a4",
+        "ledger": 6483063,
+        "type": "set_spender",
+        "match": true
+      },
+      {
+        "txHash": "a9f1971faa562cfb803006961ca98fbe5cacf36d55dd09a2a081ba57a1bf938a",
+        "ledger": 6483066,
+        "type": "spender_transfer",
+        "match": true
+      },
+      {
+        "txHash": "f96770edb288b13cac889a672d268e27f9ebcd11930340f11fc7ed07cfeb0174",
+        "ledger": 6483069,
+        "type": "spender_transfer",
+        "match": true
+      }
+    ],
+    "delegation": null,
+    "policy": null
+  }
+}

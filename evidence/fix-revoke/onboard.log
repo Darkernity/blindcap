@@ -1,0 +1,20 @@
+alice 1) allow
+alice 2) zero trustline
+alice 3) register
+onboard alice_register register SUCCESS 6490950 10baf55328b638442a68ccdb1661f63730d7e44265b598f565eb7fb497791ab6
+agent 1) allow
+agent 2) zero trustline
+agent 3) register
+onboard agent_register register SUCCESS 6490952 617f6cb90b5805242d31d4f50d682b10c11e879a442dce0c3048be1a32be4fa0
+bob 1) allow
+bob 2) zero trustline
+bob 3) register
+onboard bob_register register SUCCESS 6490954 eea407b4de36e3db621bdff6f58f50e4a825d0cfd9be549273cb517804a34a23
+charlie 1) allow
+charlie 2) zero trustline
+charlie 3) register
+onboard charlie_register register SUCCESS 6490956 38bef4cda0f9566c38ebca4ee7906977bc646e004716f9be0015a540638d6ea0
+onboard issue payment SUCCESS 6490957 489f75e3f75f2db92542fba2edaba3b9913d155e8bf277958962c73d14ec7ade
+onboard deposit deposit SUCCESS 6490958 d399a91a5246b1bfe7073dcdeec930a7cd9a6b8a2660fed056fb1f27bf45c809
+onboard merge merge SUCCESS 6490959 44a6f0521b8603ac7ca3a5c87fc0dd00f4060f3ac6cbe05d6e18df5cf29ca76b
+onboarding verified CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56 200000000

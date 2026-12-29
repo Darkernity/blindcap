@@ -1,0 +1,473 @@
+{
+  "plan": {
+    "stage": "b-reopen",
+    "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+    "owner": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "agent": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "payee": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+    "other": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+    "allowed": [
+      "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+    ],
+    "cap": "40000000",
+    "pay": "15000000"
+  },
+  "started": "2026-12-28T17:22:45.919Z",
+  "ok": true,
+  "preconditions": {
+    "alice": {
+      "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+      "registered": true,
+      "auditorId": 0,
+      "frozen": false,
+      "allowlisted": true,
+      "sacAuthorized": true
+    },
+    "agent": {
+      "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+      "registered": true,
+      "auditorId": 0,
+      "frozen": false,
+      "allowlisted": true,
+      "sacAuthorized": true
+    },
+    "bob": {
+      "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+      "registered": true,
+      "auditorId": 0,
+      "frozen": false,
+      "allowlisted": true,
+      "sacAuthorized": true
+    },
+    "charlie": {
+      "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+      "registered": true,
+      "auditorId": 0,
+      "frozen": false,
+      "allowlisted": true,
+      "sacAuthorized": true
+    }
+  },
+  "initialPolicy": {
+    "readAt": 6490981,
+    "value": null
+  },
+  "before": {
+    "balances": {
+      "alice": {
+        "spendable": "185000000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "0"
+      }
+    },
+    "points": {
+      "alice": {
+        "spendable": "081b1e1dcea35f18315276af62179a7d452394fd352bbfa26a15bae04fa05abe085f90e17a7ec89a0c31d0256b0800a78ea48dd6861a3d0f89eef7d3c22877da",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "agent": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "bob": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1dd2cace243beceb48ac730cabe54043de7e4d53a5018d172515b137463b07f205122cd9d4b43f8cbc17f50a11022e0f126f55d6d6d7e4f051da047039103f37"
+      },
+      "charlie": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "publicSac": {
+      "alice": "0",
+      "agent": "0",
+      "bob": "0",
+      "charlie": "0",
+      "pool": "200000000"
+    },
+    "allowance": null,
+    "active": false,
+    "total": "200000000"
+  },
+  "setMandate": {
+    "stage": "b-reopen",
+    "step": "set_mandate",
+    "hash": "93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314",
+    "ledger": 6490983,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_mandate",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314.json"
+  },
+  "policy": {
+    "readAt": 6490983,
+    "value": [
+      "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+    ]
+  },
+  "setSpender": {
+    "stage": "b-reopen",
+    "step": "set_spender",
+    "hash": "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+    "ledger": 6490985,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366.json"
+  },
+  "afterSet": {
+    "balances": {
+      "alice": {
+        "spendable": "145000000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "0"
+      }
+    },
+    "points": {
+      "alice": {
+        "spendable": "219e4fcfcd1b447bd1b88896219a669681895b8ed4053ee727d945878879ed8015f94d5c655cca84b5874beaa34cacdb64dcdd01f2551b4b0647673beecd4c96",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "agent": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "bob": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1dd2cace243beceb48ac730cabe54043de7e4d53a5018d172515b137463b07f205122cd9d4b43f8cbc17f50a11022e0f126f55d6d6d7e4f051da047039103f37"
+      },
+      "charlie": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "publicSac": {
+      "alice": "0",
+      "agent": "0",
+      "bob": "0",
+      "charlie": "0",
+      "pool": "200000000"
+    },
+    "allowance": {
+      "value": "40000000",
+      "commitment": "17a1de8d3e8625e594b5497897c146abd4601e5e7f7b13d479dea5024603271311ad80cbc74f9a625e4e4e6d9af346a55cd28595b1989fa100d26810876b1fa2",
+      "salt": "15002377489377655120418592365590343550159641369182807487372401613732607198568",
+      "expiry": 6510984
+    },
+    "active": true,
+    "total": "200000000"
+  },
+  "denied": {
+    "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+    "attempt": "15000000",
+    "proofVerifiedLocally": true,
+    "proofBytes": 14592,
+    "rejection": {
+      "layer": "rpc-simulate",
+      "method": "confidential_transfer_from",
+      "code": 3702,
+      "latestLedger": 6490986,
+      "evidence": "b-reopen/denied.json",
+      "hash": null
+    },
+    "after": {
+      "balances": {
+        "alice": {
+          "spendable": "145000000",
+          "receiving": "0"
+        },
+        "agent": {
+          "spendable": "0",
+          "receiving": "0"
+        },
+        "bob": {
+          "spendable": "0",
+          "receiving": "15000000"
+        },
+        "charlie": {
+          "spendable": "0",
+          "receiving": "0"
+        }
+      },
+      "points": {
+        "alice": {
+          "spendable": "219e4fcfcd1b447bd1b88896219a669681895b8ed4053ee727d945878879ed8015f94d5c655cca84b5874beaa34cacdb64dcdd01f2551b4b0647673beecd4c96",
+          "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agent": {
+          "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "bob": {
+          "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "receiving": "1dd2cace243beceb48ac730cabe54043de7e4d53a5018d172515b137463b07f205122cd9d4b43f8cbc17f50a11022e0f126f55d6d6d7e4f051da047039103f37"
+        },
+        "charlie": {
+          "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "publicSac": {
+        "alice": "0",
+        "agent": "0",
+        "bob": "0",
+        "charlie": "0",
+        "pool": "200000000"
+      },
+      "allowance": {
+        "value": "40000000",
+        "commitment": "17a1de8d3e8625e594b5497897c146abd4601e5e7f7b13d479dea5024603271311ad80cbc74f9a625e4e4e6d9af346a55cd28595b1989fa100d26810876b1fa2",
+        "salt": "15002377489377655120418592365590343550159641369182807487372401613732607198568",
+        "expiry": 6510984
+      },
+      "active": true,
+      "total": "200000000"
+    },
+    "policy": {
+      "readAt": 6490987,
+      "value": [
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+      ]
+    },
+    "stateUnchanged": true
+  },
+  "payment": {
+    "stage": "b-reopen",
+    "step": "pay",
+    "hash": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+    "ledger": 6490989,
+    "status": "SUCCESS",
+    "source": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "confidential_transfer_from",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e.json"
+  },
+  "afterPay": {
+    "balances": {
+      "alice": {
+        "spendable": "145000000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "15000000"
+      }
+    },
+    "points": {
+      "alice": {
+        "spendable": "219e4fcfcd1b447bd1b88896219a669681895b8ed4053ee727d945878879ed8015f94d5c655cca84b5874beaa34cacdb64dcdd01f2551b4b0647673beecd4c96",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "agent": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "bob": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1dd2cace243beceb48ac730cabe54043de7e4d53a5018d172515b137463b07f205122cd9d4b43f8cbc17f50a11022e0f126f55d6d6d7e4f051da047039103f37"
+      },
+      "charlie": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1d9713c416ce69618cbaaab567cad084f4523ccde449acb16bc2a2c0dfb9a7cd1a91beeffd95775b07ef5dc11ed8f9e9ebf730573805afcc21b4aa1ce7f9d845"
+      }
+    },
+    "publicSac": {
+      "alice": "0",
+      "agent": "0",
+      "bob": "0",
+      "charlie": "0",
+      "pool": "200000000"
+    },
+    "allowance": {
+      "value": "25000000",
+      "commitment": "0058ddabc56a750011da8a2b77660dae0a1a910cd0ee9b434d3ea0f765d58da3250735e3235ceb752d9a1302bb70133a0df8ccea8b781732e84289c0e8d59cad",
+      "salt": "7333488399540082090097402000102759541854137505798075093465766181367156088476",
+      "expiry": 6510984
+    },
+    "active": true,
+    "total": "200000000"
+  },
+  "paymentAudit": {
+    "setHash": "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+    "transferHash": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+    "cap": "40000000",
+    "spendableAfterSet": "145000000",
+    "paid": "15000000",
+    "remaining": "25000000",
+    "channelsAgree": true,
+    "setFields": [
+      "b_tilde",
+      "b_tilde_aud_s",
+      "live_until_ledger",
+      "r_a_tilde_aud_s",
+      "r_e_point",
+      "r_tilde_aud_s",
+      "sigma",
+      "v_tilde_aud_s"
+    ],
+    "transferFields": [
+      "a_tilde_aud_s",
+      "r_e_point",
+      "r_tilde_aud_r",
+      "r_tilde_aud_s",
+      "sigma_a_new",
+      "v_tilde",
+      "v_tilde_aud_r",
+      "v_tilde_aud_s"
+    ],
+    "topics": [
+      "spender_transfer",
+      "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+      "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+      "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+    ],
+    "signatureVerified": true,
+    "recipientDelta": "15000000"
+  },
+  "localBoundary": {
+    "negative": {
+      "attempt": "25000001",
+      "remaining": "25000000",
+      "layer": "local-witness",
+      "message": "transfer amount exceeds the allowance",
+      "hash": null
+    }
+  },
+  "keyBefore": {
+    "ledger": 6490990,
+    "entries": 1
+  },
+  "revoke": {
+    "stage": "b-reopen",
+    "step": "revoke_spender",
+    "hash": "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+    "ledger": 6490991,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "revoke_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b.json"
+  },
+  "finalPolicy": {
+    "readAt": 6490991,
+    "value": null
+  },
+  "keyAfter": {
+    "ledger": 6490991,
+    "entries": 0
+  },
+  "postRevoke": {
+    "local": "DelegationNotFoundError",
+    "simulation": {
+      "layer": "rpc-simulate",
+      "method": "confidential_transfer_from",
+      "code": 3504,
+      "latestLedger": 6490992,
+      "evidence": "b-reopen/post-revoke.json",
+      "hash": null
+    }
+  },
+  "end": {
+    "balances": {
+      "alice": {
+        "spendable": "170000000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "15000000"
+      }
+    },
+    "points": {
+      "alice": {
+        "spendable": "181e4c10eef757907cf94ec9a6b91ab5580afa15a70c7b6fdeac6c37e8896cc819f945d190bbaa15e01b78808a629e1e86b26e4ddec0fad164f71880c50a9aa2",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "agent": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "bob": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1dd2cace243beceb48ac730cabe54043de7e4d53a5018d172515b137463b07f205122cd9d4b43f8cbc17f50a11022e0f126f55d6d6d7e4f051da047039103f37"
+      },
+      "charlie": {
+        "spendable": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "receiving": "1d9713c416ce69618cbaaab567cad084f4523ccde449acb16bc2a2c0dfb9a7cd1a91beeffd95775b07ef5dc11ed8f9e9ebf730573805afcc21b4aa1ce7f9d845"
+      }
+    },
+    "publicSac": {
+      "alice": "0",
+      "agent": "0",
+      "bob": "0",
+      "charlie": "0",
+      "pool": "200000000"
+    },
+    "allowance": null,
+    "active": false,
+    "total": "200000000"
+  },
+  "folded": "25000000",
+  "conserved": true,
+  "finished": "2026-12-28T17:23:42.178Z"
+}

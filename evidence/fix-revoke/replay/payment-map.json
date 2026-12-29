@@ -1,0 +1,31 @@
+{
+  "network": "stellar:testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "asset": "CONF",
+  "issuer": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+  "sac": "CBVTGV3L776HIM4COR6ODGJDH2THM7R5CKHWLTHRUZNBSRWIZDCUOAFN",
+  "decimals": 7,
+  "indexBasis": "Zero-based position in all contract events returned for this ledger, ordered by RPC event ID.",
+  "scope": "Two spender_transfer payments only. Issuance, deposits, allowances, returns and simulations excluded.",
+  "events": [
+    {
+      "stage": "b",
+      "tx": "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+      "event": "0027878499574398976-0000000000",
+      "ledger": 6490969,
+      "index": 51,
+      "block": "4ff11f4907fb803c6499cb942c76aba0f16d708caf3aa1ee025ac3174a3d7dd1",
+      "units": "15000000"
+    },
+    {
+      "stage": "b-reopen",
+      "tx": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+      "event": "0027878585473748992-0000000000",
+      "ledger": 6490989,
+      "index": 47,
+      "block": "a605af3e725c55c24ed1b2ad19abb4c19bd8c959d4b0caf63b0ec85473061f5c",
+      "units": "15000000"
+    }
+  ]
+}

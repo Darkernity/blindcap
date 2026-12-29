@@ -1,0 +1,5 @@
+8e0c92a8e10ad102e5380ccdf1cb62ab464e9e1745407fcf27bd0245590c8d9c  examples/confidential/blindcap-token/src/contract.rs
+fcc8a7105f877dda1d18ca5f865bed8fa43e569a7d5a6f847fd6d50fa1818a76  examples/confidential/blindcap-token/src/mandate.rs
+1b1f95f5bf79e783a57117e0b49897ce06f2df984b4296580d683bca9184a725  examples/confidential/blindcap-token/src/test.rs
+9dc60f695ba1ba217ef12f3bfdde12fb729e9b93151b0fe082648726a0fee120  examples/confidential/blindcap-token/src/test/mandates.rs
+245614d90236cce91744cf639387ded0144637b911284d4bd84a3ce94fb4ba7a  Cargo.lock

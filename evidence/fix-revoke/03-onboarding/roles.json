@@ -1,0 +1,70 @@
+{
+  "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "auditorVerified": true,
+  "roles": {
+    "alice": {
+      "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+      "allowed": true,
+      "trustline": {
+        "asset_code": "CONF",
+        "asset_issuer": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+        "is_authorized": true,
+        "balance": "0.0000000"
+      },
+      "authorized": true,
+      "proofBytes": 14592,
+      "verifiedLocally": true,
+      "contractKeysMatch": true,
+      "auditorId": 0,
+      "registered": true
+    },
+    "agent": {
+      "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+      "allowed": true,
+      "trustline": {
+        "asset_code": "CONF",
+        "asset_issuer": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+        "is_authorized": true,
+        "balance": "0.0000000"
+      },
+      "authorized": true,
+      "proofBytes": 14592,
+      "verifiedLocally": true,
+      "contractKeysMatch": true,
+      "auditorId": 0,
+      "registered": true
+    },
+    "bob": {
+      "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+      "allowed": true,
+      "trustline": {
+        "asset_code": "CONF",
+        "asset_issuer": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+        "is_authorized": true,
+        "balance": "0.0000000"
+      },
+      "authorized": true,
+      "proofBytes": 14592,
+      "verifiedLocally": true,
+      "contractKeysMatch": true,
+      "auditorId": 0,
+      "registered": true
+    },
+    "charlie": {
+      "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+      "allowed": true,
+      "trustline": {
+        "asset_code": "CONF",
+        "asset_issuer": "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+        "is_authorized": true,
+        "balance": "0.0000000"
+      },
+      "authorized": true,
+      "proofBytes": 14592,
+      "verifiedLocally": true,
+      "contractKeysMatch": true,
+      "auditorId": 0,
+      "registered": true
+    }
+  }
+}

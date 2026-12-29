@@ -1,0 +1,112 @@
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling blindcap-token v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/examples/confidential/blindcap-token)
+    Finished `test` profile [unoptimized] target(s) in 2.37s
+     Running unittests src/lib.rs (target/debug/build/blindcap-token/ab5b8534444f2a1d/out/blindcap_token-ab5b8534444f2a1d)
+
+running 40 tests
+test test::freezer_cannot_set_compliance_config - should panic ... ok
+test test::caller_without_a_role_is_rejected ... ok
+test test::clawback_holder_cannot_freeze - should panic ... ok
+test test::clawback_on_unfrozen_account_fails - should panic ... ok
+test test::freezer_cannot_clawback - should panic ... ok
+test test::clawback_to_the_token_address_fails - should panic ... ok
+test test::disallowed_account_cannot_send - should panic ... ok
+test test::frozen_account_cannot_deposit - should panic ... ok
+test test::disallowed_account_cannot_receive - should panic ... ok
+test test::listed_account_registers ... ok
+test test::clawback_nonce_advances_per_seizure ... ok
+test test::force_revoke_spender_folds_the_allowance_into_spendable ... ok
+test test::frozen_account_cannot_withdraw - should panic ... ok
+test test::frozen_account_cannot_transfer - should panic ... ok
+test test::mandates::bounded_distinct_recipients_and_invalid_replacements_are_atomic ... ok
+test test::mandates::failed_oz_revoke_rolls_back_policy_removal ... ok
+test test::mandates::clearing_a_live_mandate_keeps_the_allowance_spendable ... ok
+test test::mandates::empty_policy_denies_all_and_owner_can_replace_it ... ok
+test test::mandates::denies_only_c_then_pays_b_from_the_same_live_delegation ... ok
+test test::mandates::d04_p0_spender_transfer_false_returns_3506_preserves_commitments_then_retries ... ok
+test test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only ... FAILED
+test test::mandates::failed_forced_revoke_preserves_the_policy ... ok
+test test::mandates::changing_spender_isolates_policy_for_the_same_owner ... ok
+test test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent ... FAILED
+test test::policy_none_disables_the_policy_gate ... ok
+test test::mandates::changing_owner_isolates_policy_for_the_same_spender ... ok
+test test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair ... FAILED
+test test::mandates::only_the_owner_can_set_replace_or_clear_the_pair ... ok
+test test::set_compliance_config_replaces_the_policy ... ok
+test test::one_allowlist_gates_two_tokens ... ok
+test test::revoke_spender_succeeds_after_spender_is_denied ... ok
+test test::mandates::persistent_policy_renews_on_query_and_payment_even_after_separate_delegation_extension ... ok
+test test::unlisted_account_cannot_register - should panic ... ok
+test test::set_spender_to_denied_spender_fails - should panic ... ok
+test test::sac_deauthorized_account_is_blocked - should panic ... ok
+test test::mandates::revoke_recovers_remainder_and_reopening_does_not_inherit_the_list ... ok
+test test::unconfigured_spender_payment_debits_escrow_and_credits_recipient ... ok
+test test::mandates::oz_gates_take_precedence_even_when_c_is_outside_the_mandate ... ok
+test test::unfreeze_restores_a_frozen_account ... ok
+test test::unconfigured_spender_payment_preserves_all_three_oz_gates ... ok
+
+failures:
+
+---- test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only stdout ----
+
+thread 'test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only' (2152546) panicked at examples/confidential/blindcap-token/src/test/mandates.rs:201:5:
+assertion `left == right` failed
+  left: Some(Vec(Ok(Contract(CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5))))
+ right: None
+Writing test snapshot file for test "test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only" to "test_snapshots/test/mandates/forced_revoke_blocks_the_old_payee_then_reopens_for_c_only.1.json".
+
+---- test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent stdout ----
+
+thread 'test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent' (2152547) panicked at examples/confidential/blindcap-token/src/test/mandates.rs:173:5:
+assertion `left == right` failed
+  left: Some(Vec(Ok(Contract(CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5))))
+ right: None
+Writing test snapshot file for test "test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent" to "test_snapshots/test/mandates/forced_revoke_clears_the_policy_and_owner_clear_is_idempotent.1.json".
+
+---- test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair stdout ----
+
+thread 'test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair' (2152548) panicked at examples/confidential/blindcap-token/src/test/mandates.rs:238:5:
+assertion `left == right` failed
+  left: Some(Vec())
+ right: None
+Writing test snapshot file for test "test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair" to "test_snapshots/test/mandates/forced_revoke_removes_an_empty_list_only_for_the_target_pair.1.json".
+
+
+failures:
+    test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only
+    test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent
+    test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair
+
+test result: FAILED. 37 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+error: test failed, to rerun pass `-p blindcap-token --lib`

@@ -1,0 +1,19 @@
+Starting b
+b set_mandate set_mandate SUCCESS 6490964 d0b27c4fcd0ac5c1a35cafb5b075c04b385dfb9132b0e4306099b6f595aededd
+b set_spender set_spender SUCCESS 6490966 5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c
+b/invalid-proof rpc-simulate #3506 ledger 6490967
+b pay confidential_transfer_from SUCCESS 6490969 4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd
+b dual-channel audit PASS 15000000 25000000
+b/denied rpc-simulate #3702 ledger 6490970
+b/no-role rpc-simulate #2000 ledger 6490972
+b grant_freezer grant_role SUCCESS 6490973 3fdc8c010ac08cb31278ccad7e3da8b5114e711f5883c59a8baa40f4adc535c6
+b grant_clawback grant_role SUCCESS 6490974 d6d3aa5eb05dff3d8dca8a308178ad8517c6585cae663244758430a03f621800
+b/not-frozen rpc-simulate #3604 ledger 6490974
+b freeze freeze SUCCESS 6490975 1a44fff3601e83cce648affd67506f5ba11b0aa6285f743f698d0a547626c847
+b force_revoke_spender force_revoke_spender SUCCESS 6490976 c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c
+b/retry-frozen rpc-simulate #3601 ledger 6490976
+b unfreeze unfreeze SUCCESS 6490977 e6220136caa177eeee29f9bf9d967ef45852e28fa40bfd1b000855688e74510c
+b/post-revoke rpc-simulate #3504 ledger 6490978
+b remove_clawback revoke_role SUCCESS 6490979 36c4ee4a364572d8d5d4d902f4fe464e838c53fc554f385f2f0d3ebd38c6e19e
+b remove_freezer renounce_role SUCCESS 6490980 0913edda5e00e40a3dacb6e8cd49e5799f13d235eb706849fae0ffce7e9adcd9
+b PASS owner 185000000 folded 25000000 total 200000000

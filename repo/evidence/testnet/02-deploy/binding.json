@@ -1,0 +1,96 @@
+{
+  "token": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+  "tx": "974ab954fc075557f28c037ab0417aeb7e8f648ae15598a02e0d51c9b80db6dc",
+  "ledger": 6482979,
+  "bytes": 67655,
+  "local": "64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a",
+  "original": "fd4a4191278425cfb91e69cb985d4f9a938b71832efa282d88bb4a8645ab87ad",
+  "code": "64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a",
+  "sdkTarget": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+  "verifier": "CB7GXCLNPOGD7QYZPRRM6U6WBA4MQNF3MET57YH5DVNGXZAAY7EN6FO5",
+  "auditor": "CDXJLO7FNXN65CZLJI2YIOYSNW4SJRIU5AQT4ETEYYAXO7UZ45V226K6",
+  "underlying": "CBVTGV3L776HIM4COR6ODGJDH2THM7R5CKHWLTHRUZNBSRWIZDCUOAFN",
+  "config": {
+    "policy": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ",
+    "sac_passthrough": true
+  },
+  "events": [
+    {
+      "topic": [
+        "underlying_asset_set"
+      ],
+      "value": {
+        "underlying_asset": "CBVTGV3L776HIM4COR6ODGJDH2THM7R5CKHWLTHRUZNBSRWIZDCUOAFN"
+      }
+    },
+    {
+      "topic": [
+        "verifier_set"
+      ],
+      "value": {
+        "verifier": "CB7GXCLNPOGD7QYZPRRM6U6WBA4MQNF3MET57YH5DVNGXZAAY7EN6FO5"
+      }
+    },
+    {
+      "topic": [
+        "auditor_set"
+      ],
+      "value": {
+        "auditor": "CDXJLO7FNXN65CZLJI2YIOYSNW4SJRIU5AQT4ETEYYAXO7UZ45V226K6"
+      }
+    },
+    {
+      "topic": [
+        "address_as_field_set"
+      ],
+      "value": {
+        "address_as_field": {
+          "type": "Buffer",
+          "data": [
+            10,
+            112,
+            250,
+            215,
+            9,
+            155,
+            221,
+            166,
+            29,
+            98,
+            77,
+            234,
+            38,
+            144,
+            68,
+            6,
+            156,
+            180,
+            36,
+            80,
+            165,
+            0,
+            161,
+            42,
+            36,
+            50,
+            243,
+            63,
+            186,
+            19,
+            79,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "topic": [
+        "compliance_config_changed"
+      ],
+      "value": {
+        "policy": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ",
+        "sac_passthrough": true
+      }
+    }
+  ]
+}

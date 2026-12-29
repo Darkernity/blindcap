@@ -1,0 +1,15 @@
+{
+  "params": {
+    "keys": [
+      "AAAABgAAAAGhsUAueYcqFCNRZuEcTlUjq24Nk536u/wLh8wyxpoF7wAAABAAAAABAAAAAwAAAA8AAAANTWFuZGF0ZVBvbGljeQAAAAAAABIAAAAAAAAAALIZEBHihvq/N7qO6tU44EZKaqyjxjjD+eFVWbX3ZCltAAAAEgAAAAAAAAAAN5mwOYsbTodtrcbDmBeBjLvfbfNasCWRCScXbH8HGUgAAAAB"
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [],
+      "latestLedger": 6490991
+    }
+  }
+}

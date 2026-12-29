@@ -1,0 +1,294 @@
+Mon Dec 28 06:25:45 UTC 2026
+stellar 30.1.0 (91ab0ef30cfe5c01264433970f496d54fac70b7a)
+stellar-xdr 30.0.0 (3c2aa43d2ab54d429ae44aa5143d805bf5dba7e2)
+xdr (4f524bbac80c781c06e4fb5fc93a2d0d331d6705)
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+rustc 1.101.0 (4fe83d837 2026-12-22)
+stellar contract build --locked --package blindcap-token
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<workspace>/target/astra-home/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=examples/confidential/blindcap-token/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.21
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.1
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling generic-array v0.14.9
+   Compiling syn v2.0.117
+   Compiling typenum v1.20.0
+   Compiling schemars v0.8.22
+   Compiling dyn-clone v1.0.20
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling data-encoding v2.11.0
+   Compiling escape-bytes v0.1.1
+   Compiling ethnum v1.5.3
+   Compiling num-traits v0.2.19
+   Compiling semver v1.0.28
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling either v1.16.0
+   Compiling digest v0.10.7
+   Compiling itertools v0.13.0
+   Compiling sha2 v0.10.9
+   Compiling hashbrown v0.17.1
+   Compiling thiserror v1.0.69
+   Compiling equivalent v1.0.2
+   Compiling prettyplease v0.2.37
+   Compiling fnv v1.0.7
+   Compiling indexmap v2.14.0
+   Compiling darling_core v0.23.0
+   Compiling darling_core v0.20.11
+   Compiling byteorder v1.5.0
+   Compiling wasmparser v0.116.1
+   Compiling heapless v0.8.0
+   Compiling base64 v0.22.1
+   Compiling hash32 v0.3.1
+   Compiling serde_derive v1.0.228
+   Compiling cfg_eval v0.1.2
+   Compiling num-derive v0.4.2
+   Compiling thiserror-impl v1.0.69
+   Compiling darling_macro v0.23.0
+   Compiling darling v0.23.0
+   Compiling darling_macro v0.20.11
+   Compiling serde_with_macros v3.20.0
+   Compiling num-integer v0.1.46
+   Compiling rustc_version v0.4.1
+   Compiling static_assertions v1.1.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling num-bigint v0.4.6
+   Compiling darling v0.20.11
+   Compiling macro-string v0.1.4
+   Compiling crate-git-revision v0.0.9
+   Compiling crate-git-revision v0.0.6
+   Compiling stellar-xdr v28.0.0
+   Compiling stellar-strkey v0.0.13
+   Compiling hex v0.4.3
+   Compiling soroban-env-common v28.0.2
+   Compiling stellar-strkey v0.0.16
+   Compiling soroban-sdk v28.0.0
+   Compiling serde_with v3.20.0
+   Compiling heck v0.5.0
+   Compiling bytes-lit v0.0.6
+   Compiling visibility v0.1.1
+   Compiling stellar-macros v0.8.0 (<workspace>/packages/macros)
+   Compiling soroban-spec v28.0.0
+   Compiling soroban-spec-rust v28.0.0
+   Compiling soroban-env-macros v28.0.2
+   Compiling soroban-env-guest v28.0.2
+   Compiling soroban-sdk-macros v28.0.0
+   Compiling soroban-poseidon v28.0.0
+   Compiling ultrahonk_soroban_verifier v0.1.0
+   Compiling stellar-contract-utils v0.8.0 (<workspace>/packages/contract-utils)
+   Compiling stellar-access v0.8.0 (<workspace>/packages/access)
+   Compiling stellar-confidential v0.8.0 (<workspace>/packages/confidential)
+   Compiling blindcap-token v0.8.0 (<workspace>/examples/confidential/blindcap-token)
+    Finished `release` profile [optimized] target(s) in 43.61s
+ℹ️  Build Summary:
+    Wasm File: target/rescue-release-build/wasm32v1-none/release/blindcap_token.wasm (67655 bytes optimized (original size was 77250 bytes))
+    Wasm Hash: 64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a
+    Wasm Size: 67655 bytes optimized (original size was 77250 bytes)
+    Exported Functions: 36 found
+      • __constructor
+      • accept_admin_transfer
+      • clawback
+      • clawback_nonce
+      • clear_mandate
+      • compliance_config
+      • confidential_balance
+      • confidential_transfer
+      • confidential_transfer_from
+      • deposit
+      • force_revoke_spender
+      • freeze
+      • get_admin
+      • get_existing_roles
+      • get_mandate
+      • get_role_admin
+      • get_role_member
+      • get_role_member_count
+      • get_spender_delegation
+      • grant_role
+      • has_role
+      • is_frozen
+      • is_spender
+      • merge
+      • register
+      • renounce_admin
+      • renounce_role
+      • revoke_role
+      • revoke_spender
+      • set_compliance_config
+      • set_mandate
+      • set_role_admin
+      • set_spender
+      • transfer_admin_role
+      • unfreeze
+      • withdraw
+✅ Build Complete
+
+stellar contract build --locked --package confidential-allowlist-policy-example
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<workspace>/target/astra-home/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=examples/confidential/allowlist-policy/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling stellar-governance v0.8.0 (<workspace>/packages/governance)
+   Compiling stellar-tokens v0.8.0 (<workspace>/packages/tokens)
+   Compiling confidential-allowlist-policy-example v0.8.0 (<workspace>/examples/confidential/allowlist-policy)
+    Finished `release` profile [optimized] target(s) in 7.08s
+ℹ️  Build Summary:
+    Wasm File: target/rescue-release-build/wasm32v1-none/release/confidential_allowlist_policy_example.wasm (17040 bytes optimized (original size was 18875 bytes))
+    Wasm Hash: c155feb785a2039a7767a7519d5806f0b023ceddd9b899c37197cd1b9a44fa74
+    Wasm Size: 17040 bytes optimized (original size was 18875 bytes)
+    Exported Functions: 18 found
+      • __constructor
+      • accept_admin_transfer
+      • allow
+      • allowed
+      • disallow
+      • get_admin
+      • get_existing_roles
+      • get_role_admin
+      • get_role_member
+      • get_role_member_count
+      • grant_role
+      • has_role
+      • is_authorized
+      • renounce_admin
+      • renounce_role
+      • revoke_role
+      • set_role_admin
+      • transfer_admin_role
+✅ Build Complete
+
+stellar contract build --locked --package confidential-auditor-example
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<workspace>/target/astra-home/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=examples/confidential/auditor/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+   Compiling confidential-auditor-example v0.8.0 (<workspace>/examples/confidential/auditor)
+    Finished `release` profile [optimized] target(s) in 0.64s
+ℹ️  Build Summary:
+    Wasm File: target/rescue-release-build/wasm32v1-none/release/confidential_auditor_example.wasm (19431 bytes optimized (original size was 21914 bytes))
+    Wasm Hash: f77924a4921f2e568df93c6c7922766cc5c37dafee026dbb42a27a79bc5c62ee
+    Wasm Size: 19431 bytes optimized (original size was 21914 bytes)
+    Exported Functions: 17 found
+      • __constructor
+      • accept_admin_transfer
+      • get_admin
+      • get_existing_roles
+      • get_key
+      • get_role_admin
+      • get_role_member
+      • get_role_member_count
+      • grant_role
+      • has_role
+      • register_key
+      • renounce_admin
+      • renounce_role
+      • revoke_role
+      • rotate_key
+      • set_role_admin
+      • transfer_admin_role
+✅ Build Complete
+
+64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a  <workspace>/target/rescue-release-build/wasm32v1-none/release/blindcap_token.wasm
+64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a  target/wasm32v1-none/release/blindcap_token.wasm
+c155feb785a2039a7767a7519d5806f0b023ceddd9b899c37197cd1b9a44fa74  <workspace>/target/rescue-release-build/wasm32v1-none/release/confidential_allowlist_policy_example.wasm
+c155feb785a2039a7767a7519d5806f0b023ceddd9b899c37197cd1b9a44fa74  target/wasm32v1-none/release/confidential_allowlist_policy_example.wasm
+f77924a4921f2e568df93c6c7922766cc5c37dafee026dbb42a27a79bc5c62ee  <workspace>/target/rescue-release-build/wasm32v1-none/release/confidential_auditor_example.wasm
+f77924a4921f2e568df93c6c7922766cc5c37dafee026dbb42a27a79bc5c62ee  target/wasm32v1-none/release/confidential_auditor_example.wasm
+Wasm rebuild byte comparison PASS

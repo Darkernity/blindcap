@@ -1,0 +1,42 @@
+Warning: can't set `wrap_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_code_in_doc_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_strings = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_matchers = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_bodies = true`, unstable features are only available in nightly channel.
+Warning: can't set `imports_granularity = Crate`, unstable features are only available in nightly channel.
+Warning: can't set `group_imports = StdExternalCrate`, unstable features are only available in nightly channel.
+Warning: can't set `reorder_impl_items = true`, unstable features are only available in nightly channel.
+Warning: can't set `unstable_features = true`, unstable features are only available in nightly channel.
+warning: unused workspace dependency `stellar-zk-email`
+  --> Cargo.toml:84:1
+   |
+84 | stellar-zk-email = { path = "packages/zk-email", version = "0.8.0" }
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `stellar-zk-email`
+warning: unused field `documentation` in `workspace.package`
+  --> Cargo.toml:51:1
+   |
+51 | documentation = "https://docs.openzeppelin.com/stellar-contracts/"
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.documentation`
+warning: unused field `keywords` in `workspace.package`
+  --> Cargo.toml:52:1
+   |
+52 | keywords = ["stellar", "soroban", "smart-contracts", "standards"]
+   | ^^^^^^^^
+   |
+help: consider removing the field `workspace.package.keywords`
+warning: unused field `categories` in `workspace.package`
+  --> Cargo.toml:53:1
+   |
+53 | categories = ["no-std", "wasm"]
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.categories`
+warning: workspace (manifest) generated 4 warnings
+    Checking blindcap-token v0.8.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/examples/confidential/blindcap-token)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.27s

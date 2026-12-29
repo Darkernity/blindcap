@@ -1,0 +1,20 @@
+{
+  "endpoint": "https://soroban-testnet.stellar.org",
+  "sent": "2026-12-28T14:03:22.496Z",
+  "received": "2026-12-28T14:03:23.304Z",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getNetwork",
+    "params": {}
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "friendbotUrl": "https://friendbot.stellar.org/",
+      "passphrase": "Test SDF Network ; September 2015",
+      "protocolVersion": 30
+    }
+  }
+}

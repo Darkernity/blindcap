@@ -1,0 +1,174 @@
+{
+  "basis": "Selected findings from the original Testnet runner. Base units of test CONF, deliberately disclosed. No private keys. The public events do not state these payment amounts.",
+  "token": "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+  "phases": {
+    "a-control": {
+      "source": "a-control/result.json",
+      "listed": null,
+      "setHash": "e19053fa3f1afc0b5aec036270706e9dca120db02f8e428c2eacc667bcdbf8af",
+      "transferHash": "2c967060007648edf2221c6fea22c27f6d78954647c915d487a8c545c62f7690",
+      "cap": "40000000",
+      "paid": "15000000",
+      "channelsAgree": true,
+      "recipientDelta": "15000000",
+      "remaining": "25000000",
+      "returnedOnRevoke": "25000000",
+      "finalPolicy": {
+        "readAt": 6483022,
+        "value": null
+      },
+      "revoke": "53bb07a4741dcd3a65794081e3cd922ac94cd573fa3319279a33b62ec8cfc74a",
+      "conserved": true
+    },
+    "a-policy": {
+      "source": "a-policy/result.json",
+      "listed": [
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      ],
+      "setHash": "daa0802b498bbd3f3e662d81a1bf25aa07e58322b13839d07c126b0fc969456c",
+      "transferHash": "ae9771479ed4b811c5d30133fbd1746a845bc6b6df48355f664f4b5557788d38",
+      "cap": "40000000",
+      "paid": "15000000",
+      "channelsAgree": true,
+      "recipientDelta": "15000000",
+      "remaining": "25000000",
+      "returnedOnRevoke": "25000000",
+      "finalPolicy": {
+        "readAt": 6483035,
+        "value": null
+      },
+      "revoke": "a62ff289ce4cb8a0c5999200c66d042fec30ccf0a8acd07cd17d3f2f05e4476d",
+      "conserved": true,
+      "denied": {
+        "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "attempt": "15000000",
+        "stateUnchanged": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483029,
+          "evidence": "a-policy/denied.json",
+          "hash": null
+        },
+        "proofVerifiedLocally": true
+      }
+    },
+    "b": {
+      "source": "b/result.json",
+      "listed": [
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      ],
+      "setHash": "732b4d1cb4e4f50c918993fc39242289b7d2450cdcfdb9d9b015908049e6c90f",
+      "transferHash": "3717fd731cbf7aefc7d2f33fe7a7b7ee596e4dbc146144262726f498d688af78",
+      "cap": "40000000",
+      "paid": "15000000",
+      "channelsAgree": true,
+      "recipientDelta": "15000000",
+      "remaining": "25000000",
+      "returnedOnRevoke": "25000000",
+      "finalPolicy": {
+        "readAt": 6483046,
+        "value": null
+      },
+      "revoke": "bb43cd1fd26e8148106a78a3d0e787507ea14ddf6d514451aaaf19587679e791",
+      "conserved": true,
+      "denied": {
+        "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "attempt": "15000000",
+        "stateUnchanged": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483041,
+          "evidence": "b/denied.json",
+          "hash": null
+        },
+        "proofVerifiedLocally": true
+      }
+    },
+    "b-reopen": {
+      "source": "b-reopen/result.json",
+      "listed": [
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+      ],
+      "setHash": "4dd5216dad4f94aa283b8fd8e053187292e71fb4a412a0a3977c5d69d84e1834",
+      "transferHash": "00c1f0a61ccf98762a02d08970e5ba14af44ddc1b108dab3243a06f3016034e4",
+      "cap": "40000000",
+      "paid": "15000000",
+      "channelsAgree": true,
+      "recipientDelta": "15000000",
+      "remaining": "25000000",
+      "returnedOnRevoke": "25000000",
+      "finalPolicy": {
+        "readAt": 6483058,
+        "value": null
+      },
+      "revoke": "34669ca4d9c9c471d8512c6ca43a3ba901b1a5413d3221970e18d982d9d65eb9",
+      "conserved": true,
+      "denied": {
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "attempt": "15000000",
+        "stateUnchanged": true,
+        "rejection": {
+          "layer": "rpc-simulate",
+          "method": "confidential_transfer_from",
+          "code": 3702,
+          "latestLedger": 6483053,
+          "evidence": "b-reopen/denied.json",
+          "hash": null
+        },
+        "proofVerifiedLocally": true
+      }
+    },
+    "boundary": {
+      "source": "boundary/result.json",
+      "listed": [
+        "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+        "GC566KLR3I37E55U36MDXJSOZ4CX52JCRLUQPG2F6JX6QPL5YJCI6WSC",
+        "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      ],
+      "setHash": "89f57a2db34476b83bb2e1d392fc5af15cdb161ae0a0d3b3cbb51936af4d27a4",
+      "transferHash": "a9f1971faa562cfb803006961ca98fbe5cacf36d55dd09a2a081ba57a1bf938a",
+      "cap": "40000000",
+      "paid": "15000000",
+      "channelsAgree": true,
+      "recipientDelta": "15000000",
+      "remaining": "25000000",
+      "returnedOnRevoke": "0",
+      "finalPolicy": {
+        "readAt": 6483071,
+        "value": null
+      },
+      "revoke": "3b9864cc365c169684e905e858bfcb73d5f845647acb4fb3cfaad406e8bd936f",
+      "conserved": true,
+      "local": {
+        "attempt": "25000001",
+        "remaining": "25000000",
+        "layer": "local-witness",
+        "message": "transfer amount exceeds the allowance",
+        "hash": null
+      },
+      "exact": {
+        "transferHash": "f96770edb288b13cac889a672d268e27f9ebcd11930340f11fc7ed07cfeb0174",
+        "paid": "25000000",
+        "remaining": "0",
+        "channelsAgree": true
+      }
+    }
+  },
+  "replay": {
+    "source": "replay/clean.json",
+    "matchingEvents": 11,
+    "total": "200000000",
+    "balances": {
+      "alice": "100000000",
+      "agent": "0",
+      "bob": "85000000",
+      "charlie": "15000000"
+    }
+  }
+}

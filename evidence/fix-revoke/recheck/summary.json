@@ -1,0 +1,699 @@
+{
+  "time": "2026-12-28T17:25:23.927Z",
+  "rpc": [
+    {
+      "stage": "deploy",
+      "step": "upload_token",
+      "hash": "b32a88265bdc3691b13e1368b3b0e8eb6a36239ea3f1b386875c59a34b72d4f3",
+      "ledger": 6490944,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "deploy",
+      "step": "token",
+      "hash": "ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d",
+      "ledger": 6490946,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "alice_register",
+      "hash": "10baf55328b638442a68ccdb1661f63730d7e44265b598f565eb7fb497791ab6",
+      "ledger": 6490950,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "agent_register",
+      "hash": "617f6cb90b5805242d31d4f50d682b10c11e879a442dce0c3048be1a32be4fa0",
+      "ledger": 6490952,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "bob_register",
+      "hash": "eea407b4de36e3db621bdff6f58f50e4a825d0cfd9be549273cb517804a34a23",
+      "ledger": 6490954,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "charlie_register",
+      "hash": "38bef4cda0f9566c38ebca4ee7906977bc646e004716f9be0015a540638d6ea0",
+      "ledger": 6490956,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "issue",
+      "hash": "489f75e3f75f2db92542fba2edaba3b9913d155e8bf277958962c73d14ec7ade",
+      "ledger": 6490957,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "deposit",
+      "hash": "d399a91a5246b1bfe7073dcdeec930a7cd9a6b8a2660fed056fb1f27bf45c809",
+      "ledger": 6490958,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "onboard",
+      "step": "merge",
+      "hash": "44a6f0521b8603ac7ca3a5c87fc0dd00f4060f3ac6cbe05d6e18df5cf29ca76b",
+      "ledger": 6490959,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "set_mandate",
+      "hash": "d0b27c4fcd0ac5c1a35cafb5b075c04b385dfb9132b0e4306099b6f595aededd",
+      "ledger": 6490964,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "set_spender",
+      "hash": "5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c",
+      "ledger": 6490966,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "pay",
+      "hash": "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+      "ledger": 6490969,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "grant_freezer",
+      "hash": "3fdc8c010ac08cb31278ccad7e3da8b5114e711f5883c59a8baa40f4adc535c6",
+      "ledger": 6490973,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "grant_clawback",
+      "hash": "d6d3aa5eb05dff3d8dca8a308178ad8517c6585cae663244758430a03f621800",
+      "ledger": 6490974,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "freeze",
+      "hash": "1a44fff3601e83cce648affd67506f5ba11b0aa6285f743f698d0a547626c847",
+      "ledger": 6490975,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "force_revoke_spender",
+      "hash": "c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c",
+      "ledger": 6490976,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "unfreeze",
+      "hash": "e6220136caa177eeee29f9bf9d967ef45852e28fa40bfd1b000855688e74510c",
+      "ledger": 6490977,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "remove_clawback",
+      "hash": "36c4ee4a364572d8d5d4d902f4fe464e838c53fc554f385f2f0d3ebd38c6e19e",
+      "ledger": 6490979,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b",
+      "step": "remove_freezer",
+      "hash": "0913edda5e00e40a3dacb6e8cd49e5799f13d235eb706849fae0ffce7e9adcd9",
+      "ledger": 6490980,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b-reopen",
+      "step": "set_mandate",
+      "hash": "93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314",
+      "ledger": 6490983,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b-reopen",
+      "step": "set_spender",
+      "hash": "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+      "ledger": 6490985,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b-reopen",
+      "step": "pay",
+      "hash": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+      "ledger": 6490989,
+      "status": "SUCCESS"
+    },
+    {
+      "stage": "b-reopen",
+      "step": "revoke_spender",
+      "hash": "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+      "ledger": 6490991,
+      "status": "SUCCESS"
+    }
+  ],
+  "horizonUnique": 23,
+  "checks": [
+    {
+      "path": "b/initial",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490962
+    },
+    {
+      "path": "b/configured",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490964
+    },
+    {
+      "path": "b/denied",
+      "method": "confidential_transfer_from",
+      "code": 3702,
+      "ledger": 6490970
+    },
+    {
+      "path": "b/after-denial",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490971
+    },
+    {
+      "path": "b/valid-control",
+      "method": "confidential_transfer_from",
+      "code": null,
+      "ledger": 6490967
+    },
+    {
+      "path": "b/invalid-proof",
+      "method": "confidential_transfer_from",
+      "code": 3506,
+      "ledger": 6490967
+    },
+    {
+      "path": "b/after-revoke",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490976
+    },
+    {
+      "path": "b/post-revoke",
+      "method": "confidential_transfer_from",
+      "code": 3504,
+      "ledger": 6490978
+    },
+    {
+      "path": "b/no-role",
+      "method": "force_revoke_spender",
+      "code": 2000,
+      "ledger": 6490972
+    },
+    {
+      "path": "b/not-frozen",
+      "method": "force_revoke_spender",
+      "code": 3604,
+      "ledger": 6490974
+    },
+    {
+      "path": "b/before-freeze",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490974
+    },
+    {
+      "path": "b/is-spender",
+      "method": "is_spender",
+      "code": null,
+      "ledger": 6490976
+    },
+    {
+      "path": "b/frozen",
+      "method": "is_frozen",
+      "code": null,
+      "ledger": 6490976
+    },
+    {
+      "path": "b/unfrozen",
+      "method": "is_frozen",
+      "code": null,
+      "ledger": 6490977
+    },
+    {
+      "path": "b/retry-control",
+      "method": "confidential_transfer_from",
+      "code": null,
+      "ledger": 6490972
+    },
+    {
+      "path": "b/retry-frozen",
+      "method": "confidential_transfer_from",
+      "code": 3601,
+      "ledger": 6490976
+    },
+    {
+      "path": "b/roles-after",
+      "method": "get_existing_roles",
+      "code": null,
+      "ledger": 6490980
+    },
+    {
+      "path": "b-reopen/initial",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490981
+    },
+    {
+      "path": "b-reopen/configured",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490983
+    },
+    {
+      "path": "b-reopen/denied",
+      "method": "confidential_transfer_from",
+      "code": 3702,
+      "ledger": 6490986
+    },
+    {
+      "path": "b-reopen/after-denial",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490987
+    },
+    {
+      "path": "b-reopen/after-revoke",
+      "method": "get_mandate",
+      "code": null,
+      "ledger": 6490991
+    },
+    {
+      "path": "b-reopen/post-revoke",
+      "method": "confidential_transfer_from",
+      "code": 3504,
+      "ledger": 6490992
+    }
+  ],
+  "removals": [
+    {
+      "method": "force_revoke_spender",
+      "hash": "c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c",
+      "ledger": 6490976,
+      "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+      "removed": [
+        [
+          "Delegation",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ],
+        [
+          "MandatePolicy",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ]
+      ],
+      "topics": [
+        [
+          "revoke_spender",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ]
+      ],
+      "getMandate": {
+        "ledger": 6490976,
+        "type": "scvVoid",
+        "value": null
+      },
+      "key": {
+        "before": 6490972,
+        "after": 6490976,
+        "remainingEntries": 0
+      }
+    },
+    {
+      "method": "revoke_spender",
+      "hash": "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+      "ledger": 6490991,
+      "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+      "removed": [
+        [
+          "Delegation",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ],
+        [
+          "MandatePolicy",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ]
+      ],
+      "topics": [
+        [
+          "revoke_spender",
+          "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+          "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+        ]
+      ],
+      "getMandate": {
+        "ledger": 6490991,
+        "type": "scvVoid",
+        "value": null
+      },
+      "key": {
+        "before": 6490990,
+        "after": 6490991,
+        "remainingEntries": 0
+      }
+    }
+  ],
+  "metaChecks": [
+    {
+      "hash": "b32a88265bdc3691b13e1368b3b0e8eb6a36239ea3f1b386875c59a34b72d4f3",
+      "canonical": "fe1b74eb9e503959ef29627099559e28ebdfbe65357e069cedc72a0385cec625",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "2265587"
+        ],
+        [
+          "2181229"
+        ]
+      ]
+    },
+    {
+      "hash": "ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d",
+      "canonical": "a8bc87442018b0f266d74c20c6826367bb7f3f7407a9586a7d35f07c4a9fba9f",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "1222080"
+        ],
+        [
+          "1675395"
+        ]
+      ]
+    },
+    {
+      "hash": "10baf55328b638442a68ccdb1661f63730d7e44265b598f565eb7fb497791ab6",
+      "canonical": "44e1cb3a3886f9c72367b166813af0e8128ba0859b8de8714e36ed8f6d77ebb9",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "23212976"
+        ],
+        [
+          "22056784"
+        ]
+      ]
+    },
+    {
+      "hash": "617f6cb90b5805242d31d4f50d682b10c11e879a442dce0c3048be1a32be4fa0",
+      "canonical": "89b9635cad6b18febfe283d1114cadbf0a05602129744a71baa8c0f6ccf90626",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "21842835"
+        ],
+        [
+          "21908838"
+        ]
+      ]
+    },
+    {
+      "hash": "eea407b4de36e3db621bdff6f58f50e4a825d0cfd9be549273cb517804a34a23",
+      "canonical": "886c4192d732f221c2d353c9da34eb635ad10f5ede630873aac8d383d663e961",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "23051434"
+        ],
+        [
+          "21533208"
+        ]
+      ]
+    },
+    {
+      "hash": "38bef4cda0f9566c38ebca4ee7906977bc646e004716f9be0015a540638d6ea0",
+      "canonical": "6a892e741444c6008dcd1d055a389b52bace991a333156e3a4f9ebd4a4df3e2f",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "22606919"
+        ],
+        [
+          "21972937"
+        ]
+      ]
+    },
+    {
+      "hash": "489f75e3f75f2db92542fba2edaba3b9913d155e8bf277958962c73d14ec7ade",
+      "canonical": "92e061191a2cdf0e55961b2c6a632bc1443f744a715e1079f1b2b0c7ee58969d",
+      "identicalRaw": true,
+      "orderChanged": false,
+      "executionNanos": [
+        [],
+        []
+      ]
+    },
+    {
+      "hash": "d399a91a5246b1bfe7073dcdeec930a7cd9a6b8a2660fed056fb1f27bf45c809",
+      "canonical": "cfaf0da9f3a71b10033e50fbd70276cb8ec831bf6158ef11d399b379093749a3",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "5384321"
+        ],
+        [
+          "4530424"
+        ]
+      ]
+    },
+    {
+      "hash": "44a6f0521b8603ac7ca3a5c87fc0dd00f4060f3ac6cbe05d6e18df5cf29ca76b",
+      "canonical": "f792cc6dcd085705e76571c83cff380a46b1c825c3ed8f65285d60c19176b93b",
+      "identicalRaw": true,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "904461"
+        ],
+        [
+          "904461"
+        ]
+      ]
+    },
+    {
+      "hash": "d0b27c4fcd0ac5c1a35cafb5b075c04b385dfb9132b0e4306099b6f595aededd",
+      "canonical": "e8742b1d6731496250100513402e71ebb41f57bfbfddd95cf42cca5b9e9b01c9",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "263317"
+        ],
+        [
+          "264294"
+        ]
+      ]
+    },
+    {
+      "hash": "5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c",
+      "canonical": "8a3a8cc9492082411052ae65edf978c8c918646d659ef19606baced039260045",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "51889080"
+        ],
+        [
+          "48758058"
+        ]
+      ]
+    },
+    {
+      "hash": "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+      "canonical": "7dc85a1206079110cb7d8d6fec950369e6e2af153823ca85f1ba6f6dfbc15073",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "23490782"
+        ],
+        [
+          "28042694"
+        ]
+      ]
+    },
+    {
+      "hash": "3fdc8c010ac08cb31278ccad7e3da8b5114e711f5883c59a8baa40f4adc535c6",
+      "canonical": "35eef43a5b3b2cc31634325f4498bf288f90fc90c87eb5ef1f07907cd324c2a1",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "418850"
+        ],
+        [
+          "488156"
+        ]
+      ]
+    },
+    {
+      "hash": "d6d3aa5eb05dff3d8dca8a308178ad8517c6585cae663244758430a03f621800",
+      "canonical": "286ee54522db4c6cc524de5ea416a70195d5b2f4bdf01072db2847af1529b7db",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "690929"
+        ],
+        [
+          "582656"
+        ]
+      ]
+    },
+    {
+      "hash": "1a44fff3601e83cce648affd67506f5ba11b0aa6285f743f698d0a547626c847",
+      "canonical": "3df3ab3e820d75849f0cf91c542cbff8984967f8263a6ea238be271ec4789d44",
+      "identicalRaw": true,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "312280"
+        ],
+        [
+          "312280"
+        ]
+      ]
+    },
+    {
+      "hash": "c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c",
+      "canonical": "a17ec9d83a3c02df9b1a4ed7e77b72fcaa372a5c3cf2082595740c3cb33f1bde",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "700649"
+        ],
+        [
+          "773050"
+        ]
+      ]
+    },
+    {
+      "hash": "e6220136caa177eeee29f9bf9d967ef45852e28fa40bfd1b000855688e74510c",
+      "canonical": "060a6dc295e8e2299dc986a2f77d9af44b0f3fd2ec4d64e574674769378866dc",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "302308"
+        ],
+        [
+          "398502"
+        ]
+      ]
+    },
+    {
+      "hash": "36c4ee4a364572d8d5d4d902f4fe464e838c53fc554f385f2f0d3ebd38c6e19e",
+      "canonical": "6f358cecccbffdadc9c4710a51f18aa13183d6e74e694dedc281c64d1844bc52",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "684458"
+        ],
+        [
+          "645758"
+        ]
+      ]
+    },
+    {
+      "hash": "0913edda5e00e40a3dacb6e8cd49e5799f13d235eb706849fae0ffce7e9adcd9",
+      "canonical": "c88f9de09742601fbeb1a8d6354c19fbb72e088cc90fef085ebaa4360bd99d4d",
+      "identicalRaw": false,
+      "orderChanged": true,
+      "executionNanos": [
+        [
+          "407190"
+        ],
+        [
+          "408635"
+        ]
+      ]
+    },
+    {
+      "hash": "93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314",
+      "canonical": "17704e3d5fb84437b179d78db937c671c5f81e09a9bc0951d6ba0613bffd7131",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "383354"
+        ],
+        [
+          "359231"
+        ]
+      ]
+    },
+    {
+      "hash": "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+      "canonical": "271d1d529b7fca7aa83e09b4b9bf2c58a60d804b4925dcf01e22f9c37cdb15ac",
+      "identicalRaw": false,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "25411816"
+        ],
+        [
+          "23136793"
+        ]
+      ]
+    },
+    {
+      "hash": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+      "canonical": "e6e3892188431c09a49865edc3561c3761360a3517168ef27fb02813ef930d75",
+      "identicalRaw": true,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "22614826"
+        ],
+        [
+          "22614826"
+        ]
+      ]
+    },
+    {
+      "hash": "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+      "canonical": "f7bb22849a4ccb7f80680629380b666b1cc56dfbf5ef8310eafa89ff8e95bc58",
+      "identicalRaw": true,
+      "orderChanged": false,
+      "executionNanos": [
+        [
+          "1125504"
+        ],
+        [
+          "1125504"
+        ]
+      ]
+    }
+  ]
+}

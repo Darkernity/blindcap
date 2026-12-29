@@ -1,0 +1,24 @@
+{
+  "left": "5d6a3d4c4b6d667214dd8f8f1d49c971b70661f54aa652b8c736f1fc608ac20c",
+  "right": "445002f809aa2c2739b165b57fed4186e6505385837b72456f0dc19efcc01824",
+  "changes": [
+    {
+      "i": 21,
+      "left": {
+        "topics": [
+          "core_metrics",
+          "invoke_time_nsecs"
+        ],
+        "value": "1353502"
+      },
+      "right": {
+        "topics": [
+          "core_metrics",
+          "invoke_time_nsecs"
+        ],
+        "value": "1222080"
+      }
+    }
+  ],
+  "identicalOutsideDiagnostics": true
+}

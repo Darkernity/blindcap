@@ -1,0 +1,24 @@
+{
+  "id": "CDXJLO7FNXN65CZLJI2YIOYSNW4SJRIU5AQT4ETEYYAXO7UZ45V226K6",
+  "params": {
+    "keys": [
+      "AAAABgAAAAHulbvlbdvuiytKNYQ7Em25JMUU6CE+EmTGAXd+medrrQAAABQAAAAB"
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAABgAAAAHulbvlbdvuiytKNYQ7Em25JMUU6CE+EmTGAXd+medrrQAAABQAAAAB",
+          "xdr": "AAAABgAAAAAAAAAB7pW75W3b7osrSjWEOxJtuSTFFOghPhJkxgF3fpnna60AAAAUAAAAAQAAABMAAAAA93kkpJIfLlaN+TxseSJ2bMXDfa/uAm27QqJ6ebxcYu4AAAABAAAAAQAAABAAAAABAAAAAQAAAA8AAAAFQWRtaW4AAAAAAAASAAAAAAAAAADClBCIUqxu9PaVLWHfyosKxyY5y20LozVJDFTjWksJNw==",
+          "lastModifiedLedgerSeq": 6482974,
+          "liveUntilLedgerSeq": 6603933,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 6490910
+    }
+  }
+}

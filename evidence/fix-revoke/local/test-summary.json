@@ -1,0 +1,100 @@
+{
+  "archivedWorkspace": {
+    "passed": 2157,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "suites": 65
+  },
+  "baselineNative": {
+    "passed": 36,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "suites": 1
+  },
+  "oldImplementationNewTestsFailed": [
+    "test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only",
+    "test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent",
+    "test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair"
+  ],
+  "native": {
+    "passed": 40,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "suites": 1
+  },
+  "releaseWasm": {
+    "passed": 40,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "suites": 1
+  },
+  "workspace": {
+    "passed": 2161,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "suites": 65
+  },
+  "unchangedOtherSuites": 64,
+  "previousCasesSameName": 35,
+  "updatedExpectation": {
+    "from": "test::mandates::forced_revoke_leaves_a_policy_the_owner_can_clear",
+    "to": "test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent"
+  },
+  "newCases": [
+    "test::mandates::clearing_a_live_mandate_keeps_the_allowance_spendable",
+    "test::mandates::failed_forced_revoke_preserves_the_policy",
+    "test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only",
+    "test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair"
+  ],
+  "wasm": {
+    "bytes": 67649,
+    "sha256": "f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8"
+  },
+  "nativeAndWasmCases": [
+    "test::caller_without_a_role_is_rejected",
+    "test::clawback_holder_cannot_freeze - should panic",
+    "test::clawback_nonce_advances_per_seizure",
+    "test::clawback_on_unfrozen_account_fails - should panic",
+    "test::clawback_to_the_token_address_fails - should panic",
+    "test::disallowed_account_cannot_receive - should panic",
+    "test::disallowed_account_cannot_send - should panic",
+    "test::force_revoke_spender_folds_the_allowance_into_spendable",
+    "test::freezer_cannot_clawback - should panic",
+    "test::freezer_cannot_set_compliance_config - should panic",
+    "test::frozen_account_cannot_deposit - should panic",
+    "test::frozen_account_cannot_transfer - should panic",
+    "test::frozen_account_cannot_withdraw - should panic",
+    "test::listed_account_registers",
+    "test::mandates::bounded_distinct_recipients_and_invalid_replacements_are_atomic",
+    "test::mandates::changing_owner_isolates_policy_for_the_same_spender",
+    "test::mandates::changing_spender_isolates_policy_for_the_same_owner",
+    "test::mandates::clearing_a_live_mandate_keeps_the_allowance_spendable",
+    "test::mandates::d04_p0_spender_transfer_false_returns_3506_preserves_commitments_then_retries",
+    "test::mandates::denies_only_c_then_pays_b_from_the_same_live_delegation",
+    "test::mandates::empty_policy_denies_all_and_owner_can_replace_it",
+    "test::mandates::failed_forced_revoke_preserves_the_policy",
+    "test::mandates::failed_oz_revoke_rolls_back_policy_removal",
+    "test::mandates::forced_revoke_blocks_the_old_payee_then_reopens_for_c_only",
+    "test::mandates::forced_revoke_clears_the_policy_and_owner_clear_is_idempotent",
+    "test::mandates::forced_revoke_removes_an_empty_list_only_for_the_target_pair",
+    "test::mandates::only_the_owner_can_set_replace_or_clear_the_pair",
+    "test::mandates::oz_gates_take_precedence_even_when_c_is_outside_the_mandate",
+    "test::mandates::persistent_policy_renews_on_query_and_payment_even_after_separate_delegation_extension",
+    "test::mandates::revoke_recovers_remainder_and_reopening_does_not_inherit_the_list",
+    "test::one_allowlist_gates_two_tokens",
+    "test::policy_none_disables_the_policy_gate",
+    "test::revoke_spender_succeeds_after_spender_is_denied",
+    "test::sac_deauthorized_account_is_blocked - should panic",
+    "test::set_compliance_config_replaces_the_policy",
+    "test::set_spender_to_denied_spender_fails - should panic",
+    "test::unconfigured_spender_payment_debits_escrow_and_credits_recipient",
+    "test::unconfigured_spender_payment_preserves_all_three_oz_gates",
+    "test::unfreeze_restores_a_frozen_account",
+    "test::unlisted_account_cannot_register - should panic"
+  ]
+}

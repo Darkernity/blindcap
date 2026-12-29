@@ -1,0 +1,242 @@
+{
+  "bind": {
+    "start": "2026-12-28T14:03:22.494Z",
+    "title": "Deployed code matches",
+    "marker": "67,655 bytes",
+    "rows": [
+      [
+        "Contract ID",
+        "CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH",
+        ""
+      ],
+      [
+        "Deployed at",
+        "6482979    SUCCESS",
+        "good"
+      ],
+      [
+        "Instance SHA-256",
+        "64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a",
+        ""
+      ],
+      [
+        "Local SHA-256",
+        "64ebbde3407385d94e10836c72139d96f619644e5ec7fb6269e8b1191f10c91a",
+        "good"
+      ]
+    ],
+    "foot": "getLedgerEntries   /   contract instance + Wasm     •     byte comparison passed",
+    "stamp": 6488588,
+    "at": "2026-12-28T14:03:24.182Z"
+  },
+  "grant": {
+    "start": "2026-12-28T14:03:26.894Z",
+    "title": "B only, then the allowance",
+    "marker": "2 receipts",
+    "rows": [
+      [
+        "set_mandate",
+        "6483038    SUCCESS    [ B ]    GCNTQPPP…5Z3AXZRC",
+        "good"
+      ],
+      [
+        "Transaction",
+        "5bd25829b54b439d75dadadda5044460d5cd572960795d3837ede234ede8ca9e",
+        ""
+      ],
+      [
+        "set_spender",
+        "6483040    SUCCESS    Agent    GA3ZTMBZ…A4MUQA3Y",
+        "good"
+      ],
+      [
+        "Transaction",
+        "732b4d1cb4e4f50c918993fc39242289b7d2450cdcfdb9d9b015908049e6c90f",
+        ""
+      ]
+    ],
+    "foot": "getTransaction   /   both signatures verified     •     owner  GCZBSEAR…MQUW3PHA",
+    "stamp": 6488589,
+    "at": "2026-12-28T14:03:27.902Z"
+  },
+  "deny": {
+    "start": "2026-12-28T14:03:30.668Z",
+    "title": "Vendor C outside the list",
+    "marker": "#3702",
+    "rows": [
+      [
+        "Contract call",
+        "confidential_transfer_from",
+        ""
+      ],
+      [
+        "Recipient C",
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        ""
+      ],
+      [
+        "RPC error",
+        "HostError: Error(Contract, #3702)",
+        "warn"
+      ],
+      [
+        "Envelope",
+        "0 signatures    /    no broadcast    /    no transaction hash",
+        ""
+      ]
+    ],
+    "foot": "b/denied.json   +   b/reads/     •     4 account readbacks unchanged",
+    "stamp": 6483041,
+    "at": "2026-12-28T14:03:30.670Z"
+  },
+  "pay": {
+    "start": "2026-12-28T14:03:33.448Z",
+    "title": "Vendor B paid",
+    "marker": "SUCCESS",
+    "rows": [
+      [
+        "Ledger",
+        "6483044    /    confidential_transfer_from",
+        "good"
+      ],
+      [
+        "Transaction",
+        "3717fd731cbf7aefc7d2f33fe7a7b7ee596e4dbc146144262726f498d688af78",
+        ""
+      ],
+      [
+        "Recipient B",
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        ""
+      ],
+      [
+        "Agent signature",
+        "1 verified    /    GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "good"
+      ]
+    ],
+    "foot": "getTransaction   /   envelope + result match archive     •     CDAO2KDE…QQUTA5LH",
+    "stamp": 6488590,
+    "at": "2026-12-28T14:03:33.988Z"
+  },
+  "revoke": {
+    "start": "2026-12-28T14:03:36.817Z",
+    "title": "The pair has no list now",
+    "marker": "None",
+    "rows": [
+      [
+        "revoke_spender",
+        "6483046    SUCCESS",
+        "good"
+      ],
+      [
+        "Transaction",
+        "bb43cd1fd26e8148106a78a3d0e787507ea14ddf6d514451aaaf19587679e791",
+        ""
+      ],
+      [
+        "Archived retry",
+        "6483046    RPC simulation    HostError: Error(Contract, #3504)",
+        "warn"
+      ],
+      [
+        "get_mandate",
+        "6488591    Fresh RPC simulation    None",
+        "good"
+      ]
+    ],
+    "foot": "Read only   /   owner  GCZBSEAR…MQUW3PHA     •     agent  GA3ZTMBZ…A4MUQA3Y",
+    "stamp": 6488591,
+    "at": "2026-12-28T14:03:37.668Z"
+  },
+  "other": {
+    "start": "2026-12-28T14:03:42.917Z",
+    "title": "Vendor C paid",
+    "marker": "SUCCESS",
+    "rows": [
+      [
+        "Ledger",
+        "6483056    /    confidential_transfer_from",
+        "good"
+      ],
+      [
+        "Transaction",
+        "00c1f0a61ccf98762a02d08970e5ba14af44ddc1b108dab3243a06f3016034e4",
+        ""
+      ],
+      [
+        "Recipient C",
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        ""
+      ],
+      [
+        "Agent signature",
+        "1 verified    /    GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "good"
+      ]
+    ],
+    "foot": "getTransaction   /   envelope + result match archive     •     CDAO2KDE…QQUTA5LH",
+    "stamp": 6488592,
+    "at": "2026-12-28T14:03:43.481Z"
+  },
+  "edge": {
+    "start": "2026-12-28T14:03:46.239Z",
+    "title": "Vendor B paid",
+    "marker": "SUCCESS",
+    "rows": [
+      [
+        "Ledger",
+        "6483069    /    confidential_transfer_from",
+        "good"
+      ],
+      [
+        "Transaction",
+        "f96770edb288b13cac889a672d268e27f9ebcd11930340f11fc7ed07cfeb0174",
+        ""
+      ],
+      [
+        "Recipient B",
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        ""
+      ],
+      [
+        "Agent signature",
+        "1 verified    /    GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "good"
+      ]
+    ],
+    "foot": "getTransaction   /   envelope + result match archive     •     CDAO2KDE…QQUTA5LH",
+    "stamp": 6488592,
+    "at": "2026-12-28T14:03:46.781Z"
+  },
+  "many": {
+    "start": "2026-12-28T14:03:49.466Z",
+    "title": "RPC and Horizon agree",
+    "marker": "PASS",
+    "rows": [
+      [
+        "Testnet receipts",
+        "44 successful    /    includes setup",
+        "good"
+      ],
+      [
+        "Agent payments",
+        "6 settled    /    included above",
+        ""
+      ],
+      [
+        "Archived checks",
+        "32 simulations    /    separate from transactions",
+        ""
+      ],
+      [
+        "Ledger range",
+        "6482960  –  6483071",
+        ""
+      ]
+    ],
+    "foot": "PASS 44 transactions, 32 archived simulations and fresh public readback",
+    "stamp": null,
+    "at": "2026-12-28T14:04:05.500Z"
+  }
+}
