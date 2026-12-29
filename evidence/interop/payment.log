@@ -1,0 +1,9 @@
+pay spender_transfer proof locally verified 14592 bytes
+interop pay pay SUCCESS 6500187 3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd
+paid ledger 6500187 allowance 2500000 Alice spendable 166000000 B/C receiving 16500000 15000000
+Payment and test audit agree 3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd remaining 2500000
+control-b spender_transfer proof locally verified 14592 bytes
+control to B, unsigned simulation accepted 6500189
+denied-c spender_transfer proof locally verified 14592 bytes
+simulations/denied-c rpc-simulate #3702 ledger 6500190
+after-denial ledger 6500190 allowance 2500000 Alice spendable 166000000 B/C receiving 16500000 15000000

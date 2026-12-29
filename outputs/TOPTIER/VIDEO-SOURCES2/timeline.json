@@ -1,0 +1,472 @@
+{
+  "fps": 24,
+  "frames": 4287,
+  "scenes": [
+    {
+      "name": "open",
+      "title": "Who can your agent pay?",
+      "start": 0,
+      "frames": 257,
+      "cues": [
+        12,
+        136
+      ]
+    },
+    {
+      "name": "mechanism",
+      "title": "Inside the token",
+      "start": 257,
+      "frames": 234,
+      "cues": [
+        6,
+        134
+      ]
+    },
+    {
+      "name": "bind",
+      "title": "Deployment and Wasm",
+      "start": 491,
+      "frames": 200,
+      "cues": [
+        6,
+        85
+      ]
+    },
+    {
+      "name": "grant",
+      "title": "B only | Two signed calls",
+      "start": 691,
+      "frames": 177,
+      "cues": [
+        6,
+        106
+      ]
+    },
+    {
+      "name": "pay",
+      "title": "B | Signed receipt",
+      "start": 868,
+      "frames": 210,
+      "cues": [
+        6,
+        95
+      ]
+    },
+    {
+      "name": "deny",
+      "title": "C | Archived simulation",
+      "start": 1078,
+      "frames": 225,
+      "cues": [
+        6,
+        98
+      ]
+    },
+    {
+      "name": "audit",
+      "title": "Where the allowance went",
+      "start": 1303,
+      "frames": 239,
+      "cues": [
+        6,
+        114
+      ]
+    },
+    {
+      "name": "freeze",
+      "title": "Forced revocation | Freeze Alice",
+      "start": 1542,
+      "frames": 209,
+      "cues": [
+        6,
+        91
+      ]
+    },
+    {
+      "name": "force",
+      "title": "Forced revocation | Two deletions",
+      "start": 1751,
+      "frames": 246,
+      "cues": [
+        6,
+        119
+      ]
+    },
+    {
+      "name": "read",
+      "title": "Same ledger | Mandate and storage",
+      "start": 1997,
+      "frames": 243,
+      "cues": [
+        6,
+        83
+      ]
+    },
+    {
+      "name": "frozen",
+      "title": "Retry B | Frozen",
+      "start": 2240,
+      "frames": 205,
+      "cues": [
+        6,
+        117
+      ]
+    },
+    {
+      "name": "thaw",
+      "title": "Unfreeze and repeat",
+      "start": 2445,
+      "frames": 220,
+      "cues": [
+        6,
+        77
+      ]
+    },
+    {
+      "name": "roles",
+      "title": "Temporary roles removed",
+      "start": 2665,
+      "frames": 118,
+      "cues": [
+        6
+      ]
+    },
+    {
+      "name": "flip",
+      "title": "Reopen | C only",
+      "start": 2783,
+      "frames": 159,
+      "cues": [
+        6,
+        95
+      ]
+    },
+    {
+      "name": "denyB",
+      "title": "B | Archived simulation",
+      "start": 2942,
+      "frames": 149,
+      "cues": [
+        6
+      ]
+    },
+    {
+      "name": "other",
+      "title": "C | Signed receipt",
+      "start": 3091,
+      "frames": 123,
+      "cues": [
+        6
+      ]
+    },
+    {
+      "name": "normal",
+      "title": "Ordinary revocation",
+      "start": 3214,
+      "frames": 216,
+      "cues": [
+        6,
+        71
+      ]
+    },
+    {
+      "name": "many",
+      "title": "All 23 transactions | RPC and Horizon",
+      "start": 3430,
+      "frames": 256,
+      "cues": [
+        6,
+        161
+      ]
+    },
+    {
+      "name": "tests",
+      "title": "Local regression tests",
+      "start": 3686,
+      "frames": 194,
+      "cues": [
+        6,
+        112
+      ]
+    },
+    {
+      "name": "close",
+      "title": "Privacy and limits",
+      "start": 3880,
+      "frames": 407,
+      "cues": [
+        6,
+        112,
+        268
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "text": "Your purchasing agent has a budget. What stops it paying the wrong supplier?",
+      "startMs": 500,
+      "endMs": 5542,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "With BlindCap, the buyer names the suppliers this agent can pay.",
+      "startMs": 5667,
+      "endMs": 10333,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Both vendors qualify, but Alice lists only B before granting the allowance.",
+      "startMs": 10958,
+      "endMs": 16167,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The token checks that list on every delegated payment.",
+      "startMs": 16292,
+      "endMs": 20083,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Here’s our fixed contract on Stellar Testnet.",
+      "startMs": 20708,
+      "endMs": 23875,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Every byte of the deployed code matches the local release build.",
+      "startMs": 24000,
+      "endMs": 28417,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "First, Alice signs the list. Then she reserves the funds.",
+      "startMs": 29042,
+      "endMs": 33083,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "That protects the very first payment.",
+      "startMs": 33208,
+      "endMs": 35792,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The agent pays B. The transaction succeeds.",
+      "startMs": 36417,
+      "endMs": 40000,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "We checked the recipient and verified the single agent signature.",
+      "startMs": 40125,
+      "endMs": 44542,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Next, the agent tries to pay C in simulation.",
+      "startMs": 45167,
+      "endMs": 48875,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The contract rejects C as an unlisted vendor. Nothing was broadcast.",
+      "startMs": 49000,
+      "endMs": 53917,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The public event omits the amount. Both audit channels agree.",
+      "startMs": 54542,
+      "endMs": 58917,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "B received fifteen million base units, leaving twenty-five million.",
+      "startMs": 59042,
+      "endMs": 63875,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Can we cancel access while the buyer is frozen?",
+      "startMs": 64500,
+      "endMs": 67917,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The administrator grants two temporary roles, then freezes Alice.",
+      "startMs": 68042,
+      "endMs": 72583,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Alice can force revocation because she now holds the clawback role.",
+      "startMs": 73208,
+      "endMs": 77792,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "One transaction removes both the delegation and its payee list.",
+      "startMs": 77917,
+      "endMs": 82833,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Look at the reads from that very same ledger.",
+      "startMs": 83458,
+      "endMs": 86542,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The mandate returns None. The storage key is gone, and the agent has no spending authority.",
+      "startMs": 86667,
+      "endMs": 92958,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "We saved a payment to B that passed simulation before the freeze.",
+      "startMs": 93583,
+      "endMs": 98083,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Replaying it now hits the frozen account check.",
+      "startMs": 98208,
+      "endMs": 101500,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The administrator unfreezes Alice.",
+      "startMs": 102125,
+      "endMs": 104958,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "With identical payment arguments, the simulation now finds no delegation.",
+      "startMs": 105083,
+      "endMs": 110667,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Both temporary roles are removed. The role list is empty.",
+      "startMs": 111292,
+      "endMs": 115583,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Alice starts over with the same agent and budget.",
+      "startMs": 116208,
+      "endMs": 119792,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "This time she lists only C.",
+      "startMs": 119917,
+      "endMs": 122208,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Now B fails the same vendor check. Again, this is an unsigned simulation.",
+      "startMs": 122833,
+      "endMs": 128417,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The agent pays C the same amount. Here’s the successful receipt.",
+      "startMs": 129042,
+      "endMs": 133542,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Alice revokes access normally.",
+      "startMs": 134167,
+      "endMs": 136750,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "That transaction also removes both records and returns the unused funds.",
+      "startMs": 136875,
+      "endMs": 142542,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Stellar RPC and Horizon agree on all twenty-three transactions, including setup.",
+      "startMs": 143167,
+      "endMs": 149500,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Two were agent payments. Simulations are separate.",
+      "startMs": 149625,
+      "endMs": 153208,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The full workspace passed, including forty BlindCap tests.",
+      "startMs": 153833,
+      "endMs": 158125,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The same forty passed on the release build.",
+      "startMs": 158250,
+      "endMs": 161292,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Addresses and lists are public. The auditor can decrypt amounts.",
+      "startMs": 161917,
+      "endMs": 166208,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "This non-ZK verifier offers no formal guarantee that amounts stay hidden.",
+      "startMs": 166333,
+      "endMs": 172708,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "This is a Testnet demonstration. There’s been no merchant pilot.",
+      "startMs": 172833,
+      "endMs": 177292,
+      "timestampMs": null,
+      "confidence": null
+    }
+  ]
+}

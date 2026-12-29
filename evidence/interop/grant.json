@@ -1,0 +1,41 @@
+{
+  "set": {
+    "stage": "interop",
+    "step": "set_mandate",
+    "hash": "3dae79a98cf63ad91e2407575d639bdde2e90632e1ee00bb68b46373a51858a7",
+    "ledger": 6500173,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_mandate",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/3dae79a98cf63ad91e2407575d639bdde2e90632e1ee00bb68b46373a51858a7.json"
+  },
+  "grant": {
+    "stage": "interop",
+    "step": "set_spender",
+    "hash": "02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2",
+    "ledger": 6500184,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2.json"
+  },
+  "owner": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+  "spender": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "list": [
+    "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+  ],
+  "cap": "4000000",
+  "expiry": 6502182
+}

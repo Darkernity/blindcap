@@ -1,0 +1,9 @@
+{
+  "source": "test auditor (private key excluded)",
+  "grant": "02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2",
+  "payment": "3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd",
+  "cap": "4000000",
+  "amount": "1500000",
+  "remaining": "2500000",
+  "channelsAgree": true
+}

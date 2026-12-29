@@ -1,0 +1,585 @@
+{
+  "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "network": "Stellar Testnet",
+  "purpose": "Read-only film capture. No signing, no submissions. UTC times are recording times.",
+  "archive": "Original unsigned simulations and storage reads copied byte-for-byte from evidence/fix-revoke. Ledger heights come from the original responses.",
+  "screens": {
+    "bind": {
+      "start": "2026-12-29T06:08:23.366Z",
+      "title": "Deployed code matches",
+      "marker": "67,649 bytes",
+      "rows": [
+        [
+          "Contract ID",
+          "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+          ""
+        ],
+        [
+          "Deployment",
+          "6490946    SUCCESS    Stellar Testnet",
+          "good"
+        ],
+        [
+          "Instance SHA-256",
+          "f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8",
+          ""
+        ],
+        [
+          "Release SHA-256",
+          "f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8",
+          "good"
+        ]
+      ],
+      "foot": "getLedgerEntries   /   contract instance + Wasm     •     byte comparison passed",
+      "at": "2026-12-29T06:08:24.574Z",
+      "files": [
+        "network.json",
+        "deploy-token.json",
+        "instance-and-wasm.json"
+      ]
+    },
+    "grant": {
+      "start": "2026-12-29T06:08:27.747Z",
+      "title": "B only, then the allowance",
+      "marker": "2 receipts",
+      "rows": [
+        [
+          "set_mandate",
+          "6490964    SUCCESS    [ B ]    GCNTQPPP…5Z3AXZRC",
+          "good"
+        ],
+        [
+          "Transaction",
+          "d0b27c4fcd0ac5c1a35cafb5b075c04b385dfb9132b0e4306099b6f595aededd",
+          ""
+        ],
+        [
+          "set_spender",
+          "6490966    SUCCESS    Agent    GA3ZTMBZ…A4MUQA3Y",
+          "good"
+        ],
+        [
+          "Transaction",
+          "5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c",
+          ""
+        ]
+      ],
+      "foot": "getTransaction   /   both signatures verified     •     owner  GCZBSEAR…MQUW3PHA",
+      "at": "2026-12-29T06:08:28.549Z",
+      "files": [
+        "b-set_mandate.json",
+        "b-set_spender.json"
+      ]
+    },
+    "pay": {
+      "start": "2026-12-29T06:08:31.602Z",
+      "title": "Vendor B paid",
+      "marker": "SUCCESS",
+      "rows": [
+        [
+          "Ledger",
+          "6490969    /    confidential_transfer_from",
+          "good"
+        ],
+        [
+          "Transaction",
+          "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+          ""
+        ],
+        [
+          "Recipient B",
+          "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          ""
+        ],
+        [
+          "Agent signature",
+          "1 verified    /    GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "good"
+        ]
+      ],
+      "foot": "getTransaction   /   envelope + result match archive     •     CCQ3CQBO…TIC66A56",
+      "at": "2026-12-29T06:08:32.150Z",
+      "files": [
+        "b-pay.json"
+      ]
+    },
+    "deny": {
+      "start": "2026-12-29T06:08:35.648Z",
+      "title": "Vendor C outside the list",
+      "marker": "#3702",
+      "rows": [
+        [
+          "Recipient C",
+          "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          ""
+        ],
+        [
+          "Contract error",
+          "VendorNotAllowed",
+          "warn"
+        ],
+        [
+          "RPC response",
+          "HostError: Error(Contract, #3702)",
+          "warn"
+        ],
+        [
+          "Envelope",
+          "Unsigned    /    no broadcast    /    no transaction hash",
+          ""
+        ]
+      ],
+      "foot": "b/denied.json    •    B only    /    four account readbacks unchanged",
+      "tag": "Simulation ledger  6490970",
+      "at": "2026-12-29T06:08:35.658Z",
+      "files": [
+        "archive/b/denied.json"
+      ]
+    },
+    "freeze": {
+      "start": "2026-12-29T06:08:39.927Z",
+      "title": "The buyer is frozen",
+      "marker": "3 receipts",
+      "rows": [
+        [
+          "1   grant_role",
+          "6490973    SUCCESS    freezer     /   administrator",
+          ""
+        ],
+        [
+          "2   grant_role",
+          "6490974    SUCCESS    clawback    /   Alice",
+          ""
+        ],
+        [
+          "3   freeze",
+          "6490975    SUCCESS    buyer       /   Alice",
+          "good"
+        ],
+        [
+          "Freeze tx",
+          "1a44fff3601e83cce648affd67506f5ba11b0aa6285f743f698d0a547626c847",
+          ""
+        ]
+      ],
+      "foot": "getTransaction   /   three administrator signatures verified     •     buyer  GCZBSEAR…MQUW3PHA",
+      "at": "2026-12-29T06:08:40.918Z",
+      "files": [
+        "b-grant_freezer.json",
+        "b-grant_clawback.json",
+        "b-freeze.json"
+      ]
+    },
+    "force": {
+      "start": "2026-12-29T06:08:45.346Z",
+      "title": "Forced revocation",
+      "marker": "Ledger 6490976",
+      "rows": [
+        [
+          "Signed call",
+          "force_revoke_spender    /    Alice as clawback operator",
+          "good"
+        ],
+        [
+          "Delegation",
+          "REMOVED    /    Alice + agent    /    persistent",
+          "good"
+        ],
+        [
+          "MandatePolicy",
+          "REMOVED    /    Alice + agent    /    persistent",
+          "good"
+        ],
+        [
+          "Result",
+          "SUCCESS    /    both keys deleted in one transaction",
+          "good"
+        ]
+      ],
+      "foot": "https://horizon-testnet.stellar.org/transactions/c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c",
+      "proof": {
+        "hash": "c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c",
+        "method": "force_revoke_spender",
+        "ledger": 6490976,
+        "removed": [
+          [
+            "Delegation",
+            "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+            "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+          ],
+          [
+            "MandatePolicy",
+            "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+            "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+          ]
+        ]
+      },
+      "at": "2026-12-29T06:08:46.340Z",
+      "files": [
+        "b-force_revoke_spender.json",
+        "horizon-force.json"
+      ]
+    },
+    "read": {
+      "start": "2026-12-29T06:08:51.845Z",
+      "title": "No mandate for this pair",
+      "marker": "Ledger 6490976",
+      "rows": [
+        [
+          "get_mandate",
+          "None    /    scvVoid    /    XDR  AAAAAQ==",
+          "good"
+        ],
+        [
+          "MandatePolicy",
+          "6490972    before    1 entry    [ B ]",
+          ""
+        ],
+        [
+          "getLedgerEntries",
+          "6490976    after     entries: []",
+          "good"
+        ],
+        [
+          "is_spender",
+          "false    /    is_frozen    true",
+          "good"
+        ]
+      ],
+      "foot": "Same persistent key   •   None means no list is configured. An explicit empty list blocks everyone.",
+      "tag": "Original readback   /   6490976",
+      "at": "2026-12-29T06:08:51.875Z",
+      "files": [
+        "archive/b/after-revoke.json",
+        "archive/b/storage-before.json",
+        "archive/b/storage-after.json",
+        "archive/b/is-spender.json",
+        "archive/b/frozen.json"
+      ]
+    },
+    "frozen": {
+      "start": "2026-12-29T06:08:56.311Z",
+      "title": "Retry while frozen",
+      "marker": "AccountFrozen",
+      "rows": [
+        [
+          "Control",
+          "6490972    PASS    /    before freeze, pay B",
+          "good"
+        ],
+        [
+          "Retry",
+          "6490976    #3601   /    AccountFrozen",
+          "warn"
+        ],
+        [
+          "RPC response",
+          "HostError: Error(Contract, #3601)",
+          "warn"
+        ],
+        [
+          "Payment arguments",
+          "Identical, including proof    /    no broadcast",
+          ""
+        ]
+      ],
+      "foot": "b/retry-control.json   +   b/retry-frozen.json    •    simulated calls only",
+      "tag": "Unsigned simulations",
+      "proof": {
+        "argumentsSHA256": "c5a6f2e3a1ea8cfdf96ad482951eda56c10820ce82f330a99683f9ef033ffd82",
+        "format": "JSON array of base64 ScVal XDR strings",
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      },
+      "at": "2026-12-29T06:08:56.321Z",
+      "files": [
+        "archive/b/retry-control.json",
+        "archive/b/retry-frozen.json"
+      ]
+    },
+    "thaw": {
+      "start": "2026-12-29T06:09:00.880Z",
+      "title": "Retry after unfreezing",
+      "marker": "#3504",
+      "rows": [
+        [
+          "unfreeze",
+          "6490977    SUCCESS    /    buyer    Alice",
+          "good"
+        ],
+        [
+          "Transaction",
+          "e6220136caa177eeee29f9bf9d967ef45852e28fa40bfd1b000855688e74510c",
+          ""
+        ],
+        [
+          "Saved simulation",
+          "6490978    DelegationNotFound    /    pay B",
+          "warn"
+        ],
+        [
+          "RPC response",
+          "HostError: Error(Contract, #3504)    /    no broadcast",
+          "warn"
+        ]
+      ],
+      "foot": "Three unsigned simulations   •   identical payment arguments and proof    /    b/post-revoke.json",
+      "proof": {
+        "argumentsSHA256": "c5a6f2e3a1ea8cfdf96ad482951eda56c10820ce82f330a99683f9ef033ffd82",
+        "format": "JSON array of base64 ScVal XDR strings",
+        "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      },
+      "at": "2026-12-29T06:09:01.285Z",
+      "files": [
+        "archive/b/retry-control.json",
+        "archive/b/retry-frozen.json",
+        "b-unfreeze.json",
+        "archive/b/unfrozen.json",
+        "archive/b/post-revoke.json"
+      ]
+    },
+    "roles": {
+      "start": "2026-12-29T06:09:05.468Z",
+      "title": "Temporary roles removed",
+      "marker": "2 receipts",
+      "rows": [
+        [
+          "revoke_role",
+          "6490979    SUCCESS    Alice            /   clawback",
+          "good"
+        ],
+        [
+          "renounce_role",
+          "6490980    SUCCESS    administrator    /   freezer",
+          "good"
+        ],
+        [
+          "Saved readback",
+          "6490980    get_existing_roles    /    []",
+          "good"
+        ],
+        [
+          "Role holders",
+          "No remaining temporary roles",
+          ""
+        ]
+      ],
+      "foot": "getTransaction   +   b/roles-after.json   /   archived unsigned read",
+      "at": "2026-12-29T06:09:06.141Z",
+      "files": [
+        "b-remove_clawback.json",
+        "b-remove_freezer.json",
+        "archive/b/roles-after.json"
+      ]
+    },
+    "flip": {
+      "start": "2026-12-29T06:09:10.363Z",
+      "title": "C only, then the allowance",
+      "marker": "2 receipts",
+      "rows": [
+        [
+          "set_mandate",
+          "6490983    SUCCESS    [ C ]    GC7ABUWY…AFNB4N3J",
+          "good"
+        ],
+        [
+          "Transaction",
+          "93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314",
+          ""
+        ],
+        [
+          "set_spender",
+          "6490985    SUCCESS    Agent    GA3ZTMBZ…A4MUQA3Y",
+          "good"
+        ],
+        [
+          "Transaction",
+          "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+          ""
+        ]
+      ],
+      "foot": "getTransaction   /   both signatures verified     •     owner  GCZBSEAR…MQUW3PHA",
+      "at": "2026-12-29T06:09:11.444Z",
+      "files": [
+        "b-reopen-set_mandate.json",
+        "b-reopen-set_spender.json"
+      ]
+    },
+    "denyB": {
+      "start": "2026-12-29T06:09:16.720Z",
+      "title": "Vendor B outside the list",
+      "marker": "#3702",
+      "rows": [
+        [
+          "Recipient B",
+          "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+          ""
+        ],
+        [
+          "Contract error",
+          "VendorNotAllowed",
+          "warn"
+        ],
+        [
+          "RPC response",
+          "HostError: Error(Contract, #3702)",
+          "warn"
+        ],
+        [
+          "Envelope",
+          "Unsigned    /    no broadcast    /    no transaction hash",
+          ""
+        ]
+      ],
+      "foot": "b-reopen/denied.json    •    C only    /    four account readbacks unchanged",
+      "tag": "Simulation ledger  6490986",
+      "at": "2026-12-29T06:09:16.725Z",
+      "files": [
+        "archive/b-reopen/denied.json"
+      ]
+    },
+    "other": {
+      "start": "2026-12-29T06:09:22.751Z",
+      "title": "Vendor C paid",
+      "marker": "SUCCESS",
+      "rows": [
+        [
+          "Ledger",
+          "6490989    /    confidential_transfer_from",
+          "good"
+        ],
+        [
+          "Transaction",
+          "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+          ""
+        ],
+        [
+          "Recipient C",
+          "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+          ""
+        ],
+        [
+          "Agent signature",
+          "1 verified    /    GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+          "good"
+        ]
+      ],
+      "foot": "getTransaction   /   envelope + result match archive     •     CCQ3CQBO…TIC66A56",
+      "at": "2026-12-29T06:09:23.407Z",
+      "files": [
+        "b-reopen-pay.json"
+      ]
+    },
+    "normal": {
+      "start": "2026-12-29T06:09:29.585Z",
+      "title": "Ordinary revocation",
+      "marker": "Ledger 6490991",
+      "rows": [
+        [
+          "Signed call",
+          "revoke_spender    /    Alice as owner",
+          "good"
+        ],
+        [
+          "Transaction",
+          "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+          ""
+        ],
+        [
+          "Delegation",
+          "REMOVED    /    Alice + agent    /    persistent",
+          "good"
+        ],
+        [
+          "MandatePolicy",
+          "REMOVED    /    Alice + agent    /    persistent",
+          "good"
+        ]
+      ],
+      "foot": "SUCCESS   /   getTransaction   •   two ledgerEntryRemoved records in the same transaction",
+      "proof": {
+        "hash": "a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b",
+        "method": "revoke_spender",
+        "ledger": 6490991,
+        "removed": [
+          [
+            "Delegation",
+            "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+            "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+          ],
+          [
+            "MandatePolicy",
+            "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+            "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y"
+          ]
+        ]
+      },
+      "at": "2026-12-29T06:09:29.967Z",
+      "files": [
+        "b-reopen-revoke_spender.json"
+      ]
+    },
+    "many": {
+      "start": "2026-12-29T06:09:34.748Z",
+      "title": "RPC and Horizon agree",
+      "marker": "PASS",
+      "rows": [
+        [
+          "Testnet receipts",
+          "23 successful    /    includes setup",
+          "good"
+        ],
+        [
+          "Ledger range",
+          "6490944–6490991",
+          "good"
+        ],
+        [
+          "Agent payments",
+          "2 settled    /    included in the 23",
+          ""
+        ],
+        [
+          "Archived checks",
+          "23 simulations and reads    /    counted separately",
+          ""
+        ]
+      ],
+      "foot": "scenario/verify.mjs --live    •    hashes, signatures, results and six account histories",
+      "at": "2026-12-29T06:09:46.384Z",
+      "files": [
+        "live-readback.log",
+        "batch/0913edda5e00e40a3dacb6e8cd49e5799f13d235eb706849fae0ffce7e9adcd9.json",
+        "batch/10baf55328b638442a68ccdb1661f63730d7e44265b598f565eb7fb497791ab6.json",
+        "batch/1a44fff3601e83cce648affd67506f5ba11b0aa6285f743f698d0a547626c847.json",
+        "batch/36c4ee4a364572d8d5d4d902f4fe464e838c53fc554f385f2f0d3ebd38c6e19e.json",
+        "batch/38bef4cda0f9566c38ebca4ee7906977bc646e004716f9be0015a540638d6ea0.json",
+        "batch/3fdc8c010ac08cb31278ccad7e3da8b5114e711f5883c59a8baa40f4adc535c6.json",
+        "batch/44a6f0521b8603ac7ca3a5c87fc0dd00f4060f3ac6cbe05d6e18df5cf29ca76b.json",
+        "batch/4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd.json",
+        "batch/489f75e3f75f2db92542fba2edaba3b9913d155e8bf277958962c73d14ec7ade.json",
+        "batch/5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c.json",
+        "batch/617f6cb90b5805242d31d4f50d682b10c11e879a442dce0c3048be1a32be4fa0.json",
+        "batch/6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366.json",
+        "batch/93f5f88b0ed88f6322856d3cb4a7a937be2583ddb7e045497f16204e17539314.json",
+        "batch/a38484318099bc5d506532459127bca384c405264e9f20c1d1d7dec126fda80b.json",
+        "batch/b32a88265bdc3691b13e1368b3b0e8eb6a36239ea3f1b386875c59a34b72d4f3.json",
+        "batch/c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e.json",
+        "batch/c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c.json",
+        "batch/ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d.json",
+        "batch/d0b27c4fcd0ac5c1a35cafb5b075c04b385dfb9132b0e4306099b6f595aededd.json",
+        "batch/d399a91a5246b1bfe7073dcdeec930a7cd9a6b8a2660fed056fb1f27bf45c809.json",
+        "batch/d6d3aa5eb05dff3d8dca8a308178ad8517c6585cae663244758430a03f621800.json",
+        "batch/e6220136caa177eeee29f9bf9d967ef45852e28fa40bfd1b000855688e74510c.json",
+        "batch/eea407b4de36e3db621bdff6f58f50e4a825d0cfd9be549273cb517804a34a23.json",
+        "batch/history-admin.json",
+        "batch/history-agent.json",
+        "batch/history-alice.json",
+        "batch/history-bob.json",
+        "batch/history-charlie.json",
+        "batch/history-issuer.json",
+        "batch/horizon.json",
+        "batch/network.json"
+      ]
+    }
+  }
+}

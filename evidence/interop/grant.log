@@ -1,0 +1,21 @@
+before ledger 6500171 allowance null Alice spendable 170000000 B/C receiving 15000000 15000000
+interop set_mandate set_mandate SUCCESS 6500173 3dae79a98cf63ad91e2407575d639bdde2e90632e1ee00bb68b46373a51858a7
+listed ledger 6500173 allowance null Alice spendable 170000000 B/C receiving 15000000 15000000
+file:///home/gqap-muse/muse-work/blindcap-2026-12-27/.b2-testnet/clean-runtime/sdk/dist/state/engine.js:301
+            throw new StateUnverifiedError(state.address, state.syncedLedger, ledger, "sync() before proving");
+                  ^
+
+StateUnverifiedError: could not verify GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA: the local openings differ from the balance read at ledger 6500173, but events are synced through ledger 0 — sync() before proving
+    at StateEngine.spendableForProof (file:///home/gqap-muse/muse-work/blindcap-2026-12-27/.b2-testnet/clean-runtime/sdk/dist/state/engine.js:301:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/gqap-muse/muse-work/blindcap-2026-12-27/evidence/interop/scenario/grant.mjs:28:12 {
+  address: 'GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA',
+  syncedLedger: 0,
+  balanceLedger: 6500173
+}
+
+Node.js v26.15.0
+listed ledger 6500181 allowance null Alice spendable 170000000 B/C receiving 15000000 15000000
+set_spender proof locally verified 14592 bytes
+interop set_spender set_spender SUCCESS 6500184 02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2
+granted ledger 6500184 allowance 4000000 Alice spendable 166000000 B/C receiving 15000000 15000000

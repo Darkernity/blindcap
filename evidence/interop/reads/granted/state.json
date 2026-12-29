@@ -1,0 +1,43 @@
+{
+  "ledger": 6500184,
+  "state": {
+    "mandate": [
+      "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+    ],
+    "active": true,
+    "allowance": "4000000",
+    "expiry": 6502182,
+    "balances": {
+      "alice": {
+        "spendable": "166000000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "settlement": {
+        "spendable": "0",
+        "receiving": "0"
+      }
+    },
+    "fingerprints": {
+      "mandate": "ff0c760555dea6a063eccc60352fded48050f350c873cd1817098f88325fab69",
+      "delegation": "52eeb907629d4a114d6f875427e604c8362dc94a2c419de7759d74f4ca572b58",
+      "alice": "8573ae57a352e81a9e8e17da77c32fecbed004b895cc3de487477d05ae17299e",
+      "agent": "d99027e94c80bc4f0f0b624ea230464ed252704a0cb94e4d52b479f5aaa6548a",
+      "bob": "ad55177757f79b807091fb3af32811ce1a3cc62d198dc3dbec9c362fed7e1b1b",
+      "charlie": "e779ad0464abb101d1118711b2fd71b3efa15a54aa60f7fb20f682271715116d",
+      "settlement": "57dba7e9b19d7958c968bf5432a42b6f9f68c4d75598c15e7b32324c07f261d5"
+    },
+    "pool": "200000000"
+  }
+}

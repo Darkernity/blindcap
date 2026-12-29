@@ -1,0 +1,4 @@
+interop revoke_spender revoke_spender SUCCESS 6500193 4ce29ce396631c94a6a030668412088c423940fb02725e8b6bfb696d7d3fb5ba
+revoked ledger 6500193 allowance null Alice spendable 168500000 B/C receiving 16500000 15000000
+interop disallow disallow SUCCESS 6500195 fbd9dcf95274f535bc8689dd747f4f6b991f16a932b0dabc2fe35c2b14ba7946
+Remainder returned, delegation and mandate absent, temporary admission removed 6500195

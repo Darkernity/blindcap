@@ -1,0 +1,41 @@
+{
+  "ledger": 6500193,
+  "state": {
+    "mandate": null,
+    "active": false,
+    "allowance": null,
+    "expiry": null,
+    "balances": {
+      "alice": {
+        "spendable": "168500000",
+        "receiving": "0"
+      },
+      "agent": {
+        "spendable": "0",
+        "receiving": "0"
+      },
+      "bob": {
+        "spendable": "0",
+        "receiving": "16500000"
+      },
+      "charlie": {
+        "spendable": "0",
+        "receiving": "15000000"
+      },
+      "settlement": {
+        "spendable": "0",
+        "receiving": "0"
+      }
+    },
+    "fingerprints": {
+      "mandate": null,
+      "delegation": null,
+      "alice": "becb19fec7fbd20c247015440ea69e250579b39701e4e90f64cfe1ca444ce5bb",
+      "agent": "d99027e94c80bc4f0f0b624ea230464ed252704a0cb94e4d52b479f5aaa6548a",
+      "bob": "73f5e9e88f7f5cde9af6010ff5e914101d4f1093eb2a89f9cc3475ab9f37edd8",
+      "charlie": "e779ad0464abb101d1118711b2fd71b3efa15a54aa60f7fb20f682271715116d",
+      "settlement": "57dba7e9b19d7958c968bf5432a42b6f9f68c4d75598c15e7b32324c07f261d5"
+    },
+    "pool": "200000000"
+  }
+}

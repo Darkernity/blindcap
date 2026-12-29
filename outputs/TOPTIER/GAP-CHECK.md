@@ -1,5 +1,7 @@
 # BlindCap · 冲第一自查
 
+> **版本注记**　当前自评 **83/100**，见[赛事计分表](#换回赛事计分表)与[打磨轮收口（2026-12-29）](#打磨轮收口2026-12-29)。其余原文保留旧部署、旧片及当时的复跑条件。旧片时间码请对照[当时的说明](https://github.com/Darkernity/blindcap/blob/ed513dfe00a8edcbc53882d867b3fc67e962a794/outputs/TOPTIER/VIDEO-NOTES.md)。历史段落中的 `board/` 和 `evidence/rescue/` 指向原工作目录，现行核验入口见文末。
+
 **结论｜本地成品待审。** 最值得评委先看的，是同一代币、同一买方、同一代理、相同额度和付款金额下，换名单后结果反转。最影响冲第一的缺口是**还没有独立采购方验证这条规则解决了日常付款问题**。下一个是当前评委无法从公开入口独立复跑。后者按本轮要求保留，前者需要真实用户证据。不能用测试规模或剪辑质量代替这两项。
 
 - **先复判核心主张。** [视频](demo.mp4) 00:53 看 C 的存档模拟，01:09 看 B 的单签成功，01:50 换名单，02:02 看 C 的成功回执。再从[只读页](../../repo/demo/index.html)打开两组原件。两次 `#3702` 都没有广播。
@@ -24,15 +26,19 @@
 
 权重据项目留存的[规则摘录第 5 节](../../board/FACT-PACK/00-FACTS.md#L5-L10)与[赛事公开说明](https://web3voyager.com/event/stellar-hacks-full-orbit)交叉核对。[DoraHacks 规则原页](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules)本轮返回人机验证。以下按评委能拿到完整本地材料估计，实证和展示只影响对应项目的可验证性。
 
-| 计分项 | 自评 | 主要扣分依据 |
+> **计分更新 · 2026-12-29**　公开仓独立复跑通过，Working product 从 27/30 上调至 28/30。其余三项不变。依据见[文末收口](#打磨轮收口2026-12-29)与[官方标准对照](OFFICIAL-STANDARD-CHECK.md#公开仓独立复跑)。
+
+| 计分项 | 自评 | 依据与剩余限制 |
 | --- | ---: | --- |
-| Working product | **27 / 30** | 完成测试网闭环和当前只读复验。真实写入依赖额外运行环境、测试资金及在线验证器，演示页不能直接发起付款。 |
-| Innovation | **20 / 25** | 按委托嵌入代币的检查可单独验证。原生限额、保密证明和全局合规继承上游，不能全部算新增。 |
-| Market fit | **17 / 25** | 用途具体，采购方是否愿意采用专用代币、是否降低错误成本仍缺现场数据。 |
-| Code quality | **18 / 20** | [工作区 2,157/2,157](../../repo/evidence/local/test-summary.json)已含 BlindCap 36/36，同组发布 Wasm 再过 36/36。本地验证器为夹具。有[回滚及续期测试](../../repo/examples/confidential/blindcap-token/src/test/mandates.rs)、锁定依赖和重编证据。SDK 安装链较长，[工具日志](../../repo/evidence/local/quality.log)仍有警告。 |
-| 合计 | **82 / 100** | 最高优先级是独立试用证据。按[留存规则](../../board/FACT-PACK/00-FACTS.md#L8)同分优先看可运行产品，因而复验便利性也直接重要。 |
+| Working product | **28 / 30** | 匿名克隆、两组 Cargo 测试、离线及在线只读复验和 287/287 项校验均通过。脚本可实发，仍需四个有余额的 Testnet 身份。 |
+| Innovation | **20 / 25** | [16 行矩阵](../../docs/INNOVATION-MATRIX.md)对照配对名单与撤权清理。[Settlement](../../evidence/interop/recheck/summary.json)以合约地址实付 B。额度、证明和原合规检查继承上游。 |
+| Market fit | **17 / 25** | [17 条一手资料](../../docs/MARKET-EVIDENCE.md)可解释付款规则。没有一条能证明买家愿意采用 BlindCap，仍无采购试点。 |
+| Code quality | **18 / 20** | [全仓 2,161/2,161](../../evidence/fix-revoke/local/test-summary.json)已含原生 40/40。发布 Wasm 同组 40/40 在本地主机通过。测试验证器、SDK 环境要求和[工具警告](../../evidence/fix-revoke/local/quality.log)仍在。 |
+| 合计 | **83 / 100** | 28 + 20 + 17 + 18 = 83。内部自评，未取得评委分数。 |
 
 ## 与已提交的 Orbit Receipts 对照
+
+> **历史对照**　以下表格及原自查记录描述旧部署。公开入口、交易范围和成片的最新情况见[打磨轮收口](#打磨轮收口2026-12-29)。
 
 [项目内事实页](../../board/FACT-PACK/00-FACTS.md#L16)记录 Orbit Receipts 已提交为 [BUIDL 56742](https://dorahacks.io/buidl/56742)。提交页本次返回人机验证。下表以[项目记录的参赛账号](../../board/FACT-PACK/STEP0-BUIDL-RULES.md#L13) Darkernity 的[公开 README](https://github.com/Darkernity/orbit-receipts#readme)、[实测记录](https://github.com/Darkernity/orbit-receipts/blob/main/EVIDENCE.md#transactions)和[自查表](https://github.com/Darkernity/orbit-receipts/blob/main/SELF-CHECK.md)为可核对的版本。无法确认它们与 BUIDL v2 每个字段一致，也不判断视频是否回填或当前评审状态。本轮只查公开资料和 Testnet，没有访问 Orbit 本地目录或更改该作品。
 
@@ -57,3 +63,23 @@
 > **修复注记 · 已修复**　上段末项已完成合约修复和 Testnet 复测。新名单只含 C，B 模拟被拒，C 收款成功。详见[修复报告](../FIX-REVOKE-REPORT.md)。其他开放事项维持原判。
 
 **停止位置。** [抢修报告](../RESCUE-REPORT.md#L180)保留原时间门已过的事实。[计划公开的仓库](../../repo/README.md)仍在本地。本轮复核已有 Rust 测试日志及清单，没有重跑 Rust 工作区、另做部署或发送交易。原有暂存状态保留，未新建提交、推送、发布视频或发送 BUIDL。目录内原有 `run.log` 是工作日志，不属于待发布材料。
+
+## 打磨轮收口（2026-12-29）
+
+**当前自评 83/100。** 见[更新后的计分表](#换回赛事计分表)。本节只将独立复跑计为新增的一分。修复版 Stellar Testnet 合约为 `CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56`，[部署账本 6490946](../../evidence/fix-revoke/02-deploy/binding.json)，Wasm 共 67,649 字节。[修复轮 23 笔实发](../../evidence/fix-revoke/tx-hashes.tsv)全部成功，账本 **6490944–6490991**，含两笔代理付款。另有 23 项未签名模拟与只读检查，含 8 项预期拒绝，均未广播。
+
+### 已补齐的证据
+
+| 原缺口 | 本次核对结果 |
+| --- | --- |
+| 旧片未覆盖强撤 | [重录成片](demo-final.mp4)和[逐章来源](VIDEO-NOTES.md)通过 20 章审片。01:04.250–01:55.958 展示冻结、强撤、读回、重试与角色回收。账本 **6490976** [同笔删除](../../evidence/fix-revoke/recheck/summary.json) `Delegation` 和 `MandatePolicy`，同账本 [`get_mandate` 返回 `None`](../../evidence/fix-revoke/b/after-revoke.json)，[持久键查询](../../evidence/fix-revoke/b/storage-after.json)返回 `entries: []`。同参数重试的模拟先报冻结 `#3601`，解冻后报委托不存在 `#3504`。重开仅 C 的委托后，账本 6490991 普通撤权也清除两键。 |
+| 评委只能看旧回放 | [演示页](https://darkernity.github.io/blindcap/)列出[独立脚本实例的 17 笔](../../docs/record/tx-hashes.tsv)（6500246–6500271），可实时查名单。公开克隆 `ed513dfe` 在仓根执行 `node scripts/demo.mjs --verify`，零配置、无密钥通过。按[指南](../../scripts/DEMO.md)备齐身份后，`node scripts/demo.mjs` 由本地 CLI 签名，冷启动在[新实例](https://horizon-testnet.stellar.org/transactions/c18becf107d764fe85dd87b41ca3c1352dc55d9f9c8eacc24d00f1a87e0dd09d)实发 **17/17** 成功（6500564–6500589）。两次均与修复轮分开。 |
+| 公开仓能否独立复跑 | [独立复跑记录](OFFICIAL-STANDARD-CHECK.md#公开仓独立复跑)对应 `NEON-CLONE-RESULT.md`，匿名克隆 `ddb173e9` 后原生 **40/40**、全仓 **2,161/2,161**。离线和 `--live` 输出各与归档日志逐字节一致，修复轮目录 **287/287** 项校验通过。发布 Wasm 同组 **40/40** 取自[修复轮本地记录](../../evidence/fix-revoke/local/release-wasm.log)，克隆复跑未重跑这一组。 |
+| 创新对照与跨合约调用 | [16 行矩阵](../../docs/INNOVATION-MATRIX.md)区分账户规则、上游实现和代币内的配对名单。另有 [9 笔实发](../../evidence/interop/tx-hashes.tsv)全部成功（6500153–6500195）。单一操作员提交链下证明，[Settlement](../../repo/examples/blindcap-settlement/src/lib.rs#L22-L51) 以自身为 spender 经名单路径在 [6500187 实付 B](../../evidence/interop/recheck/summary.json)。随后 [B 对照通过](../../evidence/interop/simulations/control-b.json)、[C 被拒 `#3702`](../../evidence/interop/simulations/denied-c.json)均为未签名、未广播的 RPC 模拟。 |
+| 采购示例缺少外部依据 | [17 条一手资料](../../docs/MARKET-EVIDENCE.md)分别说明供应商选择、额度与地址核对等规则。[英文稿](BUIDL-FINAL.md#who-can-receive-the-payment)引用 E2、E15、E13 和 E18，限定在各自记录的流程。 |
+
+### 仍然开放的事项
+
+- **采用与成效**　没有采购方试点或商户参与。没有一条资料能证明买家愿意采用 BlindCap。尚无误付率、节约成本或付费意愿数据。名单不能验证交付或区分同一供应商的不同订单。
+- **隐私和审计**　地址、配对、名单及存取款金额公开。non-ZK 验证器无形式化金额隐藏保证。付款金额来自测试审计与余额重放，独立解密需要审计密钥。
+- **演示边界**　网页只展示实录并执行无签名查询，不连接钱包或签发付款。实发需本地 CLI、四个有余额的测试身份和在线服务。测试网重置与节点保留期会影响在线复验。超额、精确付清等边界没有在修复轮 Testnet 重跑，详见[修复报告第 5 节](../FIX-REVOKE-REPORT.md#5-复验与未验证项)。

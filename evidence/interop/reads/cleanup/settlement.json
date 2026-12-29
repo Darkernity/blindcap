@@ -1,0 +1,24 @@
+{
+  "id": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "params": {
+    "keys": [
+      "AAAABgAAAAH4hNNFKe26GT6sGYyABLqQDDmF9dq7qGfpLmn2BgSQHAAAABQAAAAB"
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAABgAAAAH4hNNFKe26GT6sGYyABLqQDDmF9dq7qGfpLmn2BgSQHAAAABQAAAAB",
+          "xdr": "AAAABgAAAAAAAAAB+ITTRSntuhk+rBmMgAS6kAw5hfXau6hn6S5p9gYEkBwAAAAUAAAAAQAAABMAAAAAP1Fj7ftGRWfH3PBKIWyhaXS4Q8/ij06sBzSU084Qx9cAAAABAAAAAQAAAA8AAAAGY29uZmlnAAAAAAAQAAAAAQAAAAMAAAASAAAAAaGxQC55hyoUI1Fm4RxOVSOrbg2Tnfq7/AuHzDLGmgXvAAAAEgAAAAAAAAAAshkQEeKG+r83uo7q1TjgRkpqrKPGOMP54VVZtfdkKW0AAAASAAAAAAAAAAA3mbA5ixtOh22txsOYF4GMu99t81qwJZEJJxdsfwcZSA==",
+          "lastModifiedLedgerSeq": 6500155,
+          "liveUntilLedgerSeq": 6621114,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 6500192
+    }
+  }
+}

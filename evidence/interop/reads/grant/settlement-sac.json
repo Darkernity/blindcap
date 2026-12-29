@@ -1,0 +1,25 @@
+{
+  "method": "simulateTransaction",
+  "params": {
+    "transaction": "AAAAAgAAAACyGRAR4ob6vze6jurVOOBGSmqso8Y4w/nhVVm192QpbQAAA+gAYuwSAAAAHgAAAAEAAAAAAAAAAAAAAABrM09JAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABazNXa//8dDOCdHzhmSM+pnZ+PRKPZczxploZRsjIxUcAAAAKYXV0aG9yaXplZAAAAAAAAQAAABIAAAAB+ITTRSntuhk+rBmMgAS6kAw5hfXau6hn6S5p9gYEkBwAAAAAAAAAAAAAAAA="
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "transactionData": "AAAAAAAAAAMAAAAAAAAAALvvKXHaN/J3tN+YO6ZOzwV+6SKK6QebRfJv6D19wkSPAAAABgAAAAFrM1dr//x0M4J0fOGZIz6mdn49Eo9lzPGmWhlGyMjFRwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAfiE00Up7boZPqwZjIAEupAMOYX12ruoZ+kuafYGBJAcAAAAAQAAAAYAAAABazNXa//8dDOCdHzhmSM+pnZ+PRKPZczxploZRsjIxUcAAAAUAAAAAQAAAAAAAvkJAAAAkAAAAAAAAAAAAAAc4Q==",
+      "events": [
+        "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgazNXa//8dDOCdHzhmSM+pnZ+PRKPZczxploZRsjIxUcAAAAPAAAACmF1dGhvcml6ZWQAAAAAABIAAAAB+ITTRSntuhk+rBmMgAS6kAw5hfXau6hn6S5p9gYEkBw=",
+        "AAAAAQAAAAAAAAABazNXa//8dDOCdHzhmSM+pnZ+PRKPZczxploZRsjIxUcAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAKYXV0aG9yaXplZAAAAAAAAAAAAAE="
+      ],
+      "minResourceFee": "7393",
+      "results": [
+        {
+          "auth": [],
+          "xdr": "AAAAAAAAAAE="
+        }
+      ],
+      "latestLedger": 6500180
+    }
+  }
+}

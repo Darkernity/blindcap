@@ -1,0 +1,40 @@
+{
+  "revoked": {
+    "stage": "interop",
+    "step": "revoke_spender",
+    "hash": "4ce29ce396631c94a6a030668412088c423940fb02725e8b6bfb696d7d3fb5ba",
+    "ledger": 6500193,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "revoke_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/4ce29ce396631c94a6a030668412088c423940fb02725e8b6bfb696d7d3fb5ba.json"
+  },
+  "disallowed": {
+    "stage": "interop",
+    "step": "disallow",
+    "hash": "fbd9dcf95274f535bc8689dd747f4f6b991f16a932b0dabc2fe35c2b14ba7946",
+    "ledger": 6500195,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "disallow",
+        "contract": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ"
+      }
+    ],
+    "readback": "rpc/fbd9dcf95274f535bc8689dd747f4f6b991f16a932b0dabc2fe35c2b14ba7946.json"
+  },
+  "settlementAdmitted": false,
+  "mandate": null,
+  "active": false,
+  "allowanceReturned": "2500000",
+  "codeUnchanged": "f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8",
+  "ledger": 6500195
+}

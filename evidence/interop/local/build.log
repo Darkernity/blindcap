@@ -1,0 +1,145 @@
+     Locking 201 packages to highest compatible versions
+      Adding ahash v0.8.12 (available: v0.8.17)
+      Adding js-sys v0.3.72 (available: v0.3.108)
+      Adding soroban-sdk v28.0.0 (available: v30.1.0)
+Warning: can't set `wrap_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_code_in_doc_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_strings = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_matchers = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_bodies = true`, unstable features are only available in nightly channel.
+Warning: can't set `imports_granularity = Crate`, unstable features are only available in nightly channel.
+Warning: can't set `group_imports = StdExternalCrate`, unstable features are only available in nightly channel.
+Warning: can't set `reorder_impl_items = true`, unstable features are only available in nightly channel.
+Warning: can't set `unstable_features = true`, unstable features are only available in nightly channel.
+Warning: can't set `wrap_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_code_in_doc_comments = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_strings = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_matchers = true`, unstable features are only available in nightly channel.
+Warning: can't set `format_macro_bodies = true`, unstable features are only available in nightly channel.
+Warning: can't set `imports_granularity = Crate`, unstable features are only available in nightly channel.
+Warning: can't set `group_imports = StdExternalCrate`, unstable features are only available in nightly channel.
+Warning: can't set `reorder_impl_items = true`, unstable features are only available in nightly channel.
+Warning: can't set `unstable_features = true`, unstable features are only available in nightly channel.
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/target/astra-home/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling proc-macro2 v1.0.109
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.9
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling schemars v0.8.22
+   Compiling dyn-clone v1.0.20
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling data-encoding v2.11.1
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling ethnum v1.5.3
+   Compiling sha2 v0.10.9
+   Compiling escape-bytes v0.1.1
+   Compiling num-traits v0.2.19
+   Compiling semver v1.0.28
+   Compiling either v1.19.0
+   Compiling itertools v0.13.0
+   Compiling equivalent v1.0.3
+   Compiling thiserror v1.0.69
+   Compiling hashbrown v0.17.2
+   Compiling darling_core v0.24.1
+   Compiling indexmap v2.15.0
+   Compiling fnv v1.0.7
+   Compiling prettyplease v0.2.37
+   Compiling darling_core v0.20.11
+   Compiling wasmparser v0.116.1
+   Compiling serde_derive v1.0.230
+   Compiling cfg_eval v0.1.2
+   Compiling num-derive v0.4.2
+   Compiling thiserror-impl v1.0.69
+   Compiling darling_macro v0.24.1
+   Compiling darling v0.24.1
+   Compiling serde_with_macros v3.25.0
+   Compiling base64 v0.22.1
+   Compiling byteorder v1.5.1
+   Compiling heapless v0.8.0
+   Compiling hash32 v0.3.1
+   Compiling darling_macro v0.20.11
+   Compiling num-integer v0.1.47
+   Compiling rustc_version v0.4.1
+   Compiling static_assertions v1.1.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling num-bigint v0.4.8
+   Compiling crate-git-revision v0.0.9
+   Compiling crate-git-revision v0.0.6
+   Compiling stellar-xdr v28.0.0
+   Compiling stellar-strkey v0.0.13
+   Compiling hex v0.4.3
+   Compiling soroban-env-common v28.0.2
+   Compiling stellar-strkey v0.0.16
+   Compiling soroban-sdk v28.0.0
+   Compiling darling v0.20.11
+   Compiling macro-string v0.1.4
+   Compiling heck v0.5.0
+   Compiling serde_with v3.25.0
+   Compiling bytes-lit v0.0.6
+   Compiling visibility v0.1.1
+   Compiling soroban-spec v28.0.0
+   Compiling soroban-spec-rust v28.0.0
+   Compiling soroban-env-macros v28.0.2
+   Compiling soroban-sdk-macros v28.0.0
+   Compiling soroban-env-guest v28.0.2
+   Compiling blindcap-settlement v0.1.0 (/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/examples/blindcap-settlement)
+    Finished `release` profile [optimized] target(s) in 1m 15s
+ℹ️  Build Summary:
+    Wasm File: /home/gqap-muse/muse-work/blindcap-2026-12-27/repo/target/interop-build/wasm32v1-none/release/blindcap_settlement.wasm (1606 bytes optimized (original size was 1817 bytes))
+    Wasm Hash: 3f5163edfb464567c7dcf04a216ca16974b843cfe28f4eac073494d3ce10c7d7
+    Wasm Size: 1606 bytes optimized (original size was 1817 bytes)
+    Exported Functions: 3 found
+      • __constructor
+      • enroll
+      • pay
+✅ Build Complete
+
+1606 /home/gqap-muse/muse-work/blindcap-2026-12-27/evidence/interop/local/blindcap_settlement.wasm
+8f10eebfbe61d192364c93c745e389f6eb8e17bb182031d124e38013acc61c4b  Cargo.toml
+069e7a7383efd1885ef4278381400d20f91c4050766201dafc9da0f894242ef7  Cargo.lock
+73ffcfbc2dab69040fb7a4e24afb058d2860bc134957d7cbe944e5f1be2ecb6d  src/lib.rs
+3f5163edfb464567c7dcf04a216ca16974b843cfe28f4eac073494d3ce10c7d7  /home/gqap-muse/muse-work/blindcap-2026-12-27/evidence/interop/local/blindcap_settlement.wasm
+   Compiling num-traits v0.2.19
+   Compiling stellar-xdr v28.0.0
+    Checking byteorder v1.5.1
+    Checking escape-bytes v0.1.1
+   Compiling heapless v0.8.0
+   Compiling soroban-env-common v28.0.2
+    Checking static_assertions v1.1.0
+    Checking ethnum v1.5.3
+    Checking stable_deref_trait v1.2.1
+   Compiling stellar-strkey v0.0.16
+    Checking data-encoding v2.11.1
+    Checking hash32 v0.3.1
+   Compiling soroban-sdk v28.0.0
+error: failed to run custom build command for `soroban-sdk v28.0.0`
+
+Caused by:
+  process didn't exit successfully: `/home/gqap-muse/muse-work/blindcap-2026-12-27/repo/target/interop-build/release/build/soroban-sdk/c7e7e404380880da/out/build_script_build` (exit status: 1)
+  --- stdout
+  cargo::rustc-check-cfg=cfg(soroban_sdk_internal_no_rssdkver_meta)
+  cargo:rustc-env=RUSTC_VERSION=1.101.0
+  cargo::rerun-if-env-changed=SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2
+
+  --- stderr
+
+  error: soroban-sdk requires stellar-cli v25.2.0+ to build a contract
+
+  To fix, build with `stellar contract build` using stellar-cli v25.2.0+.
+warning: build failed, waiting for other jobs to finish...

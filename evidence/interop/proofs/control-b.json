@@ -1,0 +1,12 @@
+{
+  "spender": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "owner": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+  "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+  "amount": "1500000",
+  "readLedger": 6500188,
+  "inputAllowance": "2500000",
+  "outputAllowance": "1000000",
+  "proofBytes": 14592,
+  "proofVerifiedLocally": true,
+  "payloadSha256": "306a6ab8cd44d6ca008f74abaf946c372fed60ac3fef10a5b048cddf9041cdc4"
+}

@@ -1,0 +1,24 @@
+[package]
+name = "blindcap-settlement"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Testnet demo with its own lockfile, outside the token's release workspace.
+[workspace]
+resolver = "2"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = "=28.0.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+strip = "symbols"
+panic = "abort"
+codegen-units = 1
+lto = true

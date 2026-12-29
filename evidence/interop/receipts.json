@@ -1,0 +1,144 @@
+[
+  {
+    "stage": "deploy",
+    "step": "upload",
+    "hash": "2c86e080e1cb94249ca9175ccef9b4354259c597f26f3c2e5a18ee9e58b95add",
+    "ledger": 6500153,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "hostFunctionTypeUploadContractWasm"
+      }
+    ],
+    "readback": "rpc/2c86e080e1cb94249ca9175ccef9b4354259c597f26f3c2e5a18ee9e58b95add.json"
+  },
+  {
+    "stage": "deploy",
+    "step": "settlement",
+    "hash": "91e4c0cd52b68b43eda4d127427c1ba2655f614df9096f5d96afe1bcbe82bb99",
+    "ledger": 6500155,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "hostFunctionTypeCreateContractV2"
+      }
+    ],
+    "readback": "rpc/91e4c0cd52b68b43eda4d127427c1ba2655f614df9096f5d96afe1bcbe82bb99.json"
+  },
+  {
+    "stage": "interop",
+    "step": "allow",
+    "hash": "0e5fc2e58b8530368bebf566df746da02b0783ac8c53800048b4499834910aed",
+    "ledger": 6500160,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "allow",
+        "contract": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ"
+      }
+    ],
+    "readback": "rpc/0e5fc2e58b8530368bebf566df746da02b0783ac8c53800048b4499834910aed.json"
+  },
+  {
+    "stage": "interop",
+    "step": "enroll",
+    "hash": "9bdbdc86fe6db7f9383d3ce3cbfa079a7cd42e55bac86c5b3c7d3ca5cb8facee",
+    "ledger": 6500162,
+    "status": "SUCCESS",
+    "source": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "enroll",
+        "contract": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J"
+      }
+    ],
+    "readback": "rpc/9bdbdc86fe6db7f9383d3ce3cbfa079a7cd42e55bac86c5b3c7d3ca5cb8facee.json"
+  },
+  {
+    "stage": "interop",
+    "step": "set_mandate",
+    "hash": "3dae79a98cf63ad91e2407575d639bdde2e90632e1ee00bb68b46373a51858a7",
+    "ledger": 6500173,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_mandate",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/3dae79a98cf63ad91e2407575d639bdde2e90632e1ee00bb68b46373a51858a7.json"
+  },
+  {
+    "stage": "interop",
+    "step": "set_spender",
+    "hash": "02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2",
+    "ledger": 6500184,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "set_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/02b633791e42194b7538323e41a12965573b437aba2e3bd4e439fc7af24e0cc2.json"
+  },
+  {
+    "stage": "interop",
+    "step": "pay",
+    "hash": "3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd",
+    "ledger": 6500187,
+    "status": "SUCCESS",
+    "source": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "pay",
+        "contract": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J"
+      }
+    ],
+    "readback": "rpc/3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd.json"
+  },
+  {
+    "stage": "interop",
+    "step": "revoke_spender",
+    "hash": "4ce29ce396631c94a6a030668412088c423940fb02725e8b6bfb696d7d3fb5ba",
+    "ledger": 6500193,
+    "status": "SUCCESS",
+    "source": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "revoke_spender",
+        "contract": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56"
+      }
+    ],
+    "readback": "rpc/4ce29ce396631c94a6a030668412088c423940fb02725e8b6bfb696d7d3fb5ba.json"
+  },
+  {
+    "stage": "interop",
+    "step": "disallow",
+    "hash": "fbd9dcf95274f535bc8689dd747f4f6b991f16a932b0dabc2fe35c2b14ba7946",
+    "ledger": 6500195,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "disallow",
+        "contract": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ"
+      }
+    ],
+    "readback": "rpc/fbd9dcf95274f535bc8689dd747f4f6b991f16a932b0dabc2fe35c2b14ba7946.json"
+  }
+]

@@ -1,0 +1,3 @@
+PASS local SDK proof verification pay inputs sha256 33ae13c37be270330632f65430f05456249cc1f18011f74cc134592178e038d5 proof bytes 14592
+PASS local SDK proof verification control-b inputs sha256 1d0a2971e66e30c63b7be48dbc55e0c55ab16a24e5aeeda450e0794945a81d3e proof bytes 14592
+PASS local SDK proof verification denied-c inputs sha256 46482100330c60cc0d49bd2ba7abafae2e69dbc089497934448d5fafec55a586 proof bytes 14592

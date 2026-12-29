@@ -1,0 +1,98 @@
+{
+  "id": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "p": {
+    "setHash": "5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c",
+    "transferHash": "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+    "cap": "40000000",
+    "spendableAfterSet": "160000000",
+    "paid": "15000000",
+    "remaining": "25000000",
+    "channelsAgree": true,
+    "setFields": [
+      "b_tilde",
+      "b_tilde_aud_s",
+      "live_until_ledger",
+      "r_a_tilde_aud_s",
+      "r_e_point",
+      "r_tilde_aud_s",
+      "sigma",
+      "v_tilde_aud_s"
+    ],
+    "transferFields": [
+      "a_tilde_aud_s",
+      "r_e_point",
+      "r_tilde_aud_r",
+      "r_tilde_aud_s",
+      "sigma_a_new",
+      "v_tilde",
+      "v_tilde_aud_r",
+      "v_tilde_aud_s"
+    ],
+    "topics": [
+      "spender_transfer",
+      "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+      "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+      "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+    ],
+    "signatureVerified": true,
+    "recipientDelta": "15000000"
+  },
+  "code": [
+    [
+      93,
+      "ComplianceHooks::on_spender_transfer(e, spender, from, to, payload);"
+    ],
+    [
+      95,
+      "if get(e, from, spender).is_some_and(|recipients| !recipients.contains(to)) {"
+    ],
+    [
+      96,
+      "panic_with_error!(e, MandateError::VendorNotAllowed);"
+    ],
+    [
+      97,
+      "}"
+    ]
+  ],
+  "fix": [
+    [
+      123,
+      "#[only_role(operator, \"clawback\")]"
+    ],
+    [
+      125,
+      "compliance::force_revoke_spender(e, &account, &spender);"
+    ],
+    [
+      127,
+      "mandate::clear(e, &account, &spender);"
+    ]
+  ],
+  "tests": [
+    2161,
+    40,
+    40
+  ],
+  "retry": [
+    6490972,
+    6490976,
+    6490978
+  ],
+  "pairs": [
+    {
+      "vendor": "B",
+      "denied": 6490970,
+      "paid": 6490969,
+      "revoke": 6490976,
+      "remaining": "25000000"
+    },
+    {
+      "vendor": "C",
+      "denied": 6490986,
+      "paid": 6490989,
+      "revoke": 6490991,
+      "remaining": "25000000"
+    }
+  ]
+}

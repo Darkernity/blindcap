@@ -1,0 +1,45 @@
+{
+  "payment": {
+    "stage": "interop",
+    "step": "pay",
+    "hash": "3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd",
+    "ledger": 6500187,
+    "status": "SUCCESS",
+    "source": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "pay",
+        "contract": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J"
+      }
+    ],
+    "readback": "rpc/3614fea088df633883eb86f76bd2325304b73e019e926c998ec133bdcc1596bd.json"
+  },
+  "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "call": "pay",
+  "nested": "confidential_transfer_from",
+  "owner": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+  "operator": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+  "spender": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+  "amount": "1500000",
+  "remaining": "2500000",
+  "control": {
+    "recipient": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+    "layer": "rpc-simulate",
+    "accepted": true,
+    "ledger": 6500189,
+    "hash": null
+  },
+  "offList": {
+    "recipient": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+    "layer": "rpc-simulate",
+    "method": "pay",
+    "code": 3702,
+    "latestLedger": 6500190,
+    "evidence": "simulations/denied-c.json",
+    "hash": null,
+    "error": "VendorNotAllowed",
+    "stateUnchanged": true
+  }
+}

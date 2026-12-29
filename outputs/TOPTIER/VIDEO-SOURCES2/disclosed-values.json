@@ -1,0 +1,154 @@
+{
+  "b": {
+    "source": "evidence/fix-revoke/b/result.json",
+    "paymentAudit": {
+      "setHash": "5ec7bcf66b3682cfa616498d69ad4b3c07bdc9354105840a96f8e2a0d998bd4c",
+      "transferHash": "4636c4b346fc127731c2689b521d916d974733151f046ddf6f33138d5cb56afd",
+      "cap": "40000000",
+      "spendableAfterSet": "160000000",
+      "paid": "15000000",
+      "remaining": "25000000",
+      "channelsAgree": true,
+      "setFields": [
+        "b_tilde",
+        "b_tilde_aud_s",
+        "live_until_ledger",
+        "r_a_tilde_aud_s",
+        "r_e_point",
+        "r_tilde_aud_s",
+        "sigma",
+        "v_tilde_aud_s"
+      ],
+      "transferFields": [
+        "a_tilde_aud_s",
+        "r_e_point",
+        "r_tilde_aud_r",
+        "r_tilde_aud_s",
+        "sigma_a_new",
+        "v_tilde",
+        "v_tilde_aud_r",
+        "v_tilde_aud_s"
+      ],
+      "topics": [
+        "spender_transfer",
+        "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+        "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC"
+      ],
+      "signatureVerified": true,
+      "recipientDelta": "15000000"
+    },
+    "folded": "25000000",
+    "attempt": "15000000",
+    "preconditions": {
+      "alice": {
+        "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "agent": {
+        "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "bob": {
+        "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "charlie": {
+        "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      }
+    }
+  },
+  "b-reopen": {
+    "source": "evidence/fix-revoke/b-reopen/result.json",
+    "paymentAudit": {
+      "setHash": "6c7eb7782cd8020c797df0747f9f3efa5d698d89424880ff2b66d5bfa8280366",
+      "transferHash": "c2e50d2926e5f993118ad996e733baa15f47fe6d8535dd75e7f268d0ea6c465e",
+      "cap": "40000000",
+      "spendableAfterSet": "145000000",
+      "paid": "15000000",
+      "remaining": "25000000",
+      "channelsAgree": true,
+      "setFields": [
+        "b_tilde",
+        "b_tilde_aud_s",
+        "live_until_ledger",
+        "r_a_tilde_aud_s",
+        "r_e_point",
+        "r_tilde_aud_s",
+        "sigma",
+        "v_tilde_aud_s"
+      ],
+      "transferFields": [
+        "a_tilde_aud_s",
+        "r_e_point",
+        "r_tilde_aud_r",
+        "r_tilde_aud_s",
+        "sigma_a_new",
+        "v_tilde",
+        "v_tilde_aud_r",
+        "v_tilde_aud_s"
+      ],
+      "topics": [
+        "spender_transfer",
+        "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+        "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J"
+      ],
+      "signatureVerified": true,
+      "recipientDelta": "15000000"
+    },
+    "folded": "25000000",
+    "attempt": "15000000",
+    "preconditions": {
+      "alice": {
+        "address": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "agent": {
+        "address": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "bob": {
+        "address": "GCNTQPPPADDQB56QXLNHNQ3RWTUY5OUE4GJOTHF6BGFFB4F55Z3AXZRC",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      },
+      "charlie": {
+        "address": "GC7ABUWYVWPC3DN2SZ3GTM6K7OG7EU2ODJCCQWTJFRHBWYTGAFNB4N3J",
+        "registered": true,
+        "auditorId": 0,
+        "frozen": false,
+        "allowlisted": true,
+        "sacAuthorized": true
+      }
+    }
+  }
+}

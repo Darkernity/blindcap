@@ -1,0 +1,40 @@
+{
+  "account": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "sacAuthorized": true,
+  "admitted": true,
+  "auditor": 0,
+  "registeredAtRead": 6500162,
+  "publicKeysMatch": true,
+  "allow": {
+    "stage": "interop",
+    "step": "allow",
+    "hash": "0e5fc2e58b8530368bebf566df746da02b0783ac8c53800048b4499834910aed",
+    "ledger": 6500160,
+    "status": "SUCCESS",
+    "source": "GDBJIEEIKKWG55HWSUWWDX6KRMFMOJRZZNWQXIZVJEGFJY22JMETPANH",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "allow",
+        "contract": "CDPVS5EJJRLZW27JPB4MP3OBNFEJKAEXQD6GGP6BFMH7TISCT366H4MZ"
+      }
+    ],
+    "readback": "rpc/0e5fc2e58b8530368bebf566df746da02b0783ac8c53800048b4499834910aed.json"
+  },
+  "enroll": {
+    "stage": "interop",
+    "step": "enroll",
+    "hash": "9bdbdc86fe6db7f9383d3ce3cbfa079a7cd42e55bac86c5b3c7d3ca5cb8facee",
+    "ledger": 6500162,
+    "status": "SUCCESS",
+    "source": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+    "signatures": 1,
+    "calls": [
+      {
+        "fn": "enroll",
+        "contract": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J"
+      }
+    ],
+    "readback": "rpc/9bdbdc86fe6db7f9383d3ce3cbfa079a7cd42e55bac86c5b3c7d3ca5cb8facee.json"
+  }
+}

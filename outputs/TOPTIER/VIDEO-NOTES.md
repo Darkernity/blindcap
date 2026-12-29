@@ -1,72 +1,71 @@
 # BlindCap 演示视频取证说明
 
-## 部署对照注记
+[播放 demo-final.mp4](demo-final.mp4) · 02:58.625 · 1920 × 1080 · 24 fps · 英文旁白及画内字幕 · 20 个内嵌章节
 
-**本片录制的是旧部署。** 下方原始取证说明、片中回执和演示页均对应旧实例，修复版另行部署。
+## 修复版实录
 
-| 版本 | Stellar Testnet 合约 ID | 部署账本 | Wasm 大小 |
-| --- | --- | ---: | ---: |
-| 片中旧部署 | `CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH` | [6482979](VIDEO-SOURCES/deploy-token.json) | 67,655 字节 |
-| 修复版新部署 | `CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56` | [6490946](../../evidence/fix-revoke/02-deploy/binding.json) | 67,649 字节 |
+全片取自修复版 Stellar Testnet 合约 `CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56`。买方 Alice 先只允许代理付给 B。强制撤权后，她给同一代理重新授额，这次只允许付给 C。两次实付均由代理单签。两次名单外拒绝均为未签名、未广播的 RPC 模拟。
 
-| 片内起点 | 片中旧轮记录 | 修复版核对入口 |
-| --- | --- | --- |
-| 00:33.50 | 在账本 6482979 部署，Wasm 为 67,655 字节。 | [新部署](https://horizon-testnet.stellar.org/transactions/ca82390ace363b1d54d22163d06b08a3bc84a875af8fdfc33158448c5a606d4d)在账本 6490946，Wasm 为 67,649 字节。 |
-| 01:05.79 | B 付款回执，账本 6483044。 | [新轮交易表](../../evidence/fix-revoke/tx-hashes.tsv)的 `b / pay` 行。 |
-| 01:59.54 | C 付款回执，账本 6483056。 | [新轮交易表](../../evidence/fix-revoke/tx-hashes.tsv)的 `b-reopen / pay` 行。 |
-| 02:08.63 | 边界轮精确付清，账本 6483069。 | 修复轮未在 Testnet 重跑这段边界场景，见[报告的复验范围](../FIX-REVOKE-REPORT.md#5-复验与未验证项)。 |
-| 02:20.96 | `live-readback` 核对旧轮 44 笔交易。 | [修复轮线上读回](../../evidence/fix-revoke/verify-live.log)覆盖 23 笔成功交易。另有 [23 项未签名模拟与只读检查](../../evidence/fix-revoke/recheck/summary.json)，含 8 项预期拒绝。 |
-| 02:33.50 | 全仓 2,157 例，含 BlindCap 原生 36 例。发布 Wasm 重跑同组 36 例。 | [修复轮测试摘要](../../evidence/fix-revoke/local/test-summary.json)记录全仓 2,161/2,161，含原生 40/40，发布 Wasm 同组 40/40。 |
+**强制撤权全程在 01:04.250–01:55.958。** 建议暂停两处复核。
 
-**全片未演示强制撤权。** 01:33.33 展示的是普通撤权。修复版强撤行为以 [`outputs/FIX-REVOKE-REPORT.md`](../FIX-REVOKE-REPORT.md) 为准。[账本 6490976 的强撤交易](https://horizon-testnet.stellar.org/transactions/c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c)同笔删除 `Delegation` 与 `MandatePolicy`，`get_mandate` 返回 `None`，持久键查询返回 `entries: []`。
+- **01:20.500** 可见[账本 6490976 的强撤交易](https://horizon-testnet.stellar.org/transactions/c3cdc4d8610bb051a5d0b3d3ed64ee76cff7581f5344ad795e4e24eafbb3933c)完整链接，`force_revoke_spender` 同笔删除 `Delegation` 和 `MandatePolicy`。两种撤权都会发出 `revoke_spender` 事件，查看器按信封中的方法和交易元数据中的 `ledgerEntryRemoved` 区分。
+- **01:30.200** 可见同账本的 [`get_mandate` 返回 `None`](../../evidence/fix-revoke/b/after-revoke.json) 和[持久键查询返回 `entries: []`](../../evidence/fix-revoke/b/storage-after.json)。此处的空结果表示键不存在。`None` 表示未配置名单，本身不授额。显式保存空名单 `[]` 才会拦截全部收款人。
 
-下文保留录制时的说明。原文所引 README 的 `Reproduce the evidence` 一节已更新，现可查[修复版复验及 SDK 安装](../../repo/README.md#verify-the-fixed-deployment)和[片中旧部署的回放说明](../../repo/README.md#earlier-deployment-superseded)。下文的 `bash scripts/testnet.sh` 命令在 `repo/` 中执行，视频附件的 Python 命令仍在本文件所在目录执行。
+**边界轮选用方案 (b)。** 修复轮没有在 Testnet 重跑超额一单位与精确付清的独立边界场景。本片删去该段，将时间留给冻结、强撤、同账本读回、重试与角色回收。复验范围见[修复报告第 5 节](../FIX-REVOKE-REPORT.md#5-复验与未验证项)。
 
----
+## 如何辨认画面中的证据
 
-[播放 demo.mp4](demo.mp4) · 02:50.750 · 1920 × 1080 · 24 fps · 英文配音和画内字幕 · 14 个可跳转章节
+- **绿色回执界面**是本地取证查看器。2026-12-29 06:08:23–06:09:46 UTC 的[录制会话](VIDEO-SOURCES2/session.json)记录每次操作、屏幕字段和源文件。点击后由 Node 请求 Testnet RPC 或 Horizon。录制时只读，无签名密钥，无新增交易。`Read at` 标记录制时刻，交易行显示当时的落账高度。
+- **棕色模拟、蓝色读回**来自修复轮保存的[原始响应副本](VIDEO-SOURCES2/archive/)。模拟高度取 `latestLedger`。解冻和回收角色两页并列显示新查的签名交易与标有 `Saved simulation` 或 `Saved readback` 的历史结果。保存的模拟均无链上交易哈希。录制时没有用重开后的状态替代强撤当时的读数。
+- **录屏与图解**沿用 Chromium 截帧和 Remotion 编排。自动化鼠标实际点击并高亮各项，剪辑压缩等待、延长结论停留。整批读回画面标有加速说明。英文旁白由本地 Kokoro 合成，无配乐。[时间轴](VIDEO-SOURCES2/timeline.json)记录 24 fps 的章节帧号和 38 条字幕，[图解数据](VIDEO-SOURCES2/graphics.json)取自源码、测试和审计记录。
+- **金额**均为 CONF 最小单位，来自[测试审计披露](VIDEO-SOURCES2/disclosed-values.json)。公开设额与代理付款事件不列明文金额。独立解密需要当时的审计密钥，附件不含密钥。
 
-**建议先看 00:53 对 C 的拒绝，再看 01:09 对 B 的付款。01:50 换名单，02:02 看 C 的成功回执。** 两名供应商都有全局收款资格。代理尝试向名单外地址付款时，Testnet RPC 在模拟中返回 `#3702`。名单内的同额付款有单签和成功回执。两次拒绝都没有广播，没有失败交易哈希。
+## 逐章来源
 
-## 这次实际录了什么
+起点取自成片章节，显示至毫秒。所有实发交易的完整哈希和落账高度见[修复轮交易索引](../../evidence/fix-revoke/tx-hashes.tsv)，交易原件在 [rpc/](../../evidence/fix-revoke/rpc/)。下表中的 `VIDEO-SOURCES2` 链接指向本次录制材料。
 
-- **同一个已部署的 Stellar Testnet 合约**为 `CDAO2KDEYSRAPAAP7INM5KOK2V5EGJGNIALI477CLB45YWUGQQUTA5LH`。[抢修报告第 2 节](../RESCUE-REPORT.md)记录业务执行。[录制会话](VIDEO-SOURCES/session.json)记录 2026-12-28 14:03:22–14:04:05 UTC 的只读复查，查询范围与时间见各文件的 `request`、`sent`、`received`。没有使用签名密钥、追加交易或改写部署。
-- **深绿读回界面**是为录制制作的本地查看器。点击触发 Node 端请求，连接 [Testnet RPC](https://soroban-testnet.stellar.org) 或读取标为 Archive 的本地原件，用 Stellar SDK 解码 XDR 后显示选定字段。对付款逐笔重算信封哈希并校验唯一的代理签名、合约、方法与收款地址。完整响应保存在 [VIDEO-SOURCES](VIDEO-SOURCES/)。`RPC head` 是查询时的最新账本，`Ledger` 是交易落账高度，模拟只记录 `latestLedger`。
-- **浅色演示页**来自 [demo/index.html](../../repo/demo/index.html) 和 [trace.js](../../repo/demo/trace.js)。用 Chromium 实际滚动和点击，放大至 150%。切换按钮只选取历史记录。视频中的查询来自独立查看器。两种界面均使用浏览器逐帧录屏，光标随自动化鼠标事件移动。剪辑保留查询和响应顺序，压缩等待并延长结果停留，整批复查有加速标记。
-- **图解和声音**由 Remotion 编排，机制页摘录实际代码，金额图使用抢修轮的测试值。旁白由本地 Kokoro 英语合成，字幕按每句音轨计时，无配乐。采购订单是场景示例，未接入真实商户。历史拒绝、审计解密与真实付款在抢修轮完成，本片没有重演签名，也没有在当前已撤权的状态下重建当时的拒绝。
+| 章 | 起点 | 画面和判断 | 可复核的出处 |
+| ---: | --- | --- | --- |
+| 1 | 00:00.000 | 谁决定采购代理可以付给谁。图示仅 B 入选。 | [合约入口](../../repo/examples/confidential/blindcap-token/src/contract.rs) · [B 轮设置与前提](../../evidence/fix-revoke/b/result.json) |
+| 2 | 00:10.708 | B、C 都通过全局准入。先设名单再授额。合约先做原合规检查，再按买方与代理的配对检查收款人。 | [mandate.rs 第 86–98 行](../../repo/examples/confidential/blindcap-token/src/mandate.rs#L86-L98)，画面摘第 93、95–97 行，调整缩进 · [两家供应商的准入读数](VIDEO-SOURCES2/disclosed-values.json) |
+| 3 | 00:20.458 | 部署账本 6490946。在线取得实例及代码，67,649 字节与本地发布 Wasm 逐字节一致。 | [网络](VIDEO-SOURCES2/network.json) · [部署回执](VIDEO-SOURCES2/deploy-token.json) · [实例与代码](VIDEO-SOURCES2/instance-and-wasm.json) · [部署绑定](../../evidence/fix-revoke/02-deploy/binding.json) · [发布 Wasm](../../evidence/fix-revoke/local/blindcap_token.wasm) |
+| 4 | 00:28.792 | Alice 签名设名单 `[B]`，随后授额。 | [6490964 set_mandate](VIDEO-SOURCES2/b-set_mandate.json) · [6490966 set_spender](VIDEO-SOURCES2/b-set_spender.json) |
+| 5 | 00:36.167 | 代理单签向 B 付款成功。查看器核对合约、收款人、签名和信封哈希。 | [6490969 B 付款](VIDEO-SOURCES2/b-pay.json) · [身份映射](../../evidence/fix-revoke/accounts.json) |
+| 6 | 00:44.917 | **实付 B 后**尝试付 C。6490970 模拟返回 `VendorNotAllowed #3702`，未广播。四方账户读数不变。 | [C 模拟](../../evidence/fix-revoke/b/denied.json) · [after-pay 和 after-denied 读数](../../evidence/fix-revoke/b/reads/) · [错码](../../repo/examples/confidential/blindcap-token/src/mandate.rs#L22) |
+| 7 | 00:54.292 | 设额 40,000,000。B 增加 15,000,000，与两个审计通道一致。剩余 25,000,000。 | [paymentAudit](../../evidence/fix-revoke/b/result.json) · [公开事件](../../evidence/fix-revoke/b/paid-events.json) |
+| 8 | 01:04.250 | **强撤开始。** 先看修复代码。管理员临时取得 freezer，Alice 临时取得 clawback，随后管理员冻结 Alice。 | [contract.rs 第 123、125、127 行](../../repo/examples/confidential/blindcap-token/src/contract.rs#L123-L128) · [6490973](VIDEO-SOURCES2/b-grant_freezer.json) · [6490974](VIDEO-SOURCES2/b-grant_clawback.json) · [6490975 冻结](VIDEO-SOURCES2/b-freeze.json) |
+| 9 | 01:12.958 | Alice 以 clawback 角色强撤。账本 6490976 同笔删除目标配对的两项持久数据，无单独的 `clear_mandate`。 | [强撤 RPC 信封与元数据](VIDEO-SOURCES2/b-force_revoke_spender.json) · [Horizon 读回](VIDEO-SOURCES2/horizon-force.json) · [removals 数组](../../evidence/fix-revoke/recheck/summary.json) |
+| 10 | 01:23.208 | 同账本 `get_mandate` 返回 `None`（`scvVoid`），名单持久键从一条变为零条。仍冻结，代理已无委托。 | [名单读回](../../evidence/fix-revoke/b/after-revoke.json) · [键删除前](../../evidence/fix-revoke/b/storage-before.json) · [删除后](../../evidence/fix-revoke/b/storage-after.json) · [is_spender](../../evidence/fix-revoke/b/is-spender.json) · [is_frozen](../../evidence/fix-revoke/b/frozen.json) |
+| 11 | 01:33.333 | 冻结前 6490972 可通过的 B 付款模拟，在冻结中 6490976 重试返回 `AccountFrozen #3601`。 | [对照](../../evidence/fix-revoke/b/retry-control.json) · [冻结中重试](../../evidence/fix-revoke/b/retry-frozen.json) · [错码](../../repo/packages/confidential/src/compliance/mod.rs#L446) |
+| 12 | 01:41.875 | 6490977 解冻。6490978 用相同付款参数及证明重试，模拟返回 `DelegationNotFound #3504`。 | [解冻交易](VIDEO-SOURCES2/b-unfreeze.json) · [解冻读回](../../evidence/fix-revoke/b/unfrozen.json) · [重试](../../evidence/fix-revoke/b/post-revoke.json) · [参数逐项比对](../../evidence/fix-revoke/scenario/verify.mjs) · [错码](../../repo/packages/confidential/src/lib.rs#L565) |
+| 13 | 01:51.042 | 撤回 Alice 的 clawback，管理员放弃 freezer。6490980 存档读回 `get_existing_roles` 为 `[]`，强撤段结束。 | [6490979 revoke_role](VIDEO-SOURCES2/b-remove_clawback.json) · [6490980 renounce_role](VIDEO-SOURCES2/b-remove_freezer.json) · [角色读回](../../evidence/fix-revoke/b/roles-after.json) |
+| 14 | 01:55.958 | 同一买方和代理重开，改为仅 C，先设名单后授相同额度。 | [重开前 None](../../evidence/fix-revoke/b-reopen/initial.json) · [6490983 set_mandate](VIDEO-SOURCES2/b-reopen-set_mandate.json) · [6490985 set_spender](VIDEO-SOURCES2/b-reopen-set_spender.json) |
+| 15 | 02:02.583 | 对 B 的未签名模拟在 6490986 返回 `VendorNotAllowed #3702`，未广播。 | [B 模拟](../../evidence/fix-revoke/b-reopen/denied.json) · [after-set 和 after-denied 读数](../../evidence/fix-revoke/b-reopen/reads/) |
+| 16 | 02:08.792 | 代理单签向 C 支付相同金额，账本 6490989 成功。 | [C 付款回执](VIDEO-SOURCES2/b-reopen-pay.json) · [paymentAudit](../../evidence/fix-revoke/b-reopen/result.json) |
+| 17 | 02:13.917 | 6490991 普通撤权也同笔清掉委托和名单。两轮各折回 25,000,000。 | [普通撤权](VIDEO-SOURCES2/b-reopen-revoke_spender.json) · [同账本读回](../../evidence/fix-revoke/b-reopen/after-revoke.json) · [两轮折回数](VIDEO-SOURCES2/disclosed-values.json) |
+| 18 | 02:22.917 | 实录运行 `scenario/verify.mjs --live`。RPC 与 Horizon 核对 23 笔实发均成功，账本 6490944–6490991，含准备交易和两笔代理付款。另核 23 项存档模拟与只读检查。 | [核验器](../../evidence/fix-revoke/scenario/verify.mjs) · [本次标准输出](VIDEO-SOURCES2/live-readback.log) · [逐笔 RPC 与六账户历史](VIDEO-SOURCES2/batch/) · [原核验输出](../../evidence/fix-revoke/verify-live.log) |
+| 19 | 02:33.583 | 本地 Rust 全仓 2,161/2,161，含 BlindCap 原生 40/40。发布 Wasm 在本地主机复跑同组 40/40。原生和 Wasm 用测试验证器。 | [测试汇总](../../evidence/fix-revoke/local/test-summary.json) · [全仓](../../evidence/fix-revoke/local/workspace.log) · [原生](../../evidence/fix-revoke/local/native.log) · [发布 Wasm](../../evidence/fix-revoke/local/release-wasm.log) |
+| 20 | 02:41.667 | 地址、配对、名单及存取款金额公开。non-ZK 验证器无形式化金额隐藏保证。采购仅为示例，没有真实商户试点。 | [隐私口径](../../repo/README.md#L79-L81) · [验证边界](../FIX-REVOKE-REPORT.md#5-复验与未验证项) · [公开仓](https://github.com/Darkernity/blindcap) |
 
-## 逐段来源
+## 如何复验
 
-时间为片内起点，取至约 0.01 秒。金额均为 CONF 最小单位。
-
-| 起点 | 画面和判断 | 可复核的出处 |
-| --- | --- | --- |
-| 00:00.00 | 采购代理能付给谁。示意图中的 B 入选、C 排除。 | [产品定义与作用域](../../JOINT-SPEC.md) · [合约入口](../../repo/examples/confidential/blindcap-token/src/contract.rs) |
-| 00:10.92 | 只读页选择 B，滚动至五步付款记录。两人均注册、未冻结且通过全局和 SAC 授权。 | [原页](../../repo/demo/index.html) · [审计断言](../../repo/evidence/testnet/audit.json) 的 `phases.b.preconditions` |
-| 00:19.63 | 先设名单，再划拨额度。每笔代理付款先过原合规检查，再按出资人和代理查名单。 | [mandate.rs 第 86–98 行](../../repo/examples/confidential/blindcap-token/src/mandate.rs#L86-L98)，省去注释、缩进调整 |
-| 00:33.50 | 在线核对网络、部署账本 6482979、实例与代码。读取高度 6488588，链上 67,655 字节与本地发布 Wasm 逐字节相同。 | [网络](VIDEO-SOURCES/network.json) · [部署](VIDEO-SOURCES/deploy-token.json) · [实例与 Wasm](VIDEO-SOURCES/instance-and-wasm.json) · [构建摘要](../../repo/evidence/testnet/02-deploy/binding.json) |
-| 00:42.04 | 在线读取两笔出资人签名，名单只列 B，随后授额。 | [6483038 设名单](VIDEO-SOURCES/b-set_mandate.json) · [6483040 设额](VIDEO-SOURCES/b-set_spender.json) |
-| 00:50.46 | 打开当时对 C 的无签名模拟，6483041 返回 `#3702`。比较四方账户的前后读数。 | [存档模拟](VIDEO-SOURCES/archive-b-denied.json) · [对照读数](../../repo/evidence/testnet/b/reads/) · [原始运行记录](../../evidence/rescue/b/result.json) 的 `denied` |
-| 01:05.79 | 在线读取真实代理付款，核对 B、单签、成功终态和账本 6483044。 | [B 交易与信封](VIDEO-SOURCES/b-pay.json) · [身份映射](../../repo/evidence/testnet/accounts.json) |
-| 01:18.67 | 审计图展示 40,000,000 设额，15,000,000 到 B，25,000,000 剩余。两通道和收款增量一致。 | [原始 paymentAudit](../../evidence/rescue/b/result.json) · [公开事件](../../repo/evidence/testnet/b/paid-events.json) · [提取的测试数值](VIDEO-SOURCES/disclosed-values.json) |
-| 01:33.33 | 6483046 普通撤权，归还余量。当时复试模拟 `#3504`。录制时另发未签名 `get_mandate` 查询，6488591 返回 `None`，表示未配置名单。显式空名单 `[]` 才会拦截全部收款人。 | [撤权交易](VIDEO-SOURCES/b-revoke_spender.json) · [当时已无名单](../../repo/evidence/testnet/b/after-revoke.json) · [原复试](VIDEO-SOURCES/archive-b-post-revoke.json) · [新查询](VIDEO-SOURCES/mandate-now.json)。新查询发生在全部轮次之后 |
-| 01:46.92 | 点击 C only。原委托已撤销，重新开立同额委托，只列 C。B 在 6483053 模拟返回 `#3702`。 | [切换数据](../../repo/demo/trace.js) · [新名单](../../repo/evidence/testnet/b-reopen/configured.json) · [B 模拟](VIDEO-SOURCES/archive-b-reopen-denied.json) |
-| 01:59.54 | 在线读取 C 的首笔成功付款，账本 6483056。 | [C 交易与信封](VIDEO-SOURCES/b-reopen-pay.json) · [同额对照](../../evidence/rescue/b-reopen/result.json) |
-| 02:08.63 | 独立边界轮，五个地址里 B 排第五。25,000,001 在 SDK 本地被拒。02:16.13 切到真实读回，25,000,000 精确付清，账本 6483069。 | [localBoundary 和 exactAudit](../../evidence/rescue/boundary/result.json) · [精确付清](VIDEO-SOURCES/boundary-pay_exact.json) |
-| 02:20.96 | 实录执行 `bash scripts/testnet.sh live-readback`，16 秒查询过程加速。RPC 和 Horizon 对上 44 笔，含开户和部署，其中 6 笔代理付款。另验 32 项存档模拟。 | [脚本](../../repo/scripts/verify.mjs) · [原样标准输出](VIDEO-SOURCES/live-readback.log) · [44 行索引](VIDEO-SOURCES/tx-hashes.tsv) |
-| 02:33.50 | 隐私条件与复验入口。02:42.88 显示本地测试，2,157 已含 36 个 BlindCap 用例，发布 Wasm 重跑同一组 36 个。 | [测试摘要](../../repo/evidence/local/test-summary.json) · [测试源码及输出](../../repo/evidence/local/test-output.log) · [README](../../repo/README.md) |
-
-## 如何独立复验
-
-在本文件所在目录运行，Python 3 标准库即可。第一条离线核对附件校验和、交易索引、模拟分层与已披露数值。第二条另向 RPC 和 Horizon 逐笔核对七张上镜成功回执，依赖节点仍保存这些数据。通过条件见 [verify.py](VIDEO-SOURCES/verify.py)。
+在本文件所在目录运行，Python 3 标准库即可。第一条核对[附件清单](VIDEO-SOURCES2/SHA256SUMS)、录制会话、交易索引、RPC 与 Horizon 的已录回执、模拟返回值和审计数值。第二条另将录制材料与修复轮原件比对，包括发布 Wasm 的每个字节。两条命令均离线执行。
 
 ```sh
-python3 VIDEO-SOURCES/verify.py
-python3 VIDEO-SOURCES/verify.py --live
+python3 VIDEO-SOURCES2/verify.py
+python3 VIDEO-SOURCES2/verify.py --original ../../evidence/fix-revoke
 ```
 
-完整信封与签名验证按 [README 的 Reproduce the evidence](../../repo/README.md#reproduce-the-evidence) 安装锁定的 SDK，在仓库根运行 `bash scripts/testnet.sh verify`，也可用 `live-readback` 在线复查。节点保留期或 Testnet 重置会影响在线查询。哈希清单只检验本地一致性。测试数值摘自原运行方的审计记录，独立解密需要当时的私有审计密钥，附件未包含钥匙、钱包或盐。公开设额及代理付款事件没有明文金额字段。地址、名单和存取款金额公开，non-ZK 验证器没有提供正式的金额隐藏保证。
+合约 Wasm SHA-256 为 `f2e9a8c947fde68a7920936b33688b55a046d55e6fb83238de413b079668bee8`。需独立解码信封、验签、还原删除键及比较付款参数时，按[修复版 SDK 复验步骤](../../repo/README.md#verify-the-fixed-deployment)运行修复轮核验器。加 `--live` 会重新查询节点，受 Testnet 重置和保留窗口影响。六账户历史可能含范围外记录，核验只取上述账本区间并按哈希去重。核验器比对元数据时归一化节点诊断计时及单个操作内变更条目的排列，保留重复次数与事件顺序。
 
 ## 成片校验
 
-MP4 含 H.264 画面 4,098 帧和 AAC 英语音轨，时长均为 170.750 秒。完整解码通过，逐章核对起点并抽看字幕、模拟标签和边界转场。综合响度约 −16.9 LUFS，真峰值 −2.0 dBTP。文件 9,219,971 字节，SHA-256 为 `a09cbed62457f5be29ebcb97526e1c1ad44bf4b2e8aa72c7f4275ea015c43a64`。
+| 项目 | 成片实测 |
+| --- | --- |
+| 画面 | H.264，1920 × 1080，yuv420p，恒定 24 fps，4,287 帧 |
+| 时间 | 视频和音频均为 178.625 秒（02:58.625），20 个内嵌章节 |
+| 音频 | 英语 AAC，48 kHz，单声道。FFmpeg EBU R128 综合响度 −17.0 LUFS，响度范围 3.3 LU，真峰值 −2.0 dBTP |
+| 文件 | `demo-final.mp4`，9,387,870 字节 |
+| SHA-256 | `94b987ee95b7d2583be3d9aa6fe19a72af24e9727074ec5cf4f914dfed2de52b` |
+
+全片解码通过，20 个章节的标题和起止时刻与剪辑时间轴相符。逐帧检查字幕区域，38 条字幕共显示 4,018 帧，出现时机与时间轴一致。逐章抽看成片，另在原分辨率复核强撤链接、删除键及同账本读回。已完整试听英文旁白。

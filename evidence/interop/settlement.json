@@ -1,0 +1,17 @@
+{
+  "id": "CD4IJU2FFHW3UGJ6VQMYZAAEXKIAYOMF6XNLXKDH5EXGT5QGASIBZF7J",
+  "token": "CCQ3CQBOPGDSUFBDKFTOCHCOKUR2W3QNSOO7VO74BOD4YMWGTIC66A56",
+  "owner": "GCZBSEAR4KDPVPZXXKHOVVJY4BDEU2VMUPDDRQ7Z4FKVTNPXMQUW3PHA",
+  "operator": "GA3ZTMBZRMNU5B3NVXDMHGAXQGGLXX3N6NNLAJMRBETRO3D7A4MUQA3Y",
+  "upload": "2c86e080e1cb94249ca9175ccef9b4354259c597f26f3c2e5a18ee9e58b95add",
+  "deploy": "91e4c0cd52b68b43eda4d127427c1ba2655f614df9096f5d96afe1bcbe82bb99",
+  "ledger": 6500155,
+  "source": {
+    "repo/examples/blindcap-settlement/src/lib.rs": "73ffcfbc2dab69040fb7a4e24afb058d2860bc134957d7cbe944e5f1be2ecb6d",
+    "repo/examples/blindcap-settlement/Cargo.toml": "8f10eebfbe61d192364c93c745e389f6eb8e17bb182031d124e38013acc61c4b",
+    "repo/examples/blindcap-settlement/Cargo.lock": "069e7a7383efd1885ef4278381400d20f91c4050766201dafc9da0f894242ef7"
+  },
+  "wasmBytes": 1606,
+  "sha256": "3f5163edfb464567c7dcf04a216ca16974b843cfe28f4eac073494d3ce10c7d7",
+  "codeLedger": 6500155
+}
